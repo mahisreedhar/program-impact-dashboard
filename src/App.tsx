@@ -5,6 +5,7 @@ import { AppShell } from './components/AppShell';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { OverviewPage } from './pages/OverviewPage';
+import { ProjectsPage } from './pages/ProjectsPage';
 import { ProjectProvider } from './projects';
 import { RolesPermissionsPage } from './pages/RolesPermissionsPage';
 
@@ -34,6 +35,7 @@ export function App() {
             <Routes>
               <Route element={<AppShell />}>
                 <Route index element={<OverviewPage />} />
+                <Route path="projects" element={<ProjectsPage />} />
                 <Route
                   path="analytics"
                   element={

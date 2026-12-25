@@ -1,6 +1,7 @@
 import {
   BarChart3,
   ClipboardList,
+  FolderKanban,
   LayoutDashboard,
   Shield,
   ShieldCheck,
@@ -33,6 +34,13 @@ const NAV_ITEMS: readonly NavItem[] = [
     label: 'Overview',
     icon: LayoutDashboard,
     end: true,
+    requirement: { anyProjectPermission: 'view' },
+  },
+  {
+    to: '/projects',
+    label: 'Projects',
+    icon: FolderKanban,
+    end: false,
     requirement: { anyProjectPermission: 'view' },
   },
   {
