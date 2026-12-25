@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { getSeedPrincipals } from '../data';
-import { ForbiddenError, NotFoundError, type Principal } from '../domain';
+import { ForbiddenError, NotFoundError, ValidationError, type Principal } from '../domain';
 import { LocalStorageRepository, STORAGE_KEY } from './localStorageRepository';
 
 class MemoryStorage implements Storage {
@@ -204,6 +204,71 @@ describe('LocalStorageRepository', () => {
       await expect(repo.getGroupSession(northEditor, 'proj-north', session.id)).rejects.toThrow(
         NotFoundError,
       );
+    });
+
+    it('persists survey section, prefill, visibilityRule (including null clear), and validates empty inputs', async () => {
+      const globalQ = await repo.createGlobalSurveyQuestion(globalAdmin, {
+        prompt: 'Household meal schedule',
+        type: 'single_choice',
+        options: ['Regular', 'Irregular'],
+        section: 'Nutrition & Meals',
+        prefillFromBaseline: true,
+      });
+      expect(globalQ.section).toBe('Nutrition & Meals');
+      expect(globalQ.prefillFromBaseline).toBe(true);
+      expect(globalQ.options).toEqual(['Regular', 'Irregular']);
+
+      const updatedGlobal = await repo.updateGlobalSurveyQuestion(globalAdmin, globalQ.id, {
+        type: 'text',
+        prefillFromBaseline: false,
+      });
+      expect(updatedGlobal.type).toBe('text');
+      expect(updatedGlobal.options).toBeUndefined();
+      expect(updatedGlobal.prefillFromBaseline).toBe(false);
+
+      const projQ = await repo.createProjectSurveyQuestion(northManager, 'proj-north', {
+        prompt: 'Follow-up details',
+        type: 'text',
+        section: 'Project Follow-up',
+        prefillFromBaseline: true,
+        visibilityRule: { dependsOnQuestionId: 'q-global-2', equalsValue: false },
+      });
+      expect(projQ.visibilityRule).toEqual({
+        dependsOnQuestionId: 'q-global-2',
+        equalsValue: false,
+      });
+
+      const clearedProjQ = await repo.updateProjectSurveyQuestion(
+        northManager,
+        'proj-north',
+        projQ.id,
+        { visibilityRule: null },
+      );
+      expect(clearedProjQ.visibilityRule).toBeUndefined();
+
+      await expect(
+        repo.createGlobalSurveyQuestion(globalAdmin, { prompt: '   ', type: 'text' }),
+      ).rejects.toThrow(ValidationError);
+
+      await expect(
+        repo.createGroupSession(northEditor, 'proj-north', {
+          title: '   ',
+          date: '2026-04-01',
+          siteCode: 'SITE-A1',
+          topics: ['Balanced Meals'],
+          attendeeParticipantIds: [],
+        }),
+      ).rejects.toThrow(ValidationError);
+
+      await expect(
+        repo.createGroupSession(northEditor, 'proj-north', {
+          title: 'Valid Title',
+          date: '',
+          siteCode: 'SITE-A1',
+          topics: ['Balanced Meals'],
+          attendeeParticipantIds: [],
+        }),
+      ).rejects.toThrow(ValidationError);
     });
   });
 

@@ -1,5 +1,6 @@
 import {
   BarChart3,
+  CalendarDays,
   ClipboardList,
   FolderKanban,
   LayoutDashboard,
@@ -54,6 +55,13 @@ const NAV_ITEMS: readonly NavItem[] = [
     to: '/participants',
     label: 'Participants',
     icon: Users,
+    end: false,
+    requirement: { anyProjectPermission: 'view_data' },
+  },
+  {
+    to: '/sessions',
+    label: 'Group Sessions',
+    icon: CalendarDays,
     end: false,
     requirement: { anyProjectPermission: 'view_data' },
   },

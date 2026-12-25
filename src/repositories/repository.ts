@@ -15,6 +15,7 @@ import type {
   SurveyAnswerValue,
   SurveyQuestion,
   SurveyQuestionType,
+  SurveyVisibilityRule,
   Visit,
   VisitPhase,
 } from '../domain';
@@ -110,6 +111,9 @@ export interface CreateSurveyQuestionInput {
   required?: boolean;
   order?: number;
   active?: boolean;
+  section?: string;
+  prefillFromBaseline?: boolean;
+  visibilityRule?: SurveyVisibilityRule;
 }
 
 export interface UpdateSurveyQuestionInput {
@@ -119,6 +123,9 @@ export interface UpdateSurveyQuestionInput {
   required?: boolean;
   order?: number;
   active?: boolean;
+  section?: string;
+  prefillFromBaseline?: boolean;
+  visibilityRule?: SurveyVisibilityRule | null;
 }
 
 export interface UpsertSurveyAnswerInput {

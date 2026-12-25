@@ -37,8 +37,14 @@
   - `participantUtils.ts`: Pure enrichment (`buildParticipantRows`, `buildParticipantPhaseDetail`, `derivePhaseStatus`), multi-facet filtering (`filterParticipants`), deterministic sorting (`sortParticipants`), pagination (`paginateItems`), and alias-only CSV export (`buildParticipantsCsv`) reusing `computeGrowthScores` and `buildCsv`.
   - `useParticipantsData` / `useParticipantDetail`: Fetch participant, visit, measurement, and survey records exclusively via `Repository` as the active principal, handling `NotFoundError` and `ForbiddenError` states cleanly.
   - `ParticipantFiltersBar`, `ParticipantsTable`, `GrowthStatusBadge`, `PhaseComparisonPanel`, and `SurveyResponsesPanel`: Presentational components with `PermissionGuard` (`edit_data`) gating inline survey answer persistence.
+- **Surveys Layer (`src/surveys/`, `SurveysPage`):**
+  - `surveyRules.ts` & `surveyUtils.ts`: Pure conditional-visibility evaluation (`isQuestionVisible`, `getVisibleQuestions`), baseline-to-endline prefill (`prefillEndlineAnswers`), section grouping (`groupQuestionsBySection`), and section-scoped reordering (`computeReorderedOrders`).
+  - `useQuestionBank` & `QuestionBankTab` (`/surveys/question-bank`): Global Question Bank CRUD gated on `manage_question_bank` via `PermissionGuard` and `Repository`.
+  - `useProjectSurveyBuilder`, `SurveyBuilderTab`, `QuestionFormDialog`, & `SurveyPreviewPanel` (`/surveys/builder`): Project-scoped survey builder with section organization, up/down reordering, conditional-visibility and baseline-prefill configuration gated on `manage_questions`, plus an interactive live rule preview.
+- **Group Sessions Layer (`src/sessions/`, `GroupSessionsPage`):**
+  - `useGroupSessions`, `SessionCard`, `SessionFormDialog`, & `GroupSessionsPage` (`/sessions`): Project-scoped workshop tracking with site filtering, alias-only participant attendee selection, `edit_data`-gated CRUD via `Repository`, and loading/empty/error/no-active-project states.
 - **UI / App Shell (`src/components/`, `src/pages/`):**
-  - React Router v7 layout (`AppShell`), topbar `RoleSwitcher`, shared `SelectField` control, `RolePickerPage` (demo sign-in), `RolesPermissionsPage` (`/roles`), `NotAuthorizedPage` ("No Access"), `ErrorBoundary`, and page views. UI components never access storage directly.
+  - React Router v7 layout (`AppShell`), topbar `RoleSwitcher`, shared `CustomSelect` and `ConfirmDialog` controls, `RolePickerPage` (demo sign-in), `RolesPermissionsPage` (`/roles`), `NotAuthorizedPage` ("No Access"), `ErrorBoundary`, and page views. UI components never access storage directly.
 
 ## Data Flow
 
@@ -64,6 +70,12 @@
 2. `useParticipantsData` queries `listParticipants`, `listVisits`, and `listMeasurements` across `view_data`-permitted projects, derives z-scores and status pills via `computeGrowthScores`, and supports client-side filtering, sorting, pagination, and full filtered CSV export (`buildParticipantsCsv`).
 3. `useParticipantDetail` resolves the participant via `getParticipant` across permitted projects (mapping `NotFoundError` and `ForbiddenError` to dedicated UI states), loads visit measurements and survey Q&A, renders side-by-side Baseline vs. Endline comparisons, and gates inline `saveSurveyAnswer` mutations behind `PermissionGuard` (`edit_data`).
 
+### Surveys & Group Sessions data flow
+
+1. `/surveys`, `/surveys/question-bank`, and `/surveys/builder` are gated by `ProtectedRoute` (`manage_question_bank` OR `manage_questions`). Global bank CRUD routes through `listGlobalSurveyQuestions` / `createGlobalSurveyQuestion` / `updateGlobalSurveyQuestion` / `deleteGlobalSurveyQuestion`; project survey questions route through `listProjectSurveyQuestions` / `createProjectSurveyQuestion` / `updateProjectSurveyQuestion` / `deleteProjectSurveyQuestion` (leaving global questions read-only in the project builder).
+2. `SurveyPreviewPanel` evaluates conditional visibility (`isQuestionVisible`) and baseline-to-endline prefill (`prefillEndlineAnswers`) purely in memory without mutating stored participant records.
+3. `/sessions` is gated by `ProtectedRoute` (`view_data`). `useGroupSessions` fetches `listGroupSessions` and `listParticipants` for the active project, renders alias-only attendees, and gates `createGroupSession` / `updateGroupSession` / `deleteGroupSession` behind `PermissionGuard` (`edit_data`) with `ForbiddenError` toast feedback.
+
 ## Permissions Model
 
 Per [ADR-0003](adr/0003-repository-permission-enforcement.md), authorization uses `src/domain/permissions.ts` as a single source of truth across both the repository and UI layers:
@@ -82,4 +94,5 @@ Per [ADR-0003](adr/0003-repository-permission-enforcement.md), authorization use
 - **Project & Overview Tests (`src/projects/ProjectContext.test.tsx`, `src/overview/overviewMetrics.test.ts`, `src/pages/ProjectsPage.test.tsx`, `src/pages/OverviewPage.test.tsx`):** Verify permission-filtered project lists per role, role-switch selection reset, gated create/edit/delete with persistence, `ForbiddenError` toasts, KPI/recent-visit rendering, and loading/empty/error states.
 - **Growth-Score, Export & Analytics Tests (`src/utils/growthScore.test.ts`, `src/utils/csvExport.test.ts`, `src/analytics/analyticsMetrics.test.ts`, `src/pages/AnalyticsPage.test.tsx`):** Verify hand-checked Box-Cox and log-fallback LMS calculations, `[-6, +6]` clamping, exact MUAC boundaries, RFC 4180 CSV escaping and formula-injection neutralization, cohort filtering, permission gating, illustrative disclaimer visibility, and CSV download triggers.
 - **Participants Tests (`src/participants/participantUtils.test.ts`, `src/pages/ParticipantsPage.test.tsx`, `src/pages/ParticipantDetailPage.test.tsx`):** Verify pure filtering/sorting/pagination/status derivation (including `Pending` without measurements), CSV export, `view_data` route gating, Baseline vs. Endline rendering, `NotFoundError`/`ForbiddenError` handling, and `edit_data` gating for inline survey response persistence.
+- **Surveys & Group Sessions Tests (`src/surveys/surveyRules.test.ts`, `src/pages/SurveysPage.test.tsx`, `src/pages/GroupSessionsPage.test.tsx`):** Verify pure conditional-visibility evaluation, baseline-to-endline prefill preservation, section grouping/reordering, Question Bank CRUD + `manage_question_bank` gating, Survey Builder reordering + `manage_questions` gating + interactive live preview, and Group Sessions CRUD + alias-only attendee selection + `edit_data`/`view_data` gating.
 - **UI & Shell Tests (`src/App.test.tsx`):** Component and routing tests covering role switching, navigation gating, sign-out/role picker flow, `/roles` matrix, and error/404 boundaries using Vitest + React Testing Library.

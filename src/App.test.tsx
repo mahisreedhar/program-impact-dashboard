@@ -50,7 +50,27 @@ describe('App shell', () => {
       /central viewer/i,
     );
     expect(within(nav).queryByRole('link', { name: /surveys/i })).not.toBeInTheDocument();
+    expect(within(nav).getByRole('link', { name: /group sessions/i })).toBeInTheDocument();
     expect(within(nav).getByRole('link', { name: /analytics/i })).toBeInTheDocument();
+  });
+
+  it('renders SurveysPage on /surveys and gates /sessions for Multi-Site Viewer', async () => {
+    const user = userEvent.setup();
+    window.history.pushState({}, '', '/surveys');
+    const first = render(<App />);
+
+    expect(await screen.findByRole('heading', { name: /^surveys$/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /question bank/i })).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /switch demo role/i }));
+    await user.click(screen.getByRole('menuitem', { name: /switch role \/ sign out/i }));
+    await user.click(screen.getByRole('button', { name: /sign in as multi-site viewer/i }));
+    first.unmount();
+
+    window.history.pushState({}, '', '/sessions');
+    render(<App />);
+
+    expect(screen.getByRole('heading', { name: /no access/i })).toBeInTheDocument();
   });
 
   it('renders NotAuthorizedPage when navigating to a restricted route as Viewer', async () => {

@@ -4,6 +4,7 @@ import { AuthProvider, ProtectedRoute } from './auth';
 import { AppShell } from './components/AppShell';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { AnalyticsPage } from './pages/AnalyticsPage';
+import { GroupSessionsPage } from './pages/GroupSessionsPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { OverviewPage } from './pages/OverviewPage';
 import { ParticipantDetailPage } from './pages/ParticipantDetailPage';
@@ -11,19 +12,7 @@ import { ParticipantsPage } from './pages/ParticipantsPage';
 import { ProjectsPage } from './pages/ProjectsPage';
 import { ProjectProvider } from './projects';
 import { RolesPermissionsPage } from './pages/RolesPermissionsPage';
-
-function PhasePlaceholder({ title, phase }: { title: string; phase: string }) {
-  return (
-    <section aria-labelledby="placeholder-heading" className="space-y-2">
-      <h1 id="placeholder-heading" className="text-2xl font-semibold text-slate-900">
-        {title}
-      </h1>
-      <p className="text-sm text-slate-600">
-        {title} view will be implemented in {phase}.
-      </p>
-    </section>
-  );
-}
+import { SurveysPage } from './pages/SurveysPage';
 
 /**
  * Root application component wiring ErrorBoundary, AuthProvider, Router, and toast notifications.
@@ -67,7 +56,15 @@ export function App() {
                   }
                 />
                 <Route
-                  path="surveys"
+                  path="sessions"
+                  element={
+                    <ProtectedRoute anyProjectPermission="view_data" resourceName="Group Sessions">
+                      <GroupSessionsPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="surveys/*"
                   element={
                     <ProtectedRoute
                       globalPermission="manage_question_bank"
@@ -75,7 +72,7 @@ export function App() {
                       requireAny
                       resourceName="Surveys"
                     >
-                      <PhasePlaceholder title="Surveys" phase="Phase 7" />
+                      <SurveysPage />
                     </ProtectedRoute>
                   }
                 />
