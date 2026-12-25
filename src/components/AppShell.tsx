@@ -6,7 +6,7 @@ import {
   ShieldCheck,
   Users,
 } from 'lucide-react';
-import { NavLink, Outlet } from 'react-router';
+import { Link, NavLink, Outlet } from 'react-router';
 import {
   ROLE_BADGE_CLASSES,
   ROLE_LABELS,
@@ -15,6 +15,7 @@ import {
   usePermissions,
   type PermissionRequirement,
 } from '../auth';
+import { useProjects } from '../projects';
 import { RolePickerPage } from '../pages/RolePickerPage';
 import { RoleSwitcher } from './RoleSwitcher';
 
@@ -73,6 +74,7 @@ const NAV_ITEMS: readonly NavItem[] = [
 export function AppShell() {
   const { principal } = useAuth();
   const permissions = usePermissions();
+  const { activeProject } = useProjects();
 
   if (!principal) {
     return <RolePickerPage />;
@@ -134,6 +136,12 @@ export function AppShell() {
             <span className="hidden text-sm text-slate-500 md:inline">
               Demo Environment — Synthetic Data Only
             </span>
+            <Link
+              to="/projects"
+              className="rounded-md bg-indigo-50 px-2 py-1 text-sm font-medium text-indigo-700 hover:bg-indigo-100"
+            >
+              {activeProject ? `Project: ${activeProject.name}` : 'Select project'}
+            </Link>
           </div>
           <RoleSwitcher />
         </header>
