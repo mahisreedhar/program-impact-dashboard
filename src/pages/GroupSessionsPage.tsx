@@ -61,7 +61,7 @@ export function GroupSessionsPage() {
       <div
         role="status"
         aria-busy="true"
-        className="rounded-xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-600"
+        className="rounded-xl border border-stone-200 bg-white p-8 text-center text-sm text-stone-600"
       >
         Loading group sessions…
       </div>
@@ -77,27 +77,27 @@ export function GroupSessionsPage() {
     );
   } else if (projects.length === 0) {
     body = (
-      <div role="status" className="rounded-xl border border-slate-200 bg-white p-8 text-center">
-        <p className="font-medium text-slate-900">No accessible projects</p>
-        <p className="mt-1 text-sm text-slate-600">
+      <div role="status" className="rounded-xl border border-stone-200 bg-white p-8 text-center">
+        <p className="font-medium text-stone-900">No accessible projects</p>
+        <p className="mt-1 text-sm text-stone-600">
           Your current role has no projects with group session access.
         </p>
       </div>
     );
   } else if (!activeProject) {
     body = (
-      <div role="status" className="rounded-xl border border-slate-200 bg-white p-8 text-center">
-        <p className="font-medium text-slate-900">Select a project to view group sessions</p>
-        <p className="mt-1 text-sm text-slate-600">
+      <div role="status" className="rounded-xl border border-stone-200 bg-white p-8 text-center">
+        <p className="font-medium text-stone-900">Select a project to view group sessions</p>
+        <p className="mt-1 text-sm text-stone-600">
           Choose an active project using the project switcher above.
         </p>
       </div>
     );
   } else if (sessions.length === 0) {
     body = (
-      <div role="status" className="rounded-xl border border-slate-200 bg-white p-8 text-center">
-        <p className="font-medium text-slate-900">No group sessions recorded yet</p>
-        <p className="mt-1 text-sm text-slate-600">
+      <div role="status" className="rounded-xl border border-stone-200 bg-white p-8 text-center">
+        <p className="font-medium text-stone-900">No group sessions recorded yet</p>
+        <p className="mt-1 text-sm text-stone-600">
           {activeProject.name} has no caregiver or community workshops logged yet.
         </p>
       </div>
@@ -106,7 +106,7 @@ export function GroupSessionsPage() {
     body = (
       <div className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-sm text-slate-600">
+          <p className="text-sm text-stone-600">
             Showing {visibleSessions.length} of {sessions.length} sessions in {activeProject.name}.
           </p>
           <CustomSelect
@@ -115,20 +115,20 @@ export function GroupSessionsPage() {
             value={effectiveSiteFilter}
             options={siteFilterOptions}
             onChange={setSiteFilter}
-            buttonClassName="flex h-10 w-40 items-center justify-between gap-2 rounded-lg border border-slate-300 bg-white px-3 text-left text-sm text-slate-900 transition-colors hover:border-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+            buttonClassName="flex h-10 w-40 items-center justify-between gap-2 rounded-lg border border-stone-300 bg-white px-3 text-left text-sm text-stone-900 transition-colors hover:border-stone-400 focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600"
           />
         </div>
 
         {visibleSessions.length === 0 ? (
           <div
             role="status"
-            className="rounded-xl border border-slate-200 bg-white p-8 text-center"
+            className="rounded-xl border border-stone-200 bg-white p-8 text-center"
           >
-            <p className="font-medium text-slate-900">No sessions match this site filter</p>
+            <p className="font-medium text-stone-900">No sessions match this site filter</p>
             <button
               type="button"
               onClick={() => setSiteFilter('all')}
-              className="mt-3 rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
+              className="mt-3 rounded-lg border border-stone-300 px-3 py-1.5 text-sm font-medium text-stone-700 hover:bg-stone-50"
             >
               Clear site filter
             </button>
@@ -158,10 +158,10 @@ export function GroupSessionsPage() {
     <section aria-labelledby="sessions-heading" className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 id="sessions-heading" className="text-2xl font-semibold text-slate-900">
+          <h1 id="sessions-heading" className="text-2xl font-semibold text-stone-900">
             Group Sessions
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-stone-600">
             Community workshops, session topics, and alias-only participant attendance.
           </p>
         </div>
@@ -173,7 +173,7 @@ export function GroupSessionsPage() {
               <button
                 type="button"
                 onClick={() => setDialog({ kind: 'create' })}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-2 text-sm font-medium text-white hover:bg-indigo-700"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-800 px-3 py-2 text-sm font-medium text-white hover:bg-emerald-900"
               >
                 <Plus className="h-4 w-4" aria-hidden="true" />
                 New Session

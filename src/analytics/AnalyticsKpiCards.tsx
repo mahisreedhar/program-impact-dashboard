@@ -33,22 +33,22 @@ export function AnalyticsKpiCards({ kpis, activeFilter, onSelectFilter }: Analyt
               onClick={() => onSelectFilter(isActive ? null : kpi.key)}
               className={`flex h-full w-full flex-col justify-between rounded-xl border p-4 text-left shadow-sm transition-colors ${
                 isActive
-                  ? 'border-indigo-600 bg-indigo-50/60 ring-2 ring-indigo-600'
-                  : 'border-slate-200 bg-white hover:border-indigo-300 hover:bg-slate-50/60'
+                  ? 'border-emerald-800 bg-emerald-50/60 ring-2 ring-emerald-700'
+                  : 'border-stone-200 bg-white hover:border-emerald-300 hover:bg-stone-50/60'
               }`}
             >
               <div className="flex w-full items-start justify-between gap-2">
-                <span className="text-sm font-medium text-slate-700">{kpi.label}</span>
+                <span className="text-sm font-medium text-stone-700">{kpi.label}</span>
                 <Icon
-                  className={`h-4 w-4 shrink-0 ${isActive ? 'text-indigo-700' : 'text-indigo-600'}`}
+                  className={`h-4 w-4 shrink-0 ${isActive ? 'text-emerald-800' : 'text-emerald-700'}`}
                   aria-hidden="true"
                 />
               </div>
               <div className="mt-3 flex items-baseline gap-2">
-                <span className="text-3xl font-semibold text-slate-900">{kpi.count}</span>
-                <span className="text-sm font-medium text-indigo-700">{kpi.percentage}%</span>
+                <span className="text-3xl font-semibold text-stone-900">{kpi.count}</span>
+                <span className="text-sm font-medium text-emerald-800">{kpi.percentage}%</span>
               </div>
-              <p className="mt-1 text-xs text-slate-500">{kpi.detail}</p>
+              <p className="mt-1 text-xs text-stone-500">{kpi.detail}</p>
             </button>
           </li>
         );

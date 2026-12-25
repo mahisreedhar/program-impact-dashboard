@@ -170,7 +170,7 @@ export function QuestionFormDialog({
       : 'Add Project Question';
 
   return (
-    <div className="fixed inset-0 z-40 flex items-center justify-center bg-slate-900/40 p-4">
+    <div className="fixed inset-0 z-40 flex items-center justify-center bg-stone-900/40 p-4">
       <form
         role="dialog"
         aria-modal="true"
@@ -179,12 +179,12 @@ export function QuestionFormDialog({
         onKeyDown={(e) => e.key === 'Escape' && !busy && onClose()}
         className="max-h-[90vh] w-full max-w-lg space-y-4 overflow-y-auto rounded-xl bg-white p-6 shadow-xl"
       >
-        <h2 id={titleId} className="text-lg font-semibold text-slate-900">
+        <h2 id={titleId} className="text-lg font-semibold text-stone-900">
           {dialogTitle}
         </h2>
 
         <div>
-          <label htmlFor={promptId} className="mb-1.5 block text-xs font-medium text-slate-700">
+          <label htmlFor={promptId} className="mb-1.5 block text-xs font-medium text-stone-700">
             Question prompt
           </label>
           <input
@@ -194,13 +194,13 @@ export function QuestionFormDialog({
             value={prompt}
             onChange={(e) => setPrompt(e.target.value)}
             placeholder="e.g. Caregiver completed weekly check-in?"
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+            className="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm text-stone-900 focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600"
           />
         </div>
 
         <div className="grid gap-3 sm:grid-cols-2">
           <div>
-            <label htmlFor={sectionId} className="mb-1.5 block text-xs font-medium text-slate-700">
+            <label htmlFor={sectionId} className="mb-1.5 block text-xs font-medium text-stone-700">
               Section
             </label>
             <input
@@ -209,7 +209,7 @@ export function QuestionFormDialog({
               value={section}
               onChange={(e) => setSection(e.target.value)}
               placeholder="General"
-              className="h-10 w-full rounded-lg border border-slate-300 px-3 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+              className="h-10 w-full rounded-lg border border-stone-300 px-3 text-sm text-stone-900 focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600"
             />
           </div>
 
@@ -223,7 +223,7 @@ export function QuestionFormDialog({
 
         {needsOptions && (
           <div>
-            <label htmlFor={optionsId} className="mb-1.5 block text-xs font-medium text-slate-700">
+            <label htmlFor={optionsId} className="mb-1.5 block text-xs font-medium text-stone-700">
               Options (comma or newline separated)
             </label>
             <textarea
@@ -232,40 +232,40 @@ export function QuestionFormDialog({
               value={optionsText}
               onChange={(e) => setOptionsText(e.target.value)}
               placeholder="Morning, Midday, Afternoon"
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+              className="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm text-stone-900 focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600"
             />
           </div>
         )}
 
-        <div className="space-y-2 rounded-lg border border-slate-200 bg-slate-50 p-3">
-          <label className="flex items-center gap-2 text-sm text-slate-800">
+        <div className="space-y-2 rounded-lg border border-stone-200 bg-stone-50 p-3">
+          <label className="flex items-center gap-2 text-sm text-stone-800">
             <input
               type="checkbox"
               checked={required}
               onChange={(e) => setRequired(e.target.checked)}
-              className="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+              className="rounded border-stone-300 text-emerald-700 focus:ring-emerald-600"
             />
             <span>Required question</span>
           </label>
-          <label className="flex items-center gap-2 text-sm text-slate-800">
+          <label className="flex items-center gap-2 text-sm text-stone-800">
             <input
               type="checkbox"
               checked={prefillFromBaseline}
               onChange={(e) => setPrefillFromBaseline(e.target.checked)}
-              className="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+              className="rounded border-stone-300 text-emerald-700 focus:ring-emerald-600"
             />
             <span>Prefill endline answer from baseline</span>
           </label>
         </div>
 
         {mode === 'project' && eligibleParents.length > 0 && (
-          <div className="space-y-3 rounded-lg border border-slate-200 bg-slate-50 p-3">
-            <label className="flex items-center gap-2 text-sm font-medium text-slate-800">
+          <div className="space-y-3 rounded-lg border border-stone-200 bg-stone-50 p-3">
+            <label className="flex items-center gap-2 text-sm font-medium text-stone-800">
               <input
                 type="checkbox"
                 checked={hasVisibilityRule}
                 onChange={(e) => setHasVisibilityRule(e.target.checked)}
-                className="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                className="rounded border-stone-300 text-emerald-700 focus:ring-emerald-600"
               />
               <span>Show conditionally based on another question</span>
             </label>
@@ -300,7 +300,7 @@ export function QuestionFormDialog({
                   <div>
                     <label
                       htmlFor={equalsInputId}
-                      className="mb-1.5 block text-xs font-medium text-slate-700"
+                      className="mb-1.5 block text-xs font-medium text-stone-700"
                     >
                       Show when parent answer equals
                     </label>
@@ -309,7 +309,7 @@ export function QuestionFormDialog({
                       type={selectedParent?.type === 'number' ? 'number' : 'text'}
                       value={equalsRaw}
                       onChange={(e) => setEqualsRaw(e.target.value)}
-                      className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                      className="h-10 w-full rounded-lg border border-stone-300 bg-white px-3 text-sm text-stone-900 focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600"
                     />
                   </div>
                 )}
@@ -329,14 +329,14 @@ export function QuestionFormDialog({
             type="button"
             disabled={busy}
             onClick={onClose}
-            className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+            className="rounded-lg border border-stone-300 px-3 py-2 text-sm font-medium text-stone-700 hover:bg-stone-50"
           >
             Cancel
           </button>
           <button
             type="submit"
             disabled={busy}
-            className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-50"
+            className="rounded-lg bg-emerald-800 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-900 disabled:opacity-50"
           >
             {question ? 'Save changes' : 'Add question'}
           </button>

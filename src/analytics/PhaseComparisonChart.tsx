@@ -40,13 +40,13 @@ export function PhaseComparisonChart({
   return (
     <section
       aria-labelledby="phase-comparison-heading"
-      className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm"
+      className="rounded-xl border border-stone-200 bg-white p-4 shadow-sm"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 id="phase-comparison-heading" className="text-base font-medium text-slate-900">
+        <h2 id="phase-comparison-heading" className="text-base font-medium text-stone-900">
           Baseline vs. Endline Prevalence (%)
         </h2>
-        <p className="text-xs text-slate-500">
+        <p className="text-xs text-stone-500">
           Baseline (n={baselineAssessed}) vs. Endline (n={endlineAssessed})
         </p>
       </div>
@@ -59,8 +59,8 @@ export function PhaseComparisonChart({
             <YAxis allowDecimals={false} domain={[0, 100]} unit="%" />
             <Tooltip formatter={(value) => `${value}%`} />
             <Legend />
-            <Bar dataKey="Baseline" fill="#94a3b8" radius={[4, 4, 0, 0]} />
-            <Bar dataKey="Endline" fill="#4f46e5" radius={[4, 4, 0, 0]} />
+            <Bar dataKey="Baseline" fill="#a8a29e" radius={[4, 4, 0, 0]} />
+            <Bar dataKey="Endline" fill="#065f46" radius={[4, 4, 0, 0]} />
           </BarChart>
         </ResponsiveContainer>
       </div>

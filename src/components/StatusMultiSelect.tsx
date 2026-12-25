@@ -70,13 +70,13 @@ export function StatusMultiSelect({
 
   let triggerContent: React.ReactNode;
   if (selected.length === 0) {
-    triggerContent = <span className="truncate text-slate-900">All statuses</span>;
+    triggerContent = <span className="truncate text-stone-900">All statuses</span>;
   } else if (selected.length === 1) {
     triggerContent = <GrowthStatusBadge status={selected[0]!} />;
   } else {
     triggerContent = (
-      <span className="inline-flex items-center gap-1.5 truncate text-slate-900">
-        <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-indigo-50 px-1.5 text-xs font-semibold text-indigo-700">
+      <span className="inline-flex items-center gap-1.5 truncate text-stone-900">
+        <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-emerald-50 px-1.5 text-xs font-semibold text-emerald-800">
           {selected.length}
         </span>{' '}
         <span className="truncate">statuses</span>
@@ -89,7 +89,7 @@ export function StatusMultiSelect({
       <label
         id={labelId}
         htmlFor={buttonId}
-        className="mb-1.5 block text-xs font-medium text-slate-700"
+        className="mb-1.5 block text-xs font-medium text-stone-700"
       >
         {label}
       </label>
@@ -102,11 +102,11 @@ export function StatusMultiSelect({
         aria-expanded={open}
         aria-controls={open ? popoverId : undefined}
         onClick={() => setOpen((prev) => !prev)}
-        className="flex h-10 w-full items-center justify-between gap-2 rounded-lg border border-slate-300 bg-white px-3 text-left text-sm text-slate-900 transition-colors hover:border-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+        className="flex h-10 w-full items-center justify-between gap-2 rounded-lg border border-stone-300 bg-white px-3 text-left text-sm text-stone-900 transition-colors hover:border-stone-400 focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600"
       >
         <span className="flex min-w-0 items-center">{triggerContent}</span>
         <ChevronDown
-          className={`h-4 w-4 shrink-0 text-slate-400 transition-transform duration-150 ${
+          className={`h-4 w-4 shrink-0 text-stone-400 transition-transform duration-150 ${
             open ? 'rotate-180' : ''
           }`}
           aria-hidden="true"
@@ -118,15 +118,15 @@ export function StatusMultiSelect({
           id={popoverId}
           role="dialog"
           aria-labelledby={labelId}
-          className="absolute left-0 top-full z-30 mt-1.5 w-56 rounded-lg border border-slate-200 bg-white p-2 shadow-lg"
+          className="absolute left-0 top-full z-30 mt-1.5 w-56 rounded-lg border border-stone-200 bg-white p-2 shadow-lg"
         >
-          <div className="mb-1.5 flex items-center justify-between border-b border-slate-100 px-1.5 pb-1.5">
-            <span className="text-xs font-medium text-slate-500">Filter by status</span>
+          <div className="mb-1.5 flex items-center justify-between border-b border-stone-100 px-1.5 pb-1.5">
+            <span className="text-xs font-medium text-stone-500">Filter by status</span>
             {selected.length > 0 && (
               <button
                 type="button"
                 onClick={() => onChange([])}
-                className="text-xs font-medium text-indigo-600 hover:text-indigo-700 focus:outline-none focus:underline"
+                className="text-xs font-medium text-emerald-700 hover:text-emerald-800 focus:outline-none focus:underline"
               >
                 All / Clear
               </button>
@@ -138,12 +138,12 @@ export function StatusMultiSelect({
               const checked = selected.includes(status);
               return (
                 <li key={status}>
-                  <label className="flex cursor-pointer items-center gap-2.5 rounded-md px-2 py-1.5 text-sm hover:bg-slate-50">
+                  <label className="flex cursor-pointer items-center gap-2.5 rounded-md px-2 py-1.5 text-sm hover:bg-stone-50">
                     <input
                       type="checkbox"
                       checked={checked}
                       onChange={() => toggleStatus(status)}
-                      className="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                      className="h-4 w-4 rounded border-stone-300 text-emerald-700 focus:ring-emerald-600"
                     />
                     <GrowthStatusBadge status={status} />
                   </label>

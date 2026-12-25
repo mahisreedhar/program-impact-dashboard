@@ -5,7 +5,7 @@ const STATUS_BADGE_CLASSES: Readonly<Record<GrowthStatus, string>> = {
   Moderate: 'border-amber-200 bg-amber-50 text-amber-800',
   'At Risk': 'border-yellow-200 bg-yellow-50 text-yellow-800',
   Normal: 'border-emerald-200 bg-emerald-50 text-emerald-800',
-  Pending: 'border-slate-200 bg-slate-100 text-slate-700',
+  Pending: 'border-stone-200 bg-stone-100 text-stone-700',
 };
 
 /**

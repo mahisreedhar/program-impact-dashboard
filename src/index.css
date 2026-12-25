@@ -1,13 +1,31 @@
 @import 'tailwindcss';
 
+@theme {
+  --color-brand-primary: #065f46;
+  --color-brand-hover: #064e3b;
+  --color-brand-link: #047857;
+  --color-brand-soft: #ecfdf5;
+  --color-brand-soft-border: #a7f3d0;
+  --color-focus-ring: #059669;
+  --color-canvas: #fafaf9;
+  --color-surface: #ffffff;
+  --color-border-subtle: #e7e5e4;
+  --color-text-primary: #1c1917;
+}
+
 @layer base {
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-text-primary);
+  }
+
   a:focus-visible,
   button:focus-visible,
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible,
   summary:focus-visible {
-    outline: 2px solid var(--color-indigo-600);
+    outline: 2px solid var(--color-focus-ring);
     outline-offset: 2px;
   }
 }

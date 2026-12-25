@@ -34,7 +34,7 @@ export function QuestionBankTab() {
       <div
         role="status"
         aria-busy="true"
-        className="rounded-xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-600"
+        className="rounded-xl border border-stone-200 bg-white p-8 text-center text-sm text-stone-600"
       >
         Loading question bank…
       </div>
@@ -50,9 +50,9 @@ export function QuestionBankTab() {
     );
   } else if (questions.length === 0) {
     body = (
-      <div role="status" className="rounded-xl border border-slate-200 bg-white p-8 text-center">
-        <p className="font-medium text-slate-900">No questions in the bank yet</p>
-        <p className="mt-1 text-sm text-slate-600">
+      <div role="status" className="rounded-xl border border-stone-200 bg-white p-8 text-center">
+        <p className="font-medium text-stone-900">No questions in the bank yet</p>
+        <p className="mt-1 text-sm text-stone-600">
           Add reusable questions to make them available across all projects.
         </p>
       </div>
@@ -63,14 +63,14 @@ export function QuestionBankTab() {
         {questions.map((q) => (
           <li
             key={q.id}
-            className="flex flex-wrap items-start justify-between gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm"
+            className="flex flex-wrap items-start justify-between gap-4 rounded-xl border border-stone-200 bg-white p-4 shadow-sm"
           >
             <div className="min-w-0 flex-1 space-y-1.5">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700">
+                <span className="rounded-md bg-stone-100 px-2 py-0.5 text-xs font-medium text-stone-700">
                   {q.section?.trim() || DEFAULT_SURVEY_SECTION}
                 </span>
-                <span className="rounded-md bg-indigo-50 px-2 py-0.5 text-xs font-medium text-indigo-700">
+                <span className="rounded-md bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-800">
                   {QUESTION_TYPE_LABELS[q.type]}
                 </span>
                 {q.required && (
@@ -85,10 +85,10 @@ export function QuestionBankTab() {
                 )}
               </div>
 
-              <p className="text-sm font-medium text-slate-900">{q.prompt}</p>
+              <p className="text-sm font-medium text-stone-900">{q.prompt}</p>
 
               {q.options && q.options.length > 0 && (
-                <p className="text-xs text-slate-500">Options: {q.options.join(' · ')}</p>
+                <p className="text-xs text-stone-500">Options: {q.options.join(' · ')}</p>
               )}
             </div>
 
@@ -97,7 +97,7 @@ export function QuestionBankTab() {
                 type="button"
                 aria-label={`Edit question ${q.prompt}`}
                 onClick={() => setDialog({ kind: 'edit', question: q })}
-                className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                className="inline-flex items-center gap-1 rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 text-xs font-medium text-stone-700 hover:bg-stone-50"
               >
                 <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
                 Edit
@@ -131,8 +131,8 @@ export function QuestionBankTab() {
       <div className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-lg font-semibold text-slate-900">Reusable Question Bank</h2>
-            <p className="text-sm text-slate-600">
+            <h2 className="text-lg font-semibold text-stone-900">Reusable Question Bank</h2>
+            <p className="text-sm text-stone-600">
               Global questions included automatically in every project survey ({questions.length}{' '}
               total).
             </p>
@@ -140,7 +140,7 @@ export function QuestionBankTab() {
           <button
             type="button"
             onClick={() => setDialog({ kind: 'create' })}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-2 text-sm font-medium text-white hover:bg-indigo-700"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-800 px-3 py-2 text-sm font-medium text-white hover:bg-emerald-900"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             Add Question

@@ -119,27 +119,27 @@ export function AppShell() {
   );
 
   return (
-    <div className="flex min-h-screen bg-slate-50 text-slate-900">
+    <div className="flex min-h-screen bg-stone-50 text-stone-900">
       <a
         href="#main-content"
         onClick={(event) => {
           event.preventDefault();
           document.getElementById('main-content')?.focus();
         }}
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-indigo-600 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white focus:shadow-lg"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-emerald-800 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white focus:shadow-lg"
       >
         Skip to main content
       </a>
 
       <aside
         aria-label="Sidebar"
-        className="hidden w-64 shrink-0 flex-col border-r border-slate-200 bg-white md:flex"
+        className="hidden w-64 shrink-0 flex-col border-r border-stone-200 bg-white md:flex"
       >
-        <div className="flex h-16 items-center gap-2.5 border-b border-slate-200 px-6">
-          <ShieldCheck className="h-6 w-6 text-indigo-600" aria-hidden="true" />
+        <div className="flex h-16 items-center gap-2.5 border-b border-stone-200 px-6">
+          <ShieldCheck className="h-6 w-6 text-emerald-700" aria-hidden="true" />
           <div className="leading-tight">
-            <p className="text-sm font-semibold text-slate-900">Lakeside Program</p>
-            <p className="text-xs text-slate-500">Impact Dashboard</p>
+            <p className="text-sm font-semibold text-stone-900">Lakeside Program</p>
+            <p className="text-xs text-stone-500">Impact Dashboard</p>
           </div>
         </div>
         <nav aria-label="Primary navigation" className="flex-1 space-y-1 p-3">
@@ -151,8 +151,8 @@ export function AppShell() {
               className={({ isActive }) =>
                 `flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
                   isActive
-                    ? 'bg-indigo-50 text-indigo-700'
-                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                    ? 'bg-emerald-50 text-emerald-800'
+                    : 'text-stone-600 hover:bg-stone-100 hover:text-stone-900'
                 }`
               }
             >
@@ -162,8 +162,8 @@ export function AppShell() {
           ))}
         </nav>
 
-        <div className="border-t border-slate-200 p-4">
-          <p className="truncate text-sm font-medium text-slate-900">{principal.name}</p>
+        <div className="border-t border-stone-200 p-4">
+          <p className="truncate text-sm font-medium text-stone-900">{principal.name}</p>
           <span
             className={`mt-1 inline-block rounded-full border px-2 py-0.5 text-xs font-medium ${ROLE_BADGE_CLASSES[principal.role]}`}
           >
@@ -177,7 +177,7 @@ export function AppShell() {
           <div
             aria-hidden="true"
             onClick={() => setMobileNavOpen(false)}
-            className="fixed inset-0 bg-slate-900/40"
+            className="fixed inset-0 bg-stone-900/40"
           />
           <div
             id="mobile-nav-drawer"
@@ -186,12 +186,12 @@ export function AppShell() {
             aria-label="Mobile navigation"
             className="relative z-10 flex w-72 max-w-[85vw] flex-col bg-white shadow-xl"
           >
-            <div className="flex h-16 items-center justify-between border-b border-slate-200 px-4">
+            <div className="flex h-16 items-center justify-between border-b border-stone-200 px-4">
               <div className="flex items-center gap-2.5">
-                <ShieldCheck className="h-6 w-6 text-indigo-600" aria-hidden="true" />
+                <ShieldCheck className="h-6 w-6 text-emerald-700" aria-hidden="true" />
                 <div className="leading-tight">
-                  <p className="text-sm font-semibold text-slate-900">Lakeside Program</p>
-                  <p className="text-xs text-slate-500">Impact Dashboard</p>
+                  <p className="text-sm font-semibold text-stone-900">Lakeside Program</p>
+                  <p className="text-xs text-stone-500">Impact Dashboard</p>
                 </div>
               </div>
               <button
@@ -199,7 +199,7 @@ export function AppShell() {
                 autoFocus
                 aria-label="Close navigation menu"
                 onClick={() => setMobileNavOpen(false)}
-                className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-800"
+                className="rounded-lg p-2 text-stone-500 hover:bg-stone-100 hover:text-stone-800"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -218,8 +218,8 @@ export function AppShell() {
                   className={({ isActive }) =>
                     `flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
                       isActive
-                        ? 'bg-indigo-50 text-indigo-700'
-                        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                        ? 'bg-emerald-50 text-emerald-800'
+                        : 'text-stone-600 hover:bg-stone-100 hover:text-stone-900'
                     }`
                   }
                 >
@@ -229,8 +229,8 @@ export function AppShell() {
               ))}
             </nav>
 
-            <div className="border-t border-slate-200 p-4">
-              <p className="truncate text-sm font-medium text-slate-900">{principal.name}</p>
+            <div className="border-t border-stone-200 p-4">
+              <p className="truncate text-sm font-medium text-stone-900">{principal.name}</p>
               <span
                 className={`mt-1 inline-block rounded-full border px-2 py-0.5 text-xs font-medium ${ROLE_BADGE_CLASSES[principal.role]}`}
               >
@@ -242,7 +242,7 @@ export function AppShell() {
       )}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex min-h-16 flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-white px-4 py-2 sm:px-6">
+        <header className="flex min-h-16 flex-wrap items-center justify-between gap-2 border-b border-stone-200 bg-white px-4 py-2 sm:px-6">
           <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
             <button
               type="button"
@@ -250,19 +250,19 @@ export function AppShell() {
               aria-expanded={mobileNavOpen}
               aria-controls="mobile-nav-drawer"
               onClick={() => setMobileNavOpen(true)}
-              className="inline-flex items-center justify-center rounded-lg border border-slate-200 p-2 text-slate-700 hover:bg-slate-50 md:hidden"
+              className="inline-flex items-center justify-center rounded-lg border border-stone-200 p-2 text-stone-700 hover:bg-stone-50 md:hidden"
             >
               <Menu className="h-5 w-5" aria-hidden="true" />
             </button>
-            <span className="truncate text-sm font-medium text-slate-900 sm:inline md:hidden">
+            <span className="truncate text-sm font-medium text-stone-900 sm:inline md:hidden">
               Lakeside Program
             </span>
-            <span className="hidden text-sm text-slate-500 lg:inline">
+            <span className="hidden text-sm text-stone-500 lg:inline">
               Demo Environment — Synthetic Data Only
             </span>
             <Link
               to="/projects"
-              className="max-w-44 truncate rounded-md bg-indigo-50 px-2.5 py-1 text-xs font-medium text-indigo-700 hover:bg-indigo-100 sm:max-w-xs sm:text-sm"
+              className="max-w-44 truncate rounded-md bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-800 hover:bg-emerald-100 sm:max-w-xs sm:text-sm"
             >
               {activeProject ? `Project: ${activeProject.name}` : 'Select project'}
             </Link>

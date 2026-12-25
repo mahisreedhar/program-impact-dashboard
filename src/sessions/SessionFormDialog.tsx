@@ -112,7 +112,7 @@ export function SessionFormDialog({
   };
 
   return (
-    <div className="fixed inset-0 z-40 flex items-center justify-center bg-slate-900/40 p-4">
+    <div className="fixed inset-0 z-40 flex items-center justify-center bg-stone-900/40 p-4">
       <form
         role="dialog"
         aria-modal="true"
@@ -121,14 +121,14 @@ export function SessionFormDialog({
         onKeyDown={(e) => e.key === 'Escape' && !busy && onClose()}
         className="max-h-[90vh] w-full max-w-lg space-y-4 overflow-y-auto rounded-xl bg-white p-6 shadow-xl"
       >
-        <h2 id={titleId} className="text-lg font-semibold text-slate-900">
+        <h2 id={titleId} className="text-lg font-semibold text-stone-900">
           {session ? 'Edit Group Session' : 'New Group Session'}
         </h2>
 
         <div>
           <label
             htmlFor={sessionTitleId}
-            className="mb-1.5 block text-xs font-medium text-slate-700"
+            className="mb-1.5 block text-xs font-medium text-stone-700"
           >
             Session title
           </label>
@@ -139,13 +139,13 @@ export function SessionFormDialog({
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder="e.g. Caregiver Peer Workshop"
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+            className="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm text-stone-900 focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600"
           />
         </div>
 
         <div className="grid gap-3 sm:grid-cols-2">
           <div>
-            <label htmlFor={dateId} className="mb-1.5 block text-xs font-medium text-slate-700">
+            <label htmlFor={dateId} className="mb-1.5 block text-xs font-medium text-stone-700">
               Session date
             </label>
             <input
@@ -153,7 +153,7 @@ export function SessionFormDialog({
               type="date"
               value={date}
               onChange={(e) => setDate(e.target.value)}
-              className="h-10 w-full rounded-lg border border-slate-300 px-3 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+              className="h-10 w-full rounded-lg border border-stone-300 px-3 text-sm text-stone-900 focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600"
             />
           </div>
 
@@ -166,7 +166,7 @@ export function SessionFormDialog({
         </div>
 
         <div className="space-y-2">
-          <label htmlFor={topicsId} className="block text-xs font-medium text-slate-700">
+          <label htmlFor={topicsId} className="block text-xs font-medium text-stone-700">
             Topics (comma separated)
           </label>
           <input
@@ -175,7 +175,7 @@ export function SessionFormDialog({
             value={topicsText}
             onChange={(e) => setTopicsText(e.target.value)}
             placeholder="Balanced Meals, Hydration Habits"
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+            className="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm text-stone-900 focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600"
           />
           <div className="flex flex-wrap gap-1.5">
             {SUGGESTED_SESSION_TOPICS.map((topic) => {
@@ -187,8 +187,8 @@ export function SessionFormDialog({
                   onClick={() => toggleTopic(topic)}
                   className={`rounded-full border px-2.5 py-0.5 text-xs transition-colors ${
                     active
-                      ? 'border-indigo-300 bg-indigo-50 font-medium text-indigo-700'
-                      : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                      ? 'border-emerald-300 bg-emerald-50 font-medium text-emerald-800'
+                      : 'border-stone-200 bg-white text-stone-600 hover:bg-stone-50'
                   }`}
                 >
                   {topic}
@@ -200,14 +200,14 @@ export function SessionFormDialog({
 
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <label htmlFor={searchId} className="text-xs font-medium text-slate-700">
+            <label htmlFor={searchId} className="text-xs font-medium text-stone-700">
               Attendees ({selectedIds.length} selected, alias-only)
             </label>
             {selectedIds.length > 0 && (
               <button
                 type="button"
                 onClick={() => setSelectedIds([])}
-                className="text-xs font-medium text-indigo-600 hover:text-indigo-700"
+                className="text-xs font-medium text-emerald-700 hover:text-emerald-800"
               >
                 Clear attendees
               </button>
@@ -219,30 +219,30 @@ export function SessionFormDialog({
             value={attendeeSearch}
             onChange={(e) => setAttendeeSearch(e.target.value)}
             placeholder="Filter participants by alias or site…"
-            className="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+            className="w-full rounded-lg border border-stone-300 px-3 py-1.5 text-sm text-stone-900 focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600"
           />
           <fieldset
             aria-label="Attendee checklist"
-            className="max-h-40 space-y-1 overflow-y-auto rounded-lg border border-slate-200 bg-slate-50 p-2"
+            className="max-h-40 space-y-1 overflow-y-auto rounded-lg border border-stone-200 bg-stone-50 p-2"
           >
             {filteredParticipants.length === 0 ? (
-              <p className="p-2 text-xs text-slate-500">No participants match your search.</p>
+              <p className="p-2 text-xs text-stone-500">No participants match your search.</p>
             ) : (
               filteredParticipants.map((p) => (
                 <label
                   key={p.id}
-                  className="flex cursor-pointer items-center justify-between rounded px-2 py-1 text-sm text-slate-800 hover:bg-white"
+                  className="flex cursor-pointer items-center justify-between rounded px-2 py-1 text-sm text-stone-800 hover:bg-white"
                 >
                   <span className="flex items-center gap-2">
                     <input
                       type="checkbox"
                       checked={selectedIds.includes(p.id)}
                       onChange={() => toggleAttendee(p.id)}
-                      className="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                      className="rounded border-stone-300 text-emerald-700 focus:ring-emerald-600"
                     />
                     <span>{p.alias}</span>
                   </span>
-                  <span className="text-xs text-slate-500">{p.siteCode}</span>
+                  <span className="text-xs text-stone-500">{p.siteCode}</span>
                 </label>
               ))
             )}
@@ -250,7 +250,7 @@ export function SessionFormDialog({
         </div>
 
         <div>
-          <label htmlFor={notesId} className="mb-1.5 block text-xs font-medium text-slate-700">
+          <label htmlFor={notesId} className="mb-1.5 block text-xs font-medium text-stone-700">
             Notes (optional)
           </label>
           <textarea
@@ -259,7 +259,7 @@ export function SessionFormDialog({
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             placeholder="Synthetic group session observation notes"
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+            className="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm text-stone-900 focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600"
           />
         </div>
 
@@ -274,14 +274,14 @@ export function SessionFormDialog({
             type="button"
             disabled={busy}
             onClick={onClose}
-            className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+            className="rounded-lg border border-stone-300 px-3 py-2 text-sm font-medium text-stone-700 hover:bg-stone-50"
           >
             Cancel
           </button>
           <button
             type="submit"
             disabled={busy}
-            className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-50"
+            className="rounded-lg bg-emerald-800 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-900 disabled:opacity-50"
           >
             {session ? 'Save changes' : 'Create session'}
           </button>

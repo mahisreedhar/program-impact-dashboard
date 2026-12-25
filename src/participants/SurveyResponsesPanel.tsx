@@ -119,7 +119,7 @@ function AnswerEditorField({
           aria-label={inputLabel}
           value={String(draft)}
           onChange={(e) => onChange(e.target.value)}
-          className="w-36 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+          className="w-36 rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 text-sm text-stone-900 focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600"
         />
       );
     case 'boolean':
@@ -128,7 +128,7 @@ function AnswerEditorField({
           aria-label={inputLabel}
           value={draft ? 'true' : 'false'}
           onChange={(e) => onChange(e.target.value === 'true')}
-          className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+          className="rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 text-sm text-stone-900 focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600"
         >
           <option value="true">Yes</option>
           <option value="false">No</option>
@@ -140,7 +140,7 @@ function AnswerEditorField({
           aria-label={inputLabel}
           value={String(draft)}
           onChange={(e) => onChange(e.target.value)}
-          className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+          className="rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 text-sm text-stone-900 focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600"
         >
           {(question.options ?? []).map((opt) => (
             <option key={opt} value={opt}>
@@ -156,7 +156,7 @@ function AnswerEditorField({
           {(question.options ?? []).map((opt) => {
             const checked = selected.includes(opt);
             return (
-              <label key={opt} className="inline-flex items-center gap-1.5 text-sm text-slate-700">
+              <label key={opt} className="inline-flex items-center gap-1.5 text-sm text-stone-700">
                 <input
                   type="checkbox"
                   checked={checked}
@@ -166,7 +166,7 @@ function AnswerEditorField({
                       : [...selected, opt];
                     onChange(next);
                   }}
-                  className="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                  className="rounded border-stone-300 text-emerald-700 focus:ring-emerald-600"
                 />
                 <span>{opt}</span>
               </label>
@@ -182,7 +182,7 @@ function AnswerEditorField({
           aria-label={inputLabel}
           value={String(draft)}
           onChange={(e) => onChange(e.target.value)}
-          className="w-full max-w-md rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+          className="w-full max-w-md rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 text-sm text-stone-900 focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600"
         />
       );
   }
@@ -244,23 +244,23 @@ export function SurveyResponsesPanel({
   return (
     <section
       aria-labelledby="survey-responses-heading"
-      className="space-y-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
+      className="space-y-4 rounded-xl border border-stone-200 bg-white p-5 shadow-sm"
     >
       <div>
-        <h2 id="survey-responses-heading" className="text-lg font-semibold text-slate-900">
+        <h2 id="survey-responses-heading" className="text-lg font-semibold text-stone-900">
           Survey Responses
         </h2>
-        <p className="mt-0.5 text-xs text-slate-600">
+        <p className="mt-0.5 text-xs text-stone-600">
           Recorded caregiver and household survey answers across participant visits.
         </p>
       </div>
 
       {sortedVisits.length === 0 ? (
-        <p className="rounded-lg border border-dashed border-slate-200 p-6 text-center text-sm text-slate-600">
+        <p className="rounded-lg border border-dashed border-stone-200 p-6 text-center text-sm text-stone-600">
           No visits recorded yet, so there are no survey responses to display.
         </p>
       ) : sortedQuestions.length === 0 ? (
-        <p className="rounded-lg border border-dashed border-slate-200 p-6 text-center text-sm text-slate-600">
+        <p className="rounded-lg border border-dashed border-stone-200 p-6 text-center text-sm text-stone-600">
           No active survey questions configured for this project.
         </p>
       ) : (
@@ -269,10 +269,10 @@ export function SurveyResponsesPanel({
             const phaseLabel = visit.phase === 'baseline' ? 'Baseline' : 'Endline';
             return (
               <div key={visit.id} className="space-y-2">
-                <h3 className="text-sm font-semibold text-slate-800">
+                <h3 className="text-sm font-semibold text-stone-800">
                   {phaseLabel} Survey · <span className="font-mono text-xs">{visit.date}</span>
                 </h3>
-                <ul className="divide-y divide-slate-100 rounded-lg border border-slate-200">
+                <ul className="divide-y divide-stone-100 rounded-lg border border-stone-200">
                   {sortedQuestions.map((question) => {
                     const answer = answerLookup.get(`${visit.id}:${question.id}`);
                     const isEditing =
@@ -284,10 +284,10 @@ export function SurveyResponsesPanel({
                         className="flex flex-wrap items-start justify-between gap-3 px-4 py-3"
                       >
                         <div className="min-w-0 flex-1 space-y-1.5">
-                          <p className="text-sm font-medium text-slate-900">
+                          <p className="text-sm font-medium text-stone-900">
                             {question.prompt}
                             {question.required && (
-                              <span className="ml-1.5 text-xs font-normal text-slate-500">
+                              <span className="ml-1.5 text-xs font-normal text-stone-500">
                                 (Required)
                               </span>
                             )}
@@ -304,7 +304,7 @@ export function SurveyResponsesPanel({
                                 type="button"
                                 disabled={saving}
                                 onClick={() => void handleSave(question)}
-                                className="inline-flex items-center gap-1 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-700 disabled:opacity-50"
+                                className="inline-flex items-center gap-1 rounded-lg bg-emerald-800 px-3 py-1.5 text-xs font-medium text-white hover:bg-emerald-900 disabled:opacity-50"
                               >
                                 <Check className="h-3.5 w-3.5" aria-hidden="true" />
                                 Save
@@ -313,7 +313,7 @@ export function SurveyResponsesPanel({
                                 type="button"
                                 disabled={saving}
                                 onClick={() => setEditing(null)}
-                                className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                                className="inline-flex items-center gap-1 rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 text-xs font-medium text-stone-700 hover:bg-stone-50"
                               >
                                 <X className="h-3.5 w-3.5" aria-hidden="true" />
                                 Cancel
@@ -322,7 +322,7 @@ export function SurveyResponsesPanel({
                           ) : (
                             <p
                               className={`text-sm ${
-                                answer ? 'text-slate-700' : 'italic text-slate-400'
+                                answer ? 'text-stone-700' : 'italic text-stone-400'
                               }`}
                             >
                               {formatAnswerValue(answer?.value)}
@@ -342,7 +342,7 @@ export function SurveyResponsesPanel({
                                   draft: toInitialDraft(question, answer),
                                 })
                               }
-                              className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                              className="inline-flex items-center gap-1 rounded-lg border border-stone-300 bg-white px-2.5 py-1 text-xs font-medium text-stone-700 hover:bg-stone-50"
                             >
                               <Pencil className="h-3 w-3" aria-hidden="true" />
                               Edit

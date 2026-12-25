@@ -22,7 +22,7 @@ export function ProjectSwitcher() {
       options={options}
       placeholder="Select a project…"
       onChange={(value) => setActiveProject(value || null)}
-      buttonClassName="flex h-10 w-56 items-center justify-between gap-2 rounded-lg border border-slate-300 bg-white px-3 text-left text-sm text-slate-900 transition-colors hover:border-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+      buttonClassName="flex h-10 w-56 items-center justify-between gap-2 rounded-lg border border-stone-300 bg-white px-3 text-left text-sm text-stone-900 transition-colors hover:border-stone-400 focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600"
       menuAlign="right"
     />
   );

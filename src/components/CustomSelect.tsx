@@ -151,11 +151,11 @@ export function CustomSelect({
 
   const defaultLabelClass =
     labelLayout === 'inline'
-      ? 'whitespace-nowrap text-sm text-slate-600'
-      : 'mb-1.5 block text-xs font-medium text-slate-700';
+      ? 'whitespace-nowrap text-sm text-stone-600'
+      : 'mb-1.5 block text-xs font-medium text-stone-700';
 
   const defaultButtonClass =
-    'flex h-10 w-full items-center justify-between gap-2 rounded-lg border border-slate-300 bg-white px-3 text-left text-sm text-slate-900 transition-colors hover:border-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500';
+    'flex h-10 w-full items-center justify-between gap-2 rounded-lg border border-stone-300 bg-white px-3 text-left text-sm text-stone-900 transition-colors hover:border-stone-400 focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600';
 
   const wrapperClass =
     labelLayout === 'inline'
@@ -182,11 +182,11 @@ export function CustomSelect({
           onClick={() => (open ? closeMenu(false) : openMenu())}
           className={buttonClassName ?? defaultButtonClass}
         >
-          <span className={`truncate ${selectedOption ? 'text-slate-900' : 'text-slate-400'}`}>
+          <span className={`truncate ${selectedOption ? 'text-stone-900' : 'text-stone-400'}`}>
             {selectedOption?.label ?? placeholder}
           </span>
           <ChevronDown
-            className={`h-4 w-4 shrink-0 text-slate-400 transition-transform duration-150 ${
+            className={`h-4 w-4 shrink-0 text-stone-400 transition-transform duration-150 ${
               open ? 'rotate-180' : ''
             }`}
             aria-hidden="true"
@@ -198,7 +198,7 @@ export function CustomSelect({
             id={listboxId}
             role="listbox"
             aria-labelledby={labelId}
-            className={`absolute ${menuPositionClass} ${menuAlignClass} z-30 max-h-60 min-w-full overflow-auto rounded-lg border border-slate-200 bg-white py-1 shadow-lg`}
+            className={`absolute ${menuPositionClass} ${menuAlignClass} z-30 max-h-60 min-w-full overflow-auto rounded-lg border border-stone-200 bg-white py-1 shadow-lg`}
           >
             {options.map((opt, idx) => {
               const isSelected = opt.value === value;
@@ -215,17 +215,17 @@ export function CustomSelect({
                   onClick={() => selectOption(opt)}
                   className={`flex cursor-pointer items-center justify-between gap-2 px-3 py-2 text-sm transition-colors ${
                     opt.disabled
-                      ? 'cursor-not-allowed text-slate-400'
+                      ? 'cursor-not-allowed text-stone-400'
                       : isHighlighted
-                        ? 'bg-slate-100 text-slate-900'
+                        ? 'bg-stone-100 text-stone-900'
                         : isSelected
-                          ? 'bg-indigo-50/60 font-medium text-indigo-700'
-                          : 'text-slate-700 hover:bg-slate-50'
+                          ? 'bg-emerald-50/60 font-medium text-emerald-800'
+                          : 'text-stone-700 hover:bg-stone-50'
                   }`}
                 >
                   <span className="truncate">{opt.label}</span>
                   {isSelected && (
-                    <Check className="h-4 w-4 shrink-0 text-indigo-600" aria-hidden="true" />
+                    <Check className="h-4 w-4 shrink-0 text-emerald-700" aria-hidden="true" />
                   )}
                 </li>
               );

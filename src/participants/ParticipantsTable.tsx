@@ -56,7 +56,7 @@ function SortHeader({
       <button
         type="button"
         onClick={() => onSort(columnKey)}
-        className="inline-flex items-center gap-1 text-left font-medium uppercase tracking-wide text-slate-600 hover:text-slate-900"
+        className="inline-flex items-center gap-1 text-left font-medium uppercase tracking-wide text-stone-600 hover:text-stone-900"
       >
         <span>{label}</span>
         <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -81,13 +81,13 @@ export function ParticipantsTable({
   const { items, page, pageSize, totalItems, totalPages, startIndex, endIndex } = pagination;
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white shadow-sm">
+    <div className="rounded-xl border border-stone-200 bg-white shadow-sm">
       <div className="overflow-x-auto px-4 pt-3">
         <table aria-label="Participants directory" className="w-full text-left text-sm">
           <caption className="sr-only">
             Alias-only list of enrolled participants, visit phases, and derived growth statuses
           </caption>
-          <thead className="border-b border-slate-200 text-xs text-slate-500">
+          <thead className="border-b border-stone-200 text-xs text-stone-500">
             <tr>
               <SortHeader
                 label="Participant"
@@ -138,7 +138,7 @@ export function ParticipantsTable({
               />
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100">
+          <tbody className="divide-y divide-stone-100">
             {items.map((row) => {
               const detailPath = `/participants/${row.participant.id}`;
               return (
@@ -151,25 +151,25 @@ export function ParticipantsTable({
                     }
                     onSelectParticipant(row.participant.id);
                   }}
-                  className="cursor-pointer transition-colors hover:bg-slate-50"
+                  className="cursor-pointer transition-colors hover:bg-stone-50"
                 >
-                  <td className="py-3 pr-4 font-medium text-indigo-700">
+                  <td className="py-3 pr-4 font-medium text-emerald-800">
                     <Link
                       to={detailPath}
-                      className="hover:underline focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+                      className="hover:underline focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:ring-offset-2"
                     >
                       {row.participant.alias}
                     </Link>
                   </td>
-                  <td className="py-3 pr-4 text-slate-700">{row.participant.caregiverAlias}</td>
-                  <td className="py-3 pr-4 text-slate-700">{row.projectName}</td>
-                  <td className="py-3 pr-4 font-mono text-xs text-slate-700">
+                  <td className="py-3 pr-4 text-stone-700">{row.participant.caregiverAlias}</td>
+                  <td className="py-3 pr-4 text-stone-700">{row.projectName}</td>
+                  <td className="py-3 pr-4 font-mono text-xs text-stone-700">
                     {row.participant.siteCode}
                   </td>
-                  <td className="py-3 pr-4 capitalize text-slate-700">{row.participant.sex}</td>
-                  <td className="py-3 pr-4 text-slate-700">{row.participant.ageMonths}</td>
-                  <td className="py-3 pr-4 text-slate-700">{PHASE_LABELS[row.phaseStatus]}</td>
-                  <td className="py-3 pr-4 font-mono text-xs text-slate-700">
+                  <td className="py-3 pr-4 capitalize text-stone-700">{row.participant.sex}</td>
+                  <td className="py-3 pr-4 text-stone-700">{row.participant.ageMonths}</td>
+                  <td className="py-3 pr-4 text-stone-700">{PHASE_LABELS[row.phaseStatus]}</td>
+                  <td className="py-3 pr-4 font-mono text-xs text-stone-700">
                     {row.latestVisitDate ?? 'Pending'}
                   </td>
                   <td className="py-3">
@@ -182,7 +182,7 @@ export function ParticipantsTable({
         </table>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 px-4 py-3 text-sm text-slate-600">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-stone-200 px-4 py-3 text-sm text-stone-600">
         <div className="flex items-center gap-3">
           <span>
             Showing {startIndex}–{endIndex} of {totalItems}
@@ -191,17 +191,17 @@ export function ParticipantsTable({
             id={pageSizeId}
             label="Rows per page"
             labelLayout="inline"
-            labelClassName="whitespace-nowrap text-xs text-slate-600"
+            labelClassName="whitespace-nowrap text-xs text-stone-600"
             value={String(pageSize)}
             options={PAGE_SIZE_OPTIONS}
             onChange={(value) => onPageSizeChange(Number(value))}
-            buttonClassName="flex h-8 w-20 items-center justify-between gap-1.5 rounded-md border border-slate-300 bg-white px-2.5 text-left text-xs text-slate-900 transition-colors hover:border-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+            buttonClassName="flex h-8 w-20 items-center justify-between gap-1.5 rounded-md border border-stone-300 bg-white px-2.5 text-left text-xs text-stone-900 transition-colors hover:border-stone-400 focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600"
             menuPlacement="top"
           />
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-xs text-slate-600">
+          <span className="text-xs text-stone-600">
             Page {page} of {totalPages}
           </span>
           <button
@@ -209,7 +209,7 @@ export function ParticipantsTable({
             onClick={() => onPageChange(page - 1)}
             disabled={page <= 1}
             aria-label="Previous page"
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex items-center gap-1 rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 text-xs font-medium text-stone-700 hover:bg-stone-50 disabled:cursor-not-allowed disabled:opacity-50"
           >
             <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
             Previous
@@ -219,7 +219,7 @@ export function ParticipantsTable({
             onClick={() => onPageChange(page + 1)}
             disabled={page >= totalPages}
             aria-label="Next page"
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex items-center gap-1 rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 text-xs font-medium text-stone-700 hover:bg-stone-50 disabled:cursor-not-allowed disabled:opacity-50"
           >
             Next
             <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />

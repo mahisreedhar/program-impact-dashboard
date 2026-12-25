@@ -18,11 +18,11 @@ export const ROLE_DESCRIPTIONS: Record<RoleName, string> = {
 };
 
 export const ROLE_BADGE_CLASSES: Record<RoleName, string> = {
-  superuser: 'bg-purple-100 text-purple-800 border-purple-200',
-  global_admin: 'bg-indigo-100 text-indigo-800 border-indigo-200',
-  project_manager: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+  superuser: 'bg-stone-800 text-stone-50 border-stone-800',
+  global_admin: 'bg-teal-50 text-teal-800 border-teal-200',
+  project_manager: 'bg-emerald-50 text-emerald-800 border-emerald-200',
   data_editor: 'bg-amber-100 text-amber-800 border-amber-200',
-  viewer: 'bg-slate-100 text-slate-700 border-slate-200',
+  viewer: 'bg-stone-100 text-stone-700 border-stone-200',
 };
 
 export const DEMO_ROLE_PRINCIPAL_IDS = [

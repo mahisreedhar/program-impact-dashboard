@@ -32,7 +32,7 @@ export function ConfirmDialog({
   };
 
   return (
-    <div className="fixed inset-0 z-40 flex items-center justify-center bg-slate-900/40 p-4">
+    <div className="fixed inset-0 z-40 flex items-center justify-center bg-stone-900/40 p-4">
       <div
         role="alertdialog"
         aria-modal="true"
@@ -40,17 +40,17 @@ export function ConfirmDialog({
         onKeyDown={(e) => e.key === 'Escape' && !busy && onClose()}
         className="w-full max-w-md rounded-xl bg-white p-6 shadow-xl"
       >
-        <h2 id={titleId} className="text-lg font-semibold text-slate-900">
+        <h2 id={titleId} className="text-lg font-semibold text-stone-900">
           {title}
         </h2>
-        <p className="mt-2 text-sm text-slate-600">{description}</p>
+        <p className="mt-2 text-sm text-stone-600">{description}</p>
         <div className="mt-4 flex justify-end gap-2">
           <button
             type="button"
             autoFocus
             disabled={busy}
             onClick={onClose}
-            className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+            className="rounded-lg border border-stone-300 px-3 py-2 text-sm font-medium text-stone-700 hover:bg-stone-50 disabled:opacity-50"
           >
             Cancel
           </button>

@@ -16,7 +16,7 @@ const STATUS_BADGE_CLASSES: Record<GrowthStatus, string> = {
   Moderate: 'border-amber-200 bg-amber-50 text-amber-800',
   'At Risk': 'border-yellow-200 bg-yellow-50 text-yellow-800',
   Normal: 'border-emerald-200 bg-emerald-50 text-emerald-800',
-  Pending: 'border-slate-200 bg-slate-100 text-slate-700',
+  Pending: 'border-stone-200 bg-stone-100 text-stone-700',
 };
 
 function formatScore(value: number | null, decimals = 2): string {
@@ -47,14 +47,14 @@ export function AnalyticsDrilldownTable({
   return (
     <section
       aria-labelledby="drilldown-heading"
-      className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm"
+      className="rounded-xl border border-stone-200 bg-white p-4 shadow-sm"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 id="drilldown-heading" className="text-base font-medium text-slate-900">
+          <h2 id="drilldown-heading" className="text-base font-medium text-stone-900">
             Participant Growth Drilldown
           </h2>
-          <p className="mt-0.5 text-xs text-slate-600">
+          <p className="mt-0.5 text-xs text-stone-600">
             Showing {rows.length} of {totalCount} participants
             {activeFilterLabel ? ` · Filter: ${activeFilterLabel}` : ''}
           </p>
@@ -64,7 +64,7 @@ export function AnalyticsDrilldownTable({
             <button
               type="button"
               onClick={onClearFilter}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-sm font-medium text-stone-700 hover:bg-stone-50"
             >
               <X className="h-4 w-4" aria-hidden="true" />
               Clear filter
@@ -74,7 +74,7 @@ export function AnalyticsDrilldownTable({
             type="button"
             onClick={onDownloadCsv}
             disabled={rows.length === 0}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-800 px-3 py-1.5 text-sm font-medium text-white hover:bg-emerald-900 disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Download className="h-4 w-4" aria-hidden="true" />
             Download CSV
@@ -83,7 +83,7 @@ export function AnalyticsDrilldownTable({
       </div>
 
       {rows.length === 0 ? (
-        <div className="mt-6 rounded-lg border border-dashed border-slate-200 p-6 text-center text-sm text-slate-600">
+        <div className="mt-6 rounded-lg border border-dashed border-stone-200 p-6 text-center text-sm text-stone-600">
           No participants match the current filter.
         </div>
       ) : (
@@ -92,7 +92,7 @@ export function AnalyticsDrilldownTable({
             <caption className="sr-only">
               Alias-only participant anthropometric z-scores, MUAC, and classifications
             </caption>
-            <thead className="border-b border-slate-200 text-xs uppercase text-slate-500">
+            <thead className="border-b border-stone-200 text-xs uppercase text-stone-500">
               <tr>
                 <th scope="col" className="py-2 pr-4 font-medium">
                   Participant
@@ -123,25 +123,25 @@ export function AnalyticsDrilldownTable({
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-stone-100">
               {rows.map((row) => {
                 const flags = getRowFlags(row);
                 return (
                   <tr key={row.participantId}>
-                    <td className="py-2.5 pr-4 font-medium text-slate-900">{row.alias}</td>
-                    <td className="py-2.5 pr-4 text-slate-700">{row.siteCode}</td>
-                    <td className="py-2.5 pr-4 capitalize text-slate-700">{row.sex}</td>
-                    <td className="py-2.5 pr-4 text-slate-700">{row.ageMonths}</td>
-                    <td className="py-2.5 pr-4 font-mono text-xs text-slate-700">
+                    <td className="py-2.5 pr-4 font-medium text-stone-900">{row.alias}</td>
+                    <td className="py-2.5 pr-4 text-stone-700">{row.siteCode}</td>
+                    <td className="py-2.5 pr-4 capitalize text-stone-700">{row.sex}</td>
+                    <td className="py-2.5 pr-4 text-stone-700">{row.ageMonths}</td>
+                    <td className="py-2.5 pr-4 font-mono text-xs text-stone-700">
                       {formatScore(row.scores.haz)}
                     </td>
-                    <td className="py-2.5 pr-4 font-mono text-xs text-slate-700">
+                    <td className="py-2.5 pr-4 font-mono text-xs text-stone-700">
                       {formatScore(row.scores.waz)}
                     </td>
-                    <td className="py-2.5 pr-4 font-mono text-xs text-slate-700">
+                    <td className="py-2.5 pr-4 font-mono text-xs text-stone-700">
                       {formatScore(row.scores.whz)}
                     </td>
-                    <td className="py-2.5 pr-4 font-mono text-xs text-slate-700">
+                    <td className="py-2.5 pr-4 font-mono text-xs text-stone-700">
                       {formatScore(row.muacCm, 1)}
                     </td>
                     <td className="py-2.5">
@@ -154,7 +154,7 @@ export function AnalyticsDrilldownTable({
                         {flags.map((flag) => (
                           <span
                             key={flag}
-                            className="inline-block rounded bg-slate-100 px-1.5 py-0.5 text-xs text-slate-700"
+                            className="inline-block rounded bg-stone-100 px-1.5 py-0.5 text-xs text-stone-700"
                           >
                             {flag}
                           </span>

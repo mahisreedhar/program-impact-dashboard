@@ -23,29 +23,29 @@ export function NotAuthorizedPage({ requiredPermission, resourceName }: NotAutho
         <ShieldAlert className="h-10 w-10" aria-hidden="true" />
       </div>
 
-      <h1 id="not-authorized-heading" className="mt-4 text-2xl font-semibold text-slate-900">
+      <h1 id="not-authorized-heading" className="mt-4 text-2xl font-semibold text-stone-900">
         No Access
       </h1>
 
-      <p className="mt-2 text-sm text-slate-600">
+      <p className="mt-2 text-sm text-stone-600">
         {resourceName
           ? `Your active role does not have permission to access ${resourceName}.`
           : 'Your active role does not have permission to view this page.'}
       </p>
 
       {requiredPermission && (
-        <p className="mt-2 text-xs text-slate-500">
+        <p className="mt-2 text-xs text-stone-500">
           Missing permission:{' '}
-          <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-slate-800">
+          <code className="rounded bg-stone-100 px-1.5 py-0.5 font-mono text-stone-800">
             {requiredPermission}
           </code>
         </p>
       )}
 
       {principal && (
-        <div className="mt-4 flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-700">
+        <div className="mt-4 flex items-center gap-2 rounded-lg border border-stone-200 bg-white px-3 py-2 text-xs text-stone-700">
           <span>Signed in as</span>
-          <span className="font-medium text-slate-900">{principal.name}</span>
+          <span className="font-medium text-stone-900">{principal.name}</span>
           <span
             className={`rounded-full border px-2 py-0.5 font-medium ${ROLE_BADGE_CLASSES[principal.role]}`}
           >
@@ -57,7 +57,7 @@ export function NotAuthorizedPage({ requiredPermission, resourceName }: NotAutho
       <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
         <Link
           to="/"
-          className="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2"
+          className="inline-flex items-center gap-2 rounded-lg bg-stone-900 px-4 py-2 text-sm font-medium text-white hover:bg-stone-800 focus:outline-none focus:ring-2 focus:ring-stone-500 focus:ring-offset-2"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           Back to Overview
@@ -65,7 +65,7 @@ export function NotAuthorizedPage({ requiredPermission, resourceName }: NotAutho
         <button
           type="button"
           onClick={signOut}
-          className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+          className="inline-flex items-center gap-2 rounded-lg border border-stone-300 bg-white px-4 py-2 text-sm font-medium text-stone-700 hover:bg-stone-50 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:ring-offset-2"
         >
           <RefreshCw className="h-4 w-4" aria-hidden="true" />
           Switch Role

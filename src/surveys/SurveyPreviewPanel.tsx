@@ -63,7 +63,7 @@ function PreviewAnswerControl({
           {(question.options ?? []).map((opt) => {
             const checked = selected.includes(opt);
             return (
-              <label key={opt} className="inline-flex items-center gap-1.5 text-xs text-slate-700">
+              <label key={opt} className="inline-flex items-center gap-1.5 text-xs text-stone-700">
                 <input
                   type="checkbox"
                   checked={checked}
@@ -73,7 +73,7 @@ function PreviewAnswerControl({
                       : [...selected, opt];
                     onChange(next);
                   }}
-                  className="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                  className="rounded border-stone-300 text-emerald-700 focus:ring-emerald-600"
                 />
                 <span>{opt}</span>
               </label>
@@ -97,7 +97,7 @@ function PreviewAnswerControl({
               if (Number.isFinite(num)) onChange(num);
             }
           }}
-          className="h-9 w-40 rounded-lg border border-slate-300 bg-white px-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+          className="h-9 w-40 rounded-lg border border-stone-300 bg-white px-2.5 text-sm text-stone-900 focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600"
         />
       );
     case 'text':
@@ -108,7 +108,7 @@ function PreviewAnswerControl({
           value={typeof value === 'string' ? value : ''}
           onChange={(e) => onChange(e.target.value)}
           placeholder="Enter response…"
-          className="h-9 w-full rounded-lg border border-slate-300 bg-white px-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+          className="h-9 w-full rounded-lg border border-stone-300 bg-white px-2.5 text-sm text-stone-900 focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600"
         />
       );
   }
@@ -182,19 +182,19 @@ export function SurveyPreviewPanel({ questions }: SurveyPreviewPanelProps) {
   return (
     <section
       aria-labelledby="survey-preview-heading"
-      className="space-y-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
+      className="space-y-4 rounded-xl border border-stone-200 bg-white p-5 shadow-sm"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h3 id="survey-preview-heading" className="text-base font-semibold text-slate-900">
+          <h3 id="survey-preview-heading" className="text-base font-semibold text-stone-900">
             Interactive Rule Preview
           </h3>
-          <p className="text-xs text-slate-600">
+          <p className="text-xs text-stone-600">
             Test conditional visibility and baseline-to-endline prefill without modifying stored
             participant records.
           </p>
         </div>
-        <div role="tablist" aria-label="Preview mode" className="flex rounded-lg bg-slate-100 p-1">
+        <div role="tablist" aria-label="Preview mode" className="flex rounded-lg bg-stone-100 p-1">
           <button
             type="button"
             role="tab"
@@ -202,8 +202,8 @@ export function SurveyPreviewPanel({ questions }: SurveyPreviewPanelProps) {
             onClick={() => setMode('visibility')}
             className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
               mode === 'visibility'
-                ? 'bg-white text-slate-900 shadow-sm'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-white text-stone-900 shadow-sm'
+                : 'text-stone-600 hover:text-stone-900'
             }`}
           >
             Conditional Visibility
@@ -215,8 +215,8 @@ export function SurveyPreviewPanel({ questions }: SurveyPreviewPanelProps) {
             onClick={() => setMode('prefill')}
             className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
               mode === 'prefill'
-                ? 'bg-white text-slate-900 shadow-sm'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-white text-stone-900 shadow-sm'
+                : 'text-stone-600 hover:text-stone-900'
             }`}
           >
             Baseline-to-Endline Prefill
@@ -225,17 +225,17 @@ export function SurveyPreviewPanel({ questions }: SurveyPreviewPanelProps) {
       </div>
 
       {activeQuestions.length === 0 ? (
-        <p className="text-sm text-slate-600">No active questions available to preview.</p>
+        <p className="text-sm text-stone-600">No active questions available to preview.</p>
       ) : mode === 'visibility' ? (
         <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-xs text-slate-600">
+            <p className="text-xs text-stone-600">
               Change parent answers below to watch dependent conditional questions appear or hide.
             </p>
             <button
               type="button"
               onClick={() => setVisibilityAnswers({})}
-              className="rounded-lg border border-slate-300 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"
+              className="rounded-lg border border-stone-300 px-2.5 py-1 text-xs font-medium text-stone-700 hover:bg-stone-50"
             >
               Clear Preview Answers
             </button>
@@ -267,18 +267,18 @@ export function SurveyPreviewPanel({ questions }: SurveyPreviewPanelProps) {
               return (
                 <div
                   key={group.section}
-                  className="space-y-2 rounded-lg border border-slate-200 p-3"
+                  className="space-y-2 rounded-lg border border-stone-200 p-3"
                 >
-                  <h4 className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                  <h4 className="text-xs font-semibold uppercase tracking-wide text-stone-500">
                     {group.section}
                   </h4>
                   <ul className="space-y-3">
                     {visibleInSection.map((q) => (
                       <li key={q.id} className="space-y-1.5">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="text-sm font-medium text-slate-900">{q.prompt}</span>
+                          <span className="text-sm font-medium text-stone-900">{q.prompt}</span>
                           {q.visibilityRule && (
-                            <span className="rounded bg-indigo-50 px-1.5 py-0.5 text-[11px] font-medium text-indigo-700">
+                            <span className="rounded bg-emerald-50 px-1.5 py-0.5 text-[11px] font-medium text-emerald-800">
                               Conditional
                             </span>
                           )}
@@ -301,7 +301,7 @@ export function SurveyPreviewPanel({ questions }: SurveyPreviewPanelProps) {
       ) : (
         <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-xs text-slate-600">
+            <p className="text-xs text-stone-600">
               Questions marked <strong>Prefill enabled</strong> copy baseline answers into empty
               endline fields without overwriting existing endline edits.
             </p>
@@ -309,7 +309,7 @@ export function SurveyPreviewPanel({ questions }: SurveyPreviewPanelProps) {
               <button
                 type="button"
                 onClick={handleApplyPrefill}
-                className="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-700"
+                className="rounded-lg bg-emerald-800 px-3 py-1.5 text-xs font-medium text-white hover:bg-emerald-900"
               >
                 Apply Baseline Prefill
               </button>
@@ -319,7 +319,7 @@ export function SurveyPreviewPanel({ questions }: SurveyPreviewPanelProps) {
                   setEndlineAnswers({});
                   setPrefillSummary(null);
                 }}
-                className="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                className="rounded-lg border border-stone-300 px-2.5 py-1.5 text-xs font-medium text-stone-700 hover:bg-stone-50"
               >
                 Reset Endline
               </button>
@@ -335,23 +335,23 @@ export function SurveyPreviewPanel({ questions }: SurveyPreviewPanelProps) {
             </p>
           )}
 
-          <ul className="divide-y divide-slate-200 rounded-lg border border-slate-200">
+          <ul className="divide-y divide-stone-200 rounded-lg border border-stone-200">
             {activeQuestions.map((q) => (
               <li key={q.id} className="grid gap-3 p-3 md:grid-cols-2">
                 <div className="space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-sm font-medium text-slate-900">{q.prompt}</span>
+                    <span className="text-sm font-medium text-stone-900">{q.prompt}</span>
                     <span
                       className={`rounded px-1.5 py-0.5 text-[11px] font-medium ${
                         q.prefillFromBaseline
                           ? 'bg-emerald-50 text-emerald-700'
-                          : 'bg-slate-100 text-slate-600'
+                          : 'bg-stone-100 text-stone-600'
                       }`}
                     >
                       {q.prefillFromBaseline ? 'Prefill enabled' : 'Not prefilled'}
                     </span>
                   </div>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-stone-500">
                     Baseline sample: {formatPreviewAnswer(effectiveBaseline[q.id])}
                   </p>
                   <PreviewAnswerControl
@@ -363,7 +363,7 @@ export function SurveyPreviewPanel({ questions }: SurveyPreviewPanelProps) {
                 </div>
 
                 <div className="space-y-1">
-                  <span className="block text-xs font-medium text-slate-700">Endline response</span>
+                  <span className="block text-xs font-medium text-stone-700">Endline response</span>
                   <PreviewAnswerControl
                     question={q}
                     value={endlineAnswers[q.id]}

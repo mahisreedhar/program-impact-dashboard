@@ -37,7 +37,7 @@ function RouteLoadingFallback() {
     <div
       role="status"
       aria-busy="true"
-      className="rounded-xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-600"
+      className="rounded-xl border border-stone-200 bg-white p-8 text-center text-sm text-stone-600"
     >
       Loading page…
     </div>

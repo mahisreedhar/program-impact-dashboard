@@ -114,36 +114,36 @@ export function RolesPermissionsPage() {
   return (
     <section aria-labelledby="roles-heading" className="space-y-6">
       <div>
-        <h1 id="roles-heading" className="text-2xl font-semibold text-slate-900">
+        <h1 id="roles-heading" className="text-2xl font-semibold text-stone-900">
           Roles &amp; Permissions
         </h1>
-        <p className="mt-1 text-sm text-slate-600">
+        <p className="mt-1 text-sm text-stone-600">
           Reference matrix of global permissions, project-scoped capabilities, and seeded demo
           principals.
         </p>
       </div>
 
       {principal && (
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-stone-200 bg-white p-4 shadow-xs">
           <div className="flex items-center gap-3">
-            <ShieldCheck className="h-5 w-5 text-indigo-600" aria-hidden="true" />
+            <ShieldCheck className="h-5 w-5 text-emerald-700" aria-hidden="true" />
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-sm font-semibold text-slate-900">{principal.name}</span>
+                <span className="text-sm font-semibold text-stone-900">{principal.name}</span>
                 <span
                   className={`rounded-full border px-2 py-0.5 text-xs font-medium ${ROLE_BADGE_CLASSES[principal.role]}`}
                 >
                   {ROLE_LABELS[principal.role]}
                 </span>
               </div>
-              <p className="text-xs text-slate-500">{ROLE_DESCRIPTIONS[principal.role]}</p>
+              <p className="text-xs text-stone-500">{ROLE_DESCRIPTIONS[principal.role]}</p>
             </div>
           </div>
 
           <PermissionGuard
             globalPermission="manage_users"
             fallback={
-              <span className="inline-flex items-center gap-1.5 rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-600">
+              <span className="inline-flex items-center gap-1.5 rounded-lg bg-stone-100 px-3 py-1.5 text-xs font-medium text-stone-600">
                 <Lock className="h-3.5 w-3.5" aria-hidden="true" />
                 User management locked (requires manage_users)
               </span>
@@ -159,13 +159,13 @@ export function RolesPermissionsPage() {
 
       <section
         aria-labelledby="demo-reset-heading"
-        className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-xs"
+        className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-stone-200 bg-white p-4 shadow-xs"
       >
         <div className="max-w-xl">
-          <h2 id="demo-reset-heading" className="text-base font-medium text-slate-900">
+          <h2 id="demo-reset-heading" className="text-base font-medium text-stone-900">
             Demo Dataset Controls
           </h2>
-          <p className="mt-0.5 text-xs text-slate-600">
+          <p className="mt-0.5 text-xs text-stone-600">
             Restore all 3 seeded Lakeside projects, 120 alias-only participants, survey questions,
             answers, and group sessions without opening browser DevTools.
           </p>
@@ -174,7 +174,7 @@ export function RolesPermissionsPage() {
         <PermissionGuard
           requireSuperuser
           fallback={
-            <span className="inline-flex items-center gap-1.5 rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-600">
+            <span className="inline-flex items-center gap-1.5 rounded-lg bg-stone-100 px-3 py-1.5 text-xs font-medium text-stone-600">
               <Lock className="h-3.5 w-3.5" aria-hidden="true" />
               Reset locked (requires Superuser)
             </span>
@@ -191,13 +191,13 @@ export function RolesPermissionsPage() {
         </PermissionGuard>
       </section>
 
-      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
-        <div className="border-b border-slate-200 px-5 py-3">
-          <h2 className="text-base font-medium text-slate-900">Capability Matrix</h2>
+      <div className="overflow-hidden rounded-xl border border-stone-200 bg-white shadow-xs">
+        <div className="border-b border-stone-200 px-5 py-3">
+          <h2 className="text-base font-medium text-stone-900">Capability Matrix</h2>
         </div>
         <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
-            <thead className="bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-600">
+          <table className="min-w-full divide-y divide-stone-200 text-left text-sm">
+            <thead className="bg-stone-50 text-xs font-semibold uppercase tracking-wide text-stone-600">
               <tr>
                 <th scope="col" className="px-4 py-3">
                   Permission
@@ -212,16 +212,16 @@ export function RolesPermissionsPage() {
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-stone-100">
               {MATRIX_ROWS.map((row) => (
-                <tr key={row.key} className="hover:bg-slate-50/70">
+                <tr key={row.key} className="hover:bg-stone-50/70">
                   <th scope="row" className="px-4 py-3 font-normal">
-                    <code className="font-mono text-xs font-semibold text-slate-900">
+                    <code className="font-mono text-xs font-semibold text-stone-900">
                       {row.key}
                     </code>
-                    <p className="mt-0.5 text-xs text-slate-500">{row.description}</p>
+                    <p className="mt-0.5 text-xs text-stone-500">{row.description}</p>
                   </th>
-                  <td className="px-4 py-3 text-xs font-medium text-slate-600">{row.scope}</td>
+                  <td className="px-4 py-3 text-xs font-medium text-stone-600">{row.scope}</td>
                   {ROLE_ORDER.map((role) => {
                     const isAllowed = row.allowed(role);
                     return (
@@ -232,7 +232,7 @@ export function RolesPermissionsPage() {
                             <span className="sr-only">Allowed</span>
                           </span>
                         ) : (
-                          <span className="inline-flex items-center justify-center text-slate-300">
+                          <span className="inline-flex items-center justify-center text-stone-300">
                             <XCircle className="h-4 w-4" aria-hidden="true" />
                             <span className="sr-only">Denied</span>
                           </span>
@@ -248,7 +248,7 @@ export function RolesPermissionsPage() {
       </div>
 
       <section aria-labelledby="seeded-users-heading" className="space-y-3">
-        <h2 id="seeded-users-heading" className="text-base font-medium text-slate-900">
+        <h2 id="seeded-users-heading" className="text-base font-medium text-stone-900">
           Seeded Demo Users
         </h2>
         <div className="grid gap-3 md:grid-cols-2">
@@ -267,25 +267,25 @@ export function RolesPermissionsPage() {
               <div
                 key={user.id}
                 className={`flex items-center justify-between gap-4 rounded-xl border bg-white p-4 ${
-                  isActive ? 'border-indigo-300 ring-1 ring-indigo-200' : 'border-slate-200'
+                  isActive ? 'border-emerald-300 ring-1 ring-emerald-200' : 'border-stone-200'
                 }`}
               >
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-sm font-semibold text-slate-900">{user.name}</span>
+                    <span className="text-sm font-semibold text-stone-900">{user.name}</span>
                     <span
                       className={`rounded-full border px-2 py-0.5 text-[11px] font-medium ${ROLE_BADGE_CLASSES[user.role]}`}
                     >
                       {ROLE_LABELS[user.role]}
                     </span>
                     {isActive && (
-                      <span className="rounded-full bg-indigo-600 px-2 py-0.5 text-[11px] font-medium text-white">
+                      <span className="rounded-full bg-emerald-800 px-2 py-0.5 text-[11px] font-medium text-white">
                         Active
                       </span>
                     )}
                   </div>
-                  <p className="mt-0.5 text-xs text-slate-500">{user.email}</p>
-                  <p className="mt-1 text-xs text-slate-600">{scopeLabel}</p>
+                  <p className="mt-0.5 text-xs text-stone-500">{user.email}</p>
+                  <p className="mt-1 text-xs text-stone-600">{scopeLabel}</p>
                 </div>
 
                 {!isActive && (
@@ -296,7 +296,7 @@ export function RolesPermissionsPage() {
                       toast.success(`Switched to ${user.name} (${ROLE_LABELS[user.role]})`);
                     }}
                     aria-label={`Switch to ${user.name}`}
-                    className="shrink-0 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+                    className="shrink-0 rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-xs font-medium text-stone-700 hover:bg-stone-50 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:ring-offset-2"
                   >
                     Switch to
                   </button>

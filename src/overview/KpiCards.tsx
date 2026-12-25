@@ -39,13 +39,13 @@ export function KpiCards({ metrics }: KpiCardsProps) {
   return (
     <ul aria-label="Key metrics" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
       {cards.map(({ label, value, detail, icon: Icon }) => (
-        <li key={label} className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+        <li key={label} className="rounded-xl border border-stone-200 bg-white p-4 shadow-sm">
           <div className="flex items-center justify-between">
-            <p className="text-sm font-medium text-slate-600">{label}</p>
-            <Icon className="h-4 w-4 text-indigo-600" aria-hidden="true" />
+            <p className="text-sm font-medium text-stone-600">{label}</p>
+            <Icon className="h-4 w-4 text-emerald-700" aria-hidden="true" />
           </div>
-          <p className="mt-2 text-3xl font-semibold text-slate-900">{value}</p>
-          <p className="mt-1 text-xs text-slate-500">{detail}</p>
+          <p className="mt-2 text-3xl font-semibold text-stone-900">{value}</p>
+          <p className="mt-1 text-xs text-stone-500">{detail}</p>
         </li>
       ))}
     </ul>
