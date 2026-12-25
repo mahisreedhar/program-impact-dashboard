@@ -1,7 +1,20 @@
-import type { Measurement, Participant, Sex, Visit, VisitPhase } from '../domain';
+import type { GroupSession, Measurement, Participant, Sex, Visit, VisitPhase } from '../domain';
 import type { ProjectAnalyticsSnapshot } from '../repositories';
 import { buildCsv } from '../utils/csvExport';
 import { computeGrowthScores, type GrowthScoreResult } from '../utils/growthScore';
+import {
+  computeDemographicBreakdowns,
+  computePairedOutcomeShift,
+  computeSessionAttendanceOutcomes,
+  computeStatusComposition,
+  computeZScoreHistograms,
+  type DemographicBreakdowns,
+  type PairedOutcomeEntry,
+  type PairedOutcomeShiftSummary,
+  type SessionAttendanceOutcomesSummary,
+  type StatusCompositionSummary,
+  type ZScoreHistograms,
+} from './analyticsBreakdowns';
 
 export type CohortFilterKey =
   'assessed' | 'stunted' | 'underweight' | 'wasted' | 'acute_malnutrition';
@@ -43,6 +56,11 @@ export interface ProjectAnalyticsSummary {
   endlineAssessed: number;
   kpis: readonly KpiMetricSummary[];
   phaseComparison: readonly PhaseComparisonDatum[];
+  pairedOutcomeShift: PairedOutcomeShiftSummary;
+  zScoreHistograms: ZScoreHistograms;
+  demographicBreakdowns: DemographicBreakdowns;
+  statusComposition: StatusCompositionSummary;
+  sessionAttendanceOutcomes: SessionAttendanceOutcomesSummary;
   rows: readonly ParticipantAnalyticsRow[];
 }
 
@@ -97,7 +115,9 @@ function summarizePhase(entries: readonly AssessedEntry[]) {
  * from a project analytics snapshot.
  */
 export function buildProjectAnalytics(
-  snapshot: Pick<ProjectAnalyticsSnapshot, 'participants' | 'visits' | 'measurements'>,
+  snapshot: Pick<ProjectAnalyticsSnapshot, 'participants' | 'visits' | 'measurements'> & {
+    groupSessions?: readonly GroupSession[];
+  },
 ): ProjectAnalyticsSummary {
   const participantsById = new Map<string, Participant>(
     snapshot.participants.map((p) => [p.id, p]),
@@ -274,6 +294,28 @@ export function buildProjectAnalytics(
     },
   ];
 
+  const pairedEntries: PairedOutcomeEntry[] = [];
+  for (const [participantId, baselineEntry] of latestByPhase.baseline.entries()) {
+    const endlineEntry = latestByPhase.endline.get(participantId);
+    if (endlineEntry) {
+      pairedEntries.push({
+        participantId,
+        baseline: baselineEntry.scores,
+        endline: endlineEntry.scores,
+      });
+    }
+  }
+
+  const pairedOutcomeShift = computePairedOutcomeShift(pairedEntries);
+  const zScoreHistograms = computeZScoreHistograms(rows);
+  const demographicBreakdowns = computeDemographicBreakdowns(rows);
+  const statusComposition = computeStatusComposition(rows);
+  const sessionAttendanceOutcomes = computeSessionAttendanceOutcomes(
+    rows,
+    snapshot.groupSessions ?? [],
+    pairedOutcomeShift.byParticipantId,
+  );
+
   return {
     totalParticipants,
     assessedCount,
@@ -281,6 +323,11 @@ export function buildProjectAnalytics(
     endlineAssessed: endlineSummary.total,
     kpis,
     phaseComparison,
+    pairedOutcomeShift,
+    zScoreHistograms,
+    demographicBreakdowns,
+    statusComposition,
+    sessionAttendanceOutcomes,
     rows,
   };
 }
