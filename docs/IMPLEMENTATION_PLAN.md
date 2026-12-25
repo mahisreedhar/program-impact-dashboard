@@ -7,7 +7,7 @@
 | Phase 0 | Repo bootstrap and docs           | [#1](https://github.com/mahisreedhar/program-impact-dashboard/issues/1)   | Done        |
 | Phase 1 | Tooling, CI and hooks             | [#2](https://github.com/mahisreedhar/program-impact-dashboard/issues/2)   | Done        |
 | Phase 2 | Data layer and synthetic data     | [#3](https://github.com/mahisreedhar/program-impact-dashboard/issues/3)   | Done        |
-| Phase 3 | Role switcher and permissions     | [#4](https://github.com/mahisreedhar/program-impact-dashboard/issues/4)   | Not started |
+| Phase 3 | Role switcher and permissions     | [#4](https://github.com/mahisreedhar/program-impact-dashboard/issues/4)   | Done        |
 | Phase 4 | Project selector and overview     | [#5](https://github.com/mahisreedhar/program-impact-dashboard/issues/5)   | Not started |
 | Phase 5 | Growth-score engine and analytics | [#6](https://github.com/mahisreedhar/program-impact-dashboard/issues/6)   | Not started |
 | Phase 6 | Participants list and detail      | [#7](https://github.com/mahisreedhar/program-impact-dashboard/issues/7)   | Not started |
@@ -79,15 +79,15 @@
 
 ## Phase 3 — Role switcher and permissions
 
-**Status:** Not started  
+**Status:** Done  
 **Goal:** Implement principals/roles, repository-level permission enforcement, and a UI role switcher for demoing access control.
 
 **Tasks:**
 
-- [ ] Define roles (e.g. Admin, Program Coordinator, Viewer) and permission matrix
-- [ ] Enforce permissions inside every `Repository` method
-- [ ] Build role switcher UI component and auth/principal context
-- [ ] Write unit and integration tests for authorized and unauthorized repository calls
+- [x] Define roles (e.g. Admin, Program Coordinator, Viewer) and permission matrix
+- [x] Enforce permissions inside every `Repository` method
+- [x] Build role switcher UI component and auth/principal context
+- [x] Write unit and integration tests for authorized and unauthorized repository calls
 
 **Acceptance Criteria:**
 
