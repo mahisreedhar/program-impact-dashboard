@@ -31,6 +31,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Growth-score engine (`src/utils/growthScore.ts`) and illustrative linear-interpolated LMS reference tables (`src/utils/growthReferenceTables.ts`) computing clamped HAZ, WAZ, WHZ (`|L| <= 1e-6` log fallback), MUAC cutoffs, and overall status, with hand-checked unit tests (`src/utils/growthScore.test.ts`).
 - Safe RFC 4180 CSV export utility (`src/utils/csvExport.ts`) with spreadsheet formula-injection protection and unit tests (`src/utils/csvExport.test.ts`).
 - Pure cohort analytics aggregator (`src/analytics/analyticsMetrics.ts`) and `/analytics` page (`AnalyticsPage`, `AnalyticsKpiCards`, `PhaseComparisonChart`, `AnalyticsDrilldownTable`) gated by `view_analytics`, with visible illustrative-data disclaimer banner, clickable KPI cohort filters, Recharts baseline vs. endline chart, alias-only drilldown table, CSV download, and unit/component tests.
+- Pure participant directory utilities (`src/participants/participantUtils.ts`) reusing `computeGrowthScores` and `buildCsv` for status derivation, multi-facet filtering (search, project, sex, status, phase), sorting, client-side pagination, and formula-safe CSV export.
+- Participants list page (`/participants`, `ParticipantsPage`, `ParticipantFiltersBar`, `ParticipantsTable`, `useParticipantsData`) gated on `view_data`, with row navigation to detail views and loading, empty, and error states.
+- Participant detail page (`/participants/:participantId`, `ParticipantDetailPage`, `PhaseComparisonPanel`, `SurveyResponsesPanel`, `useParticipantDetail`) gated on `view_data`, displaying an alias-only header, side-by-side Baseline vs. Endline measurements and z-scores with `Pending` handling and illustrative-data note, `NotFoundError`/`ForbiddenError` states, and `PermissionGuard`-gated (`edit_data`) inline survey response editing persisted through `Repository` with toast feedback.
+- Unit and component tests (`src/participants/participantUtils.test.ts`, `src/pages/ParticipantsPage.test.tsx`, `src/pages/ParticipantDetailPage.test.tsx`, and `src/App.test.tsx`).
 
 ## [0.0.0] - 2026-12-24
 

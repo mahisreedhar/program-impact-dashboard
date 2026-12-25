@@ -10,7 +10,7 @@
 | Phase 3 | Role switcher and permissions     | [#4](https://github.com/mahisreedhar/program-impact-dashboard/issues/4)   | Done        |
 | Phase 4 | Project selector and overview     | [#5](https://github.com/mahisreedhar/program-impact-dashboard/issues/5)   | Done        |
 | Phase 5 | Growth-score engine and analytics | [#6](https://github.com/mahisreedhar/program-impact-dashboard/issues/6)   | Done        |
-| Phase 6 | Participants list and detail      | [#7](https://github.com/mahisreedhar/program-impact-dashboard/issues/7)   | Not started |
+| Phase 6 | Participants list and detail      | [#7](https://github.com/mahisreedhar/program-impact-dashboard/issues/7)   | Done        |
 | Phase 7 | Survey builder and group sessions | [#8](https://github.com/mahisreedhar/program-impact-dashboard/issues/8)   | Not started |
 | Phase 8 | Polish, docs and deploy           | [#9](https://github.com/mahisreedhar/program-impact-dashboard/issues/9)   | Not started |
 | Phase 9 | Final audit and v1.0.0 release    | [#10](https://github.com/mahisreedhar/program-impact-dashboard/issues/10) | Not started |
@@ -137,15 +137,15 @@
 
 ## Phase 6 — Participants list and detail
 
-**Status:** Not started  
+**Status:** Done  
 **Goal:** Build searchable/filterable participants list and individual participant detail view with growth history.
 
 **Tasks:**
 
-- [ ] Build Participants list page with search, filter, and pagination/sorting
-- [ ] Build Participant detail page showing alias, cohort, assessment history, and notes
-- [ ] Support adding/editing participant records (subject to principal permissions)
-- [ ] Write tests for list filtering, detail rendering, and permission-gated actions
+- [x] Build Participants list page with search, filter, and pagination/sorting
+- [x] Build Participant detail page showing alias, cohort, assessment history, and notes
+- [x] Support adding/editing participant records (subject to principal permissions)
+- [x] Write tests for list filtering, detail rendering, and permission-gated actions
 
 **Acceptance Criteria:**
 

@@ -33,6 +33,10 @@
   - `analyticsMetrics.ts`: Pure cohort aggregation (`buildProjectAnalytics`, `filterAnalyticsRows`, `buildAnalyticsCsv`) producing 5 KPI summaries, baseline vs. endline prevalence comparison, and alias-only participant drilldown rows.
   - `useProjectAnalytics`: Fetches `getProjectAnalyticsSnapshot` through `Repository` as the active principal and computes `ProjectAnalyticsSummary`.
   - `AnalyticsKpiCards`, `PhaseComparisonChart`, `AnalyticsDrilldownTable`, and `AnalyticsPage` (`/analytics`, gated by `ProtectedRoute` on `view_analytics`).
+- **Participants Layer (`src/participants/`, `ParticipantsPage`, `ParticipantDetailPage`):**
+  - `participantUtils.ts`: Pure enrichment (`buildParticipantRows`, `buildParticipantPhaseDetail`, `derivePhaseStatus`), multi-facet filtering (`filterParticipants`), deterministic sorting (`sortParticipants`), pagination (`paginateItems`), and alias-only CSV export (`buildParticipantsCsv`) reusing `computeGrowthScores` and `buildCsv`.
+  - `useParticipantsData` / `useParticipantDetail`: Fetch participant, visit, measurement, and survey records exclusively via `Repository` as the active principal, handling `NotFoundError` and `ForbiddenError` states cleanly.
+  - `ParticipantFiltersBar`, `ParticipantsTable`, `GrowthStatusBadge`, `PhaseComparisonPanel`, and `SurveyResponsesPanel`: Presentational components with `PermissionGuard` (`edit_data`) gating inline survey answer persistence.
 - **UI / App Shell (`src/components/`, `src/pages/`):**
   - React Router v7 layout (`AppShell`), topbar `RoleSwitcher`, `RolePickerPage` (demo sign-in), `RolesPermissionsPage` (`/roles`), `NotAuthorizedPage` ("No Access"), `ErrorBoundary`, and page views. UI components never access storage directly.
 
@@ -54,6 +58,12 @@
 2. `AnalyticsPage` reads `activeProject` from `useProjects()` and invokes `useProjectAnalytics`, which calls `repository.getProjectAnalyticsSnapshot(principal, projectId)`.
 3. `buildProjectAnalytics` computes HAZ/WAZ/WHZ and MUAC classifications via `computeGrowthScores`, summarizes the 5 clickable KPI cohorts and baseline vs. endline prevalence chart, and feeds `AnalyticsDrilldownTable` plus safe `buildAnalyticsCsv` downloads.
 
+### Participants data flow
+
+1. `/participants` and `/participants/:participantId` are gated by `ProtectedRoute` requiring `view_data` on at least one project (roles with `view_analytics` only, such as Multi-Site Viewer, render `NotAuthorizedPage`).
+2. `useParticipantsData` queries `listParticipants`, `listVisits`, and `listMeasurements` across `view_data`-permitted projects, derives z-scores and status pills via `computeGrowthScores`, and supports client-side filtering, sorting, pagination, and full filtered CSV export (`buildParticipantsCsv`).
+3. `useParticipantDetail` resolves the participant via `getParticipant` across permitted projects (mapping `NotFoundError` and `ForbiddenError` to dedicated UI states), loads visit measurements and survey Q&A, renders side-by-side Baseline vs. Endline comparisons, and gates inline `saveSurveyAnswer` mutations behind `PermissionGuard` (`edit_data`).
+
 ## Permissions Model
 
 Per [ADR-0003](adr/0003-repository-permission-enforcement.md), authorization uses `src/domain/permissions.ts` as a single source of truth across both the repository and UI layers:
@@ -71,4 +81,5 @@ Per [ADR-0003](adr/0003-repository-permission-enforcement.md), authorization use
 - **Auth & Permission Guard Tests (`src/auth/permissions.test.tsx`):** Verify `usePermissions`, `PermissionGuard`, and `ProtectedRoute` across all 5 roles, superuser bypass, project-scoped denial, and signed-out state.
 - **Project & Overview Tests (`src/projects/ProjectContext.test.tsx`, `src/overview/overviewMetrics.test.ts`, `src/pages/ProjectsPage.test.tsx`, `src/pages/OverviewPage.test.tsx`):** Verify permission-filtered project lists per role, role-switch selection reset, gated create/edit/delete with persistence, `ForbiddenError` toasts, KPI/recent-visit rendering, and loading/empty/error states.
 - **Growth-Score, Export & Analytics Tests (`src/utils/growthScore.test.ts`, `src/utils/csvExport.test.ts`, `src/analytics/analyticsMetrics.test.ts`, `src/pages/AnalyticsPage.test.tsx`):** Verify hand-checked Box-Cox and log-fallback LMS calculations, `[-6, +6]` clamping, exact MUAC boundaries, RFC 4180 CSV escaping and formula-injection neutralization, cohort filtering, permission gating, illustrative disclaimer visibility, and CSV download triggers.
+- **Participants Tests (`src/participants/participantUtils.test.ts`, `src/pages/ParticipantsPage.test.tsx`, `src/pages/ParticipantDetailPage.test.tsx`):** Verify pure filtering/sorting/pagination/status derivation (including `Pending` without measurements), CSV export, `view_data` route gating, Baseline vs. Endline rendering, `NotFoundError`/`ForbiddenError` handling, and `edit_data` gating for inline survey response persistence.
 - **UI & Shell Tests (`src/App.test.tsx`):** Component and routing tests covering role switching, navigation gating, sign-out/role picker flow, `/roles` matrix, and error/404 boundaries using Vitest + React Testing Library.
