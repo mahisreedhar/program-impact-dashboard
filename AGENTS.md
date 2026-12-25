@@ -40,7 +40,7 @@ For every implementation phase:
 
 - Use Conventional Commits (`feat`, `fix`, `docs`, `test`, `refactor`, `chore`, `ci`, `build`, `perf`) with an imperative subject under 72 characters and a body explaining _why_ when non-trivial.
 - Stage files explicitly (`git add <file>`). NEVER use `git add -A` or `git add .`.
-- NEVER push, merge, rebase published branches, force-push, amend published commits, run `git config`, or use `--no-verify`.
+- You MAY `git push -u origin <branch>` to your active `feat/`, `fix/`, `docs/`, or `chore/` branch, but NEVER push directly to `main`, force-push, merge, rebase published branches, amend published commits, run `git config`, or use `--no-verify`.
 - NEVER commit `.env` files, secrets, `.denylist.local`, or build output (`dist/`, `coverage/`).
 - NEVER commit directly to `main` after the initial commit.
 - `gh` CLI: may be used for issues, labels, milestones, and read-only queries, but NEVER run `gh pr merge`, `gh release`, `gh repo` edits, `gh secret`, or any `gh api` call that modifies repo settings or visibility.
