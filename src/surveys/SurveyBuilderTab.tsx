@@ -52,7 +52,11 @@ export function SurveyBuilderTab() {
 
   if (projectsLoading || loading) {
     return (
-      <div role="status" aria-busy="true" className="text-sm text-slate-600">
+      <div
+        role="status"
+        aria-busy="true"
+        className="rounded-xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-600"
+      >
         Loading project survey…
       </div>
     );

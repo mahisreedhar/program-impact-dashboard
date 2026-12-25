@@ -26,6 +26,7 @@ All commits must follow [Conventional Commits](https://www.conventionalcommits.o
 Allowed types: `feat`, `fix`, `docs`, `test`, `refactor`, `chore`, `ci`, `build`, `perf`.
 
 Examples:
+
 - `feat: add repository interface and mock storage`
 - `test: add permission enforcement tests for viewer role`
 - `docs: update changelog for phase 2`
@@ -52,6 +53,7 @@ Examples:
 ## Review Checklist
 
 Before merging a PR, verify:
+
 - [ ] Only files relevant to the phase/fix are changed (explicit `git add`, no `git add -A`)
 - [ ] `lint`, `typecheck`, `test`, and `build` all pass
 - [ ] Tests are committed alongside the code they cover

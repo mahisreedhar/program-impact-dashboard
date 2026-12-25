@@ -39,10 +39,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Global Question Bank (`/surveys/question-bank`, `QuestionBankTab`, `useQuestionBank`, `QuestionFormDialog`) gated on `manage_question_bank` and Project Survey Builder (`/surveys/builder`, `SurveyBuilderTab`, `useProjectSurveyBuilder`, `SurveyPreviewPanel`) gated on `manage_questions` with section organization, up/down reordering, and interactive conditional-visibility and baseline-to-endline prefill previews.
 - Group Sessions page (`/sessions`, `GroupSessionsPage`, `SessionCard`, `SessionFormDialog`, `useGroupSessions`) added to sidebar navigation under `view_data` with site filtering, alias-only participant attendee selection, `edit_data`-gated CRUD via `Repository`, and loading/empty/error/no-active-project states.
 - Unit and component tests (`src/surveys/surveyRules.test.ts`, `src/pages/SurveysPage.test.tsx`, `src/pages/GroupSessionsPage.test.tsx`, and updated `src/repositories/localStorageRepository.test.ts` and `src/App.test.tsx`).
+- Route-level code splitting (`React.lazy` + `Suspense`) for all 8 dashboard pages in `src/App.tsx`, eliminating Vite's 500 kB chunk-size warning while keeping `AppShell` and `ProtectedRoute` responsive.
+- Accessibility and responsive shell polish: keyboard `Skip to main content` link, collapsible mobile navigation drawer (`Escape` and backdrop close), global `:focus-visible` outline rings in `src/index.css`, and Superuser-gated **Reset Demo Data** workflow (`ConfirmDialog` + `repository.resetToSeed` + toast feedback) on `/roles`.
+- Static SPA deep-link rewrite configs (`vercel.json` for Vercel and `public/_redirects` for Netlify/Cloudflare Pages) and ADR-0007 documenting route code-splitting and static hosting.
+- Complete portfolio `README.md` (highlights, disclaimer, Mermaid architecture diagram, 3-command local setup, 5-role switcher guide, and production tradeoffs) and finalized `docs/ARCHITECTURE.md`.
+- Tests in `src/App.test.tsx` covering lazy-loaded route `Suspense` rendering, skip-to-content keyboard focus, mobile navigation drawer, and **Reset Demo Data** confirmation flow.
 
 ### Changed
 
 - Standardized participants filter and project switcher select controls with shared `SelectField` styling, height, labels, custom chevrons, and aligned action buttons.
+- Unified page loading and error alert card styling across Overview, Projects, Analytics, Participants, Participant Detail, Surveys, and Group Sessions, fixed `/sessions` heading hierarchy (`h1` → `h2`), and formatted pre-existing Phase 0 docs/templates to pass `npm run format:check`.
 
 ## [0.0.0] - 2026-12-24
 

@@ -1,18 +1,52 @@
+import { Suspense, lazy, type ReactNode } from 'react';
 import { Toaster } from 'react-hot-toast';
 import { BrowserRouter, Route, Routes } from 'react-router';
 import { AuthProvider, ProtectedRoute } from './auth';
 import { AppShell } from './components/AppShell';
 import { ErrorBoundary } from './components/ErrorBoundary';
-import { AnalyticsPage } from './pages/AnalyticsPage';
-import { GroupSessionsPage } from './pages/GroupSessionsPage';
 import { NotFoundPage } from './pages/NotFoundPage';
-import { OverviewPage } from './pages/OverviewPage';
-import { ParticipantDetailPage } from './pages/ParticipantDetailPage';
-import { ParticipantsPage } from './pages/ParticipantsPage';
-import { ProjectsPage } from './pages/ProjectsPage';
 import { ProjectProvider } from './projects';
-import { RolesPermissionsPage } from './pages/RolesPermissionsPage';
-import { SurveysPage } from './pages/SurveysPage';
+
+const OverviewPage = lazy(() =>
+  import('./pages/OverviewPage').then((m) => ({ default: m.OverviewPage })),
+);
+const ProjectsPage = lazy(() =>
+  import('./pages/ProjectsPage').then((m) => ({ default: m.ProjectsPage })),
+);
+const AnalyticsPage = lazy(() =>
+  import('./pages/AnalyticsPage').then((m) => ({ default: m.AnalyticsPage })),
+);
+const ParticipantsPage = lazy(() =>
+  import('./pages/ParticipantsPage').then((m) => ({ default: m.ParticipantsPage })),
+);
+const ParticipantDetailPage = lazy(() =>
+  import('./pages/ParticipantDetailPage').then((m) => ({ default: m.ParticipantDetailPage })),
+);
+const GroupSessionsPage = lazy(() =>
+  import('./pages/GroupSessionsPage').then((m) => ({ default: m.GroupSessionsPage })),
+);
+const SurveysPage = lazy(() =>
+  import('./pages/SurveysPage').then((m) => ({ default: m.SurveysPage })),
+);
+const RolesPermissionsPage = lazy(() =>
+  import('./pages/RolesPermissionsPage').then((m) => ({ default: m.RolesPermissionsPage })),
+);
+
+function RouteLoadingFallback() {
+  return (
+    <div
+      role="status"
+      aria-busy="true"
+      className="rounded-xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-600"
+    >
+      Loading page…
+    </div>
+  );
+}
+
+function LazyPage({ children }: { children: ReactNode }) {
+  return <Suspense fallback={<RouteLoadingFallback />}>{children}</Suspense>;
+}
 
 /**
  * Root application component wiring ErrorBoundary, AuthProvider, Router, and toast notifications.
@@ -26,13 +60,29 @@ export function App() {
             <Toaster position="bottom-right" />
             <Routes>
               <Route element={<AppShell />}>
-                <Route index element={<OverviewPage />} />
-                <Route path="projects" element={<ProjectsPage />} />
+                <Route
+                  index
+                  element={
+                    <LazyPage>
+                      <OverviewPage />
+                    </LazyPage>
+                  }
+                />
+                <Route
+                  path="projects"
+                  element={
+                    <LazyPage>
+                      <ProjectsPage />
+                    </LazyPage>
+                  }
+                />
                 <Route
                   path="analytics"
                   element={
                     <ProtectedRoute anyProjectPermission="view_analytics" resourceName="Analytics">
-                      <AnalyticsPage />
+                      <LazyPage>
+                        <AnalyticsPage />
+                      </LazyPage>
                     </ProtectedRoute>
                   }
                 />
@@ -40,7 +90,9 @@ export function App() {
                   path="participants"
                   element={
                     <ProtectedRoute anyProjectPermission="view_data" resourceName="Participants">
-                      <ParticipantsPage />
+                      <LazyPage>
+                        <ParticipantsPage />
+                      </LazyPage>
                     </ProtectedRoute>
                   }
                 />
@@ -51,7 +103,9 @@ export function App() {
                       anyProjectPermission="view_data"
                       resourceName="Participant Detail"
                     >
-                      <ParticipantDetailPage />
+                      <LazyPage>
+                        <ParticipantDetailPage />
+                      </LazyPage>
                     </ProtectedRoute>
                   }
                 />
@@ -59,7 +113,9 @@ export function App() {
                   path="sessions"
                   element={
                     <ProtectedRoute anyProjectPermission="view_data" resourceName="Group Sessions">
-                      <GroupSessionsPage />
+                      <LazyPage>
+                        <GroupSessionsPage />
+                      </LazyPage>
                     </ProtectedRoute>
                   }
                 />
@@ -72,11 +128,20 @@ export function App() {
                       requireAny
                       resourceName="Surveys"
                     >
-                      <SurveysPage />
+                      <LazyPage>
+                        <SurveysPage />
+                      </LazyPage>
                     </ProtectedRoute>
                   }
                 />
-                <Route path="roles" element={<RolesPermissionsPage />} />
+                <Route
+                  path="roles"
+                  element={
+                    <LazyPage>
+                      <RolesPermissionsPage />
+                    </LazyPage>
+                  }
+                />
                 <Route path="*" element={<NotFoundPage />} />
               </Route>
             </Routes>
