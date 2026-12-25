@@ -24,6 +24,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Auth & permission layer (`src/auth/`): `AuthContext` backed by seeded demo principals with isolated `sessionStorage` persistence (`authStorage.ts`), `usePermissions` hook delegating to `src/domain/permissions.ts`, `ProtectedRoute`, and `PermissionGuard`.
 - Role switcher UI (`RoleSwitcher` topbar dropdown), demo sign-in / role picker screen (`RolePickerPage`), `NotAuthorizedPage` ("No Access") fallback, permission-gated sidebar navigation in `AppShell`, and `/roles` (`RolesPermissionsPage`) capability matrix.
 - Unit and component tests (`src/auth/permissions.test.tsx`, `src/App.test.tsx`) covering all 5 roles, superuser bypass, project-scoped denial, route/UI guards, and role switching.
+- Project context (`src/projects/`): `ProjectProvider` / `useProjects` share the repository, load only projects the active principal can view, and reset inaccessible selections on role switch.
+- Projects page (`/projects`): permission-gated project cards with baseline/endline progress, Create/Edit/Delete dialogs (`PermissionGuard` plus `ForbiddenError` toasts), and loading, empty, and error states.
+- Overview dashboard (`/`): active project header and switcher, KPI cards, Baseline vs. Endline Recharts summary, alias-only recent visits table, and pure `computeOverviewMetrics` with unit tests.
+- Sidebar "Projects" link and topbar active-project link.
 
 ## [0.0.0] - 2026-12-24
 

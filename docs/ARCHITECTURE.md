@@ -21,6 +21,10 @@
   - `AuthContext.tsx` / `authContextDef.ts` / `useAuth.ts`: Provides the active `Principal`, all 8 seeded principals, the 5 canonical role principals, `selectPrincipal`, and `signOut`.
   - `usePermissions.ts`: Exposes `hasGlobalPermission`, `hasProjectPermission`, `canAccessAnyProject`, and `isSuperuser`, delegating directly to `src/domain/permissions.ts`.
   - `ProtectedRoute.tsx` & `PermissionGuard.tsx`: Route-level and element-level UI guards sharing the same domain permission rules.
+- **Project & Overview Layer (`src/projects/`, `src/overview/`):**
+  - `ProjectProvider` / `useProjects` own the shared `LocalStorageRepository` instance and expose `projects`, `activeProjectId`, `activeProject`, `loading`, `error`, `setActiveProject`, and `refreshProjects`. Projects come from `repository.listProjects(principal)`; selections are stored with the principal that made them, so switching roles reloads the list and resets a selection the new principal cannot access (a lone accessible project is auto-selected).
+  - `useProjectActions` wraps create/edit/delete through the repository, shows toasts, and maps `ForbiddenError` to a permission-denied message. `ProjectCard`, `ProjectFormDialog`, `ConfirmDeleteDialog`, and `ProjectSwitcher` are presentational, with `PermissionGuard` gating Create/Delete (superuser) and Edit (`configure`).
+  - `src/overview/`: pure `computeOverviewMetrics` (participant total, distinct baseline/endline completion, group sessions, recent visits) plus `useProjectMetrics`, `KpiCards`, `CompletionChart`, and `RecentVisitsTable`.
 - **UI / App Shell (`src/components/`, `src/pages/`):**
   - React Router v7 layout (`AppShell`), topbar `RoleSwitcher`, `RolePickerPage` (demo sign-in), `RolesPermissionsPage` (`/roles`), `NotAuthorizedPage` ("No Access"), `ErrorBoundary`, and page views. UI components never access storage directly.
 
@@ -29,6 +33,12 @@
 1. UI components and hooks obtain a `Repository` instance and pass the active `Principal` to every repository call.
 2. `LocalStorageRepository` validates the principal's permissions first, then reads or updates the `DatasetSnapshot` in `Storage` (auto-seeding if empty, corrupted, or mismatched `schemaVersion`).
 3. Cloned domain objects are returned to callers so in-memory UI mutations cannot corrupt stored state.
+
+### Overview data flow
+
+1. `OverviewPage` reads `activeProject` from `useProjects()`.
+2. `useProjectMetrics` calls `listParticipants`, `listVisits`, and `listGroupSessions` for that project as the active principal (requires `view_data`; a `ForbiddenError` becomes the page's error state).
+3. `computeOverviewMetrics` reduces the results to KPIs, chart data, and alias-only recent visits, which the presentational components render. The `/projects` cards reuse the same hook for their progress bars.
 
 ## Permissions Model
 
@@ -45,4 +55,5 @@ Per [ADR-0003](adr/0003-repository-permission-enforcement.md), authorization use
 - **Seed & Determinism Tests (`src/data/seed.test.ts`):** Verify deterministic output across runs, expected entity counts, valid synthetic measurement bounds and MUAC tiers, and alias-only fields.
 - **Repository & RBAC Tests (`src/repositories/localStorageRepository.test.ts`):** Verify auto-seeding, corrupted/stale JSON recovery, CRUD persistence, cascading deletes, superuser bypass, global vs. project permission boundaries, and cross-project isolation.
 - **Auth & Permission Guard Tests (`src/auth/permissions.test.tsx`):** Verify `usePermissions`, `PermissionGuard`, and `ProtectedRoute` across all 5 roles, superuser bypass, project-scoped denial, and signed-out state.
+- **Project & Overview Tests (`src/projects/ProjectContext.test.tsx`, `src/overview/overviewMetrics.test.ts`, `src/pages/ProjectsPage.test.tsx`, `src/pages/OverviewPage.test.tsx`):** Verify permission-filtered project lists per role, role-switch selection reset, gated create/edit/delete with persistence, `ForbiddenError` toasts, KPI/recent-visit rendering, and loading/empty/error states.
 - **UI & Shell Tests (`src/App.test.tsx`):** Component and routing tests covering role switching, navigation gating, sign-out/role picker flow, `/roles` matrix, and error/404 boundaries using Vitest + React Testing Library.

@@ -8,7 +8,7 @@
 | Phase 1 | Tooling, CI and hooks             | [#2](https://github.com/mahisreedhar/program-impact-dashboard/issues/2)   | Done        |
 | Phase 2 | Data layer and synthetic data     | [#3](https://github.com/mahisreedhar/program-impact-dashboard/issues/3)   | Done        |
 | Phase 3 | Role switcher and permissions     | [#4](https://github.com/mahisreedhar/program-impact-dashboard/issues/4)   | Done        |
-| Phase 4 | Project selector and overview     | [#5](https://github.com/mahisreedhar/program-impact-dashboard/issues/5)   | Not started |
+| Phase 4 | Project selector and overview     | [#5](https://github.com/mahisreedhar/program-impact-dashboard/issues/5)   | Done        |
 | Phase 5 | Growth-score engine and analytics | [#6](https://github.com/mahisreedhar/program-impact-dashboard/issues/6)   | Not started |
 | Phase 6 | Participants list and detail      | [#7](https://github.com/mahisreedhar/program-impact-dashboard/issues/7)   | Not started |
 | Phase 7 | Survey builder and group sessions | [#8](https://github.com/mahisreedhar/program-impact-dashboard/issues/8)   | Not started |
@@ -98,16 +98,16 @@
 
 ## Phase 4 — Project selector and overview
 
-**Status:** Not started  
+**Status:** Done  
 **Goal:** Build the main dashboard shell, navigation, project selector, and overview KPIs with loading, empty, and error states.
 
 **Tasks:**
 
-- [ ] Build responsive layout shell (sidebar/header, navigation, toast container)
-- [ ] Implement project selector persisted via repository/context
-- [ ] Build Overview page with summary cards and recent activity
-- [ ] Implement loading, empty, and error states with accessible labels
-- [ ] Write component tests for overview and project switching
+- [x] Build responsive layout shell (sidebar/header, navigation, toast container)
+- [x] Implement project selector persisted via repository/context
+- [x] Build Overview page with summary cards and recent activity
+- [x] Implement loading, empty, and error states with accessible labels
+- [x] Write component tests for overview and project switching
 
 **Acceptance Criteria:**
 
