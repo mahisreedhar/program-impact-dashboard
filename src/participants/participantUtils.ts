@@ -16,7 +16,7 @@ export interface ParticipantFilterCriteria {
   search: string;
   projectId: string;
   sex: 'all' | Sex;
-  status: 'all' | GrowthStatus;
+  statuses: readonly GrowthStatus[];
   phase: 'all' | ParticipantPhaseStatus;
 }
 
@@ -52,7 +52,7 @@ export const DEFAULT_PARTICIPANT_FILTERS: ParticipantFilterCriteria = {
   search: '',
   projectId: 'all',
   sex: 'all',
-  status: 'all',
+  statuses: [],
   phase: 'all',
 };
 
@@ -241,7 +241,7 @@ export function filterParticipants(
     if (criteria.sex !== 'all' && row.participant.sex !== criteria.sex) {
       return false;
     }
-    if (criteria.status !== 'all' && row.scores.status !== criteria.status) {
+    if (criteria.statuses.length > 0 && !criteria.statuses.includes(row.scores.status)) {
       return false;
     }
     if (criteria.phase !== 'all' && row.phaseStatus !== criteria.phase) {

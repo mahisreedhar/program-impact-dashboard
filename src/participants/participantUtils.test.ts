@@ -217,7 +217,7 @@ describe('participantUtils', () => {
         search: '',
         projectId: 'proj-b',
         sex: 'male',
-        status: 'Pending',
+        statuses: ['Pending'],
         phase: 'pending',
       }).map((r) => r.participant.id),
     ).toEqual(['p-4']);
@@ -227,9 +227,17 @@ describe('participantUtils', () => {
         ...DEFAULT_PARTICIPANT_FILTERS,
         projectId: 'proj-a',
         phase: 'both',
-        status: 'Normal',
+        statuses: ['Normal'],
       }).map((r) => r.participant.id),
     ).toEqual(['p-1']);
+
+    // Multi-status filtering returns rows matching any selected status
+    expect(
+      filterParticipants(rows, {
+        ...DEFAULT_PARTICIPANT_FILTERS,
+        statuses: ['Severe', 'At Risk'],
+      }).map((r) => r.participant.id),
+    ).toEqual(['p-2', 'p-3']);
   });
 
   it('sorts deterministically by alias, ageMonths, siteCode, latestVisitDate, and status severity', () => {

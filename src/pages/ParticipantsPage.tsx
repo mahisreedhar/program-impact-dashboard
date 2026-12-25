@@ -92,7 +92,7 @@ export function ParticipantsPage() {
   const hasActiveFilters =
     activeFilters.search.trim() !== '' ||
     activeFilters.sex !== 'all' ||
-    activeFilters.status !== 'all' ||
+    activeFilters.statuses.length > 0 ||
     activeFilters.phase !== 'all' ||
     (accessibleProjects.length > 1 && activeFilters.projectId !== 'all');
 

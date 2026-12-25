@@ -1,6 +1,7 @@
 import { ArrowDown, ArrowUp, ArrowUpDown, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useId } from 'react';
 import { Link } from 'react-router';
+import { CustomSelect, type CustomSelectOption } from '../components/CustomSelect';
 import { GrowthStatusBadge } from './GrowthStatusBadge';
 import type {
   PaginationResult,
@@ -27,7 +28,11 @@ const PHASE_LABELS: Readonly<Record<ParticipantPhaseStatus, string>> = {
   pending: 'Pending',
 };
 
-const PAGE_SIZE_OPTIONS = [15, 25, 50] as const;
+const PAGE_SIZE_OPTIONS: readonly CustomSelectOption[] = [
+  { value: '15', label: '15' },
+  { value: '25', label: '25' },
+  { value: '50', label: '50' },
+];
 
 function SortHeader({
   label,
@@ -182,23 +187,17 @@ export function ParticipantsTable({
           <span>
             Showing {startIndex}–{endIndex} of {totalItems}
           </span>
-          <div className="flex items-center gap-1.5">
-            <label htmlFor={pageSizeId} className="text-xs text-slate-600">
-              Rows per page
-            </label>
-            <select
-              id={pageSizeId}
-              value={pageSize}
-              onChange={(e) => onPageSizeChange(Number(e.target.value))}
-              className="rounded-md border border-slate-300 bg-white px-2 py-1 text-xs text-slate-900"
-            >
-              {PAGE_SIZE_OPTIONS.map((size) => (
-                <option key={size} value={size}>
-                  {size}
-                </option>
-              ))}
-            </select>
-          </div>
+          <CustomSelect
+            id={pageSizeId}
+            label="Rows per page"
+            labelLayout="inline"
+            labelClassName="whitespace-nowrap text-xs text-slate-600"
+            value={String(pageSize)}
+            options={PAGE_SIZE_OPTIONS}
+            onChange={(value) => onPageSizeChange(Number(value))}
+            buttonClassName="flex h-8 w-20 items-center justify-between gap-1.5 rounded-md border border-slate-300 bg-white px-2.5 text-left text-xs text-slate-900 transition-colors hover:border-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+            menuPlacement="top"
+          />
         </div>
 
         <div className="flex items-center gap-2">

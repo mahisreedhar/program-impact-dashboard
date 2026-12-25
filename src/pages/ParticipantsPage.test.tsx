@@ -85,11 +85,16 @@ describe('ParticipantsPage', () => {
 
     await screen.findByRole('table', { name: /participants directory/i });
 
-    await user.selectOptions(screen.getByLabelText(/^project$/i), 'proj-north');
+    await user.click(screen.getByLabelText(/^project$/i));
+    await user.click(screen.getByRole('option', { name: /lakeside north/i }));
     expect(screen.getByText(/showing 1–15 of 44/i)).toBeInTheDocument();
 
-    await user.selectOptions(screen.getByLabelText(/^sex$/i), 'female');
-    await user.selectOptions(screen.getByLabelText(/^phase$/i), 'both');
+    await user.click(screen.getByLabelText(/^sex$/i));
+    await user.click(screen.getByRole('option', { name: /^female$/i }));
+
+    await user.click(screen.getByLabelText(/^phase$/i));
+    await user.click(screen.getByRole('option', { name: /both \(baseline & endline\)/i }));
+
     await user.type(screen.getByLabelText(/search alias or site/i), 'SITE-A1');
 
     const exportBtn = screen.getByRole('button', { name: /export csv/i });
@@ -111,14 +116,41 @@ describe('ParticipantsPage', () => {
     await user.click(screen.getAllByRole('button', { name: /clear filters/i })[0]!);
     expect(screen.getByText(/showing 1–15 of 120/i)).toBeInTheDocument();
 
-    // Filter by Status = Severe
-    await user.selectOptions(screen.getByLabelText(/^status$/i), 'Severe');
+    // Multi-select Status: Severe + Moderate
+    const statusTrigger = screen.getByLabelText(/^status$/i);
+    await user.click(statusTrigger);
+    await user.click(screen.getByRole('checkbox', { name: 'Severe' }));
+    await user.click(screen.getByRole('checkbox', { name: 'Moderate' }));
+    expect(statusTrigger).toHaveTextContent('2 statuses');
+
+    // Escape closes the Status popover
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+
     const table = screen.getByRole('table', { name: /participants directory/i });
     const rows = within(table).getAllByRole('row').slice(1);
     expect(rows.length).toBeGreaterThan(0);
     for (const row of rows) {
-      expect(within(row).getByText('Severe')).toBeInTheDocument();
+      const cells = within(row).getAllByRole('cell');
+      const statusText = cells[8]?.textContent ?? '';
+      expect(['Severe', 'Moderate']).toContain(statusText);
     }
+
+    // Export CSV reflects multi-status filter
+    await user.click(screen.getByRole('button', { name: /export csv/i }));
+    expect(downloadSpy).toHaveBeenCalledTimes(2);
+    const [, multiStatusCsv] = downloadSpy.mock.calls[1]!;
+    expect(multiStatusCsv).toMatch(/,(Severe|Moderate)\r?\n/);
+
+    // Clicking outside closes the Status popover and Clear filters resets checkboxes
+    await user.click(statusTrigger);
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    await user.click(screen.getByRole('heading', { name: /^participants$/i }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /clear filters/i }));
+    expect(statusTrigger).toHaveTextContent('All statuses');
+    expect(screen.getByText(/showing 1–15 of 120/i)).toBeInTheDocument();
   });
 
   it('navigates to /participants/:participantId when clicking a participant row', async () => {

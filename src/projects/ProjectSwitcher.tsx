@@ -1,6 +1,5 @@
-import { ChevronDown } from 'lucide-react';
-import { useId } from 'react';
-import { SELECT_CONTROL_CLASSES } from '../components/SelectField';
+import { useMemo } from 'react';
+import { CustomSelect } from '../components/CustomSelect';
 import { useProjects } from './useProjects';
 
 /**
@@ -8,38 +7,23 @@ import { useProjects } from './useProjects';
  */
 export function ProjectSwitcher() {
   const { projects, activeProjectId, setActiveProject } = useProjects();
-  const selectId = useId();
+
+  const options = useMemo(() => projects.map((p) => ({ value: p.id, label: p.name })), [projects]);
 
   if (projects.length < 2) {
     return null;
   }
 
   return (
-    <div className="flex items-center gap-2">
-      <label htmlFor={selectId} className="text-sm text-slate-600">
-        Switch project
-      </label>
-      <div className="relative">
-        <select
-          id={selectId}
-          value={activeProjectId ?? ''}
-          onChange={(e) => setActiveProject(e.target.value || null)}
-          className={SELECT_CONTROL_CLASSES}
-        >
-          <option value="" disabled>
-            Select a project…
-          </option>
-          {projects.map((p) => (
-            <option key={p.id} value={p.id}>
-              {p.name}
-            </option>
-          ))}
-        </select>
-        <ChevronDown
-          className="pointer-events-none absolute right-3 top-3 h-4 w-4 text-slate-400"
-          aria-hidden="true"
-        />
-      </div>
-    </div>
+    <CustomSelect
+      label="Switch project"
+      labelLayout="inline"
+      value={activeProjectId ?? ''}
+      options={options}
+      placeholder="Select a project…"
+      onChange={(value) => setActiveProject(value || null)}
+      buttonClassName="flex h-10 w-56 items-center justify-between gap-2 rounded-lg border border-slate-300 bg-white px-3 text-left text-sm text-slate-900 transition-colors hover:border-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+      menuAlign="right"
+    />
   );
 }

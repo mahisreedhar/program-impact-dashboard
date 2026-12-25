@@ -1,8 +1,8 @@
 import { Download, Search, X } from 'lucide-react';
-import { useId } from 'react';
-import { SelectField } from '../components/SelectField';
+import { useId, useMemo } from 'react';
+import { CustomSelect, type CustomSelectOption } from '../components/CustomSelect';
+import { StatusMultiSelect } from '../components/StatusMultiSelect';
 import type { Project, Sex } from '../domain';
-import type { GrowthStatus } from '../utils/growthScore';
 import type { ParticipantFilterCriteria, ParticipantPhaseStatus } from './participantUtils';
 
 interface ParticipantFiltersBarProps {
@@ -16,15 +16,14 @@ interface ParticipantFiltersBarProps {
   onExportCsv: () => void;
 }
 
-const STATUS_OPTIONS: readonly GrowthStatus[] = [
-  'Severe',
-  'Moderate',
-  'At Risk',
-  'Normal',
-  'Pending',
+const SEX_OPTIONS: readonly CustomSelectOption[] = [
+  { value: 'all', label: 'All' },
+  { value: 'female', label: 'Female' },
+  { value: 'male', label: 'Male' },
 ];
 
-const PHASE_OPTIONS: ReadonlyArray<{ value: ParticipantPhaseStatus; label: string }> = [
+const PHASE_OPTIONS: readonly CustomSelectOption[] = [
+  { value: 'all', label: 'All phases' },
   { value: 'both', label: 'Both (Baseline & Endline)' },
   { value: 'baseline', label: 'Baseline only' },
   { value: 'endline', label: 'Endline only' },
@@ -50,6 +49,17 @@ export function ParticipantFiltersBar({
   const statusId = useId();
   const phaseId = useId();
 
+  const projectOptions = useMemo<CustomSelectOption[]>(() => {
+    const items: CustomSelectOption[] = [];
+    if (accessibleProjects.length > 1) {
+      items.push({ value: 'all', label: 'All accessible projects' });
+    }
+    for (const project of accessibleProjects) {
+      items.push({ value: project.id, label: project.name });
+    }
+    return items;
+  }, [accessibleProjects]);
+
   return (
     <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
@@ -73,65 +83,41 @@ export function ParticipantFiltersBar({
           </div>
         </div>
 
-        <SelectField
+        <CustomSelect
           id={projectId}
           label="Project"
           value={filters.projectId}
-          onChange={(e) => onChangeFilters({ ...filters, projectId: e.target.value })}
-        >
-          {accessibleProjects.length > 1 && <option value="all">All accessible projects</option>}
-          {accessibleProjects.map((project) => (
-            <option key={project.id} value={project.id}>
-              {project.name}
-            </option>
-          ))}
-        </SelectField>
+          options={projectOptions}
+          onChange={(value) => onChangeFilters({ ...filters, projectId: value })}
+        />
 
-        <SelectField
+        <CustomSelect
           id={sexId}
           label="Sex"
           value={filters.sex}
-          onChange={(e) => onChangeFilters({ ...filters, sex: e.target.value as 'all' | Sex })}
-        >
-          <option value="all">All</option>
-          <option value="female">Female</option>
-          <option value="male">Male</option>
-        </SelectField>
+          options={SEX_OPTIONS}
+          onChange={(value) => onChangeFilters({ ...filters, sex: value as 'all' | Sex })}
+        />
 
-        <SelectField
+        <StatusMultiSelect
           id={statusId}
           label="Status"
-          value={filters.status}
-          onChange={(e) =>
-            onChangeFilters({ ...filters, status: e.target.value as 'all' | GrowthStatus })
-          }
-        >
-          <option value="all">All statuses</option>
-          {STATUS_OPTIONS.map((status) => (
-            <option key={status} value={status}>
-              {status}
-            </option>
-          ))}
-        </SelectField>
+          selected={filters.statuses}
+          onChange={(statuses) => onChangeFilters({ ...filters, statuses })}
+        />
 
-        <SelectField
+        <CustomSelect
           id={phaseId}
           label="Phase"
           value={filters.phase}
-          onChange={(e) =>
+          options={PHASE_OPTIONS}
+          onChange={(value) =>
             onChangeFilters({
               ...filters,
-              phase: e.target.value as 'all' | ParticipantPhaseStatus,
+              phase: value as 'all' | ParticipantPhaseStatus,
             })
           }
-        >
-          <option value="all">All phases</option>
-          {PHASE_OPTIONS.map((opt) => (
-            <option key={opt.value} value={opt.value}>
-              {opt.label}
-            </option>
-          ))}
-        </SelectField>
+        />
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3">
