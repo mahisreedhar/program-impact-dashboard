@@ -17,10 +17,18 @@ function StateMessage({
   children: React.ReactNode;
   role?: 'status' | 'alert';
 }) {
+  const isAlert = role === 'alert';
   return (
-    <div role={role} className="rounded-xl border border-slate-200 bg-white p-8 text-center">
-      <p className="font-medium text-slate-900">{title}</p>
-      <div className="mt-1 text-sm text-slate-600">{children}</div>
+    <div
+      role={role}
+      className={`rounded-xl border p-8 text-center ${
+        isAlert ? 'border-red-200 bg-red-50' : 'border-slate-200 bg-white'
+      }`}
+    >
+      <p className={`font-medium ${isAlert ? 'text-red-900' : 'text-slate-900'}`}>{title}</p>
+      <div className={`mt-1 text-sm ${isAlert ? 'text-red-800' : 'text-slate-600'}`}>
+        {children}
+      </div>
     </div>
   );
 }
@@ -37,7 +45,11 @@ export function OverviewPage() {
   let body: React.ReactNode;
   if (loading || (activeProject && metricsLoading)) {
     body = (
-      <div role="status" aria-busy="true" className="text-sm text-slate-600">
+      <div
+        role="status"
+        aria-busy="true"
+        className="rounded-xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-600"
+      >
         Loading overview…
       </div>
     );

@@ -172,4 +172,84 @@ describe('App shell', () => {
 
     consoleSpy.mockRestore();
   });
+
+  it('supports keyboard skip-to-main-content link and collapsible mobile navigation drawer', async () => {
+    const user = userEvent.setup();
+    window.history.pushState({}, '', '/');
+    render(<App />);
+
+    await screen.findByRole('heading', { name: /program overview/i });
+
+    // First Tab lands on Skip to main content; activating moves focus to <main>
+    await user.tab();
+    const skipLink = screen.getByRole('link', { name: /skip to main content/i });
+    expect(skipLink).toHaveFocus();
+
+    await user.keyboard('{Enter}');
+    expect(screen.getByRole('main')).toHaveFocus();
+
+    // Open collapsible mobile navigation drawer, close with Escape, then navigate via drawer
+    await user.click(screen.getByRole('button', { name: /open navigation menu/i }));
+    const drawer = screen.getByRole('dialog', { name: /mobile navigation/i });
+    expect(
+      within(drawer).getByRole('navigation', { name: /mobile primary navigation/i }),
+    ).toBeInTheDocument();
+
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('dialog', { name: /mobile navigation/i })).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /open navigation menu/i }));
+    const reopened = screen.getByRole('dialog', { name: /mobile navigation/i });
+    await user.click(within(reopened).getByRole('link', { name: /roles & permissions/i }));
+
+    expect(screen.queryByRole('dialog', { name: /mobile navigation/i })).not.toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { name: /roles & permissions/i }),
+    ).toBeInTheDocument();
+  });
+
+  it('gates Reset Demo Data to Superuser and restores deleted projects via ConfirmDialog', async () => {
+    const user = userEvent.setup();
+    localStorage.clear();
+
+    // Delete Lakeside South on /projects as Demo Superuser
+    window.history.pushState({}, '', '/projects');
+    render(<App />);
+
+    await screen.findByRole('heading', { name: 'Projects' });
+    expect(
+      await screen.findByRole('button', { name: /delete project lakeside south/i }),
+    ).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /delete project lakeside south/i }));
+    const deleteDialog = screen.getByRole('alertdialog');
+    await user.click(within(deleteDialog).getByRole('button', { name: /^delete project$/i }));
+
+    expect(screen.queryByText(/lakeside south community center/i)).not.toBeInTheDocument();
+
+    // Navigate to /roles and verify non-Superuser sees locked indicator
+    const nav = screen.getByRole('navigation', { name: /primary navigation/i });
+    await user.click(within(nav).getByRole('link', { name: /roles & permissions/i }));
+    await screen.findByRole('heading', { name: /roles & permissions/i });
+
+    await user.click(screen.getByRole('button', { name: /switch to north data editor/i }));
+    expect(screen.getByText(/reset locked \(requires superuser\)/i)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /reset demo data/i })).not.toBeInTheDocument();
+
+    // Switch back to Demo Superuser and execute Reset Demo Data via ConfirmDialog
+    await user.click(screen.getByRole('button', { name: /switch to demo superuser/i }));
+    await user.click(screen.getByRole('button', { name: /reset demo data/i }));
+
+    const resetDialog = screen.getByRole('alertdialog');
+    expect(
+      within(resetDialog).getByRole('heading', { name: /reset demo dataset to initial seed\?/i }),
+    ).toBeInTheDocument();
+    await user.click(within(resetDialog).getByRole('button', { name: /^reset demo data$/i }));
+
+    expect(await screen.findByText(/demo dataset restored to initial seed/i)).toBeInTheDocument();
+
+    // Verify Lakeside South is restored on /projects
+    await user.click(within(nav).getByRole('link', { name: /^projects$/i }));
+    expect(await screen.findByText(/lakeside south community center/i)).toBeInTheDocument();
+  });
 });

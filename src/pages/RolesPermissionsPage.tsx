@@ -1,4 +1,5 @@
-import { CheckCircle2, Lock, ShieldCheck, XCircle } from 'lucide-react';
+import { CheckCircle2, Lock, RotateCcw, ShieldCheck, XCircle } from 'lucide-react';
+import { useState } from 'react';
 import toast from 'react-hot-toast';
 import {
   PermissionGuard,
@@ -7,7 +8,9 @@ import {
   ROLE_LABELS,
   useAuth,
 } from '../auth';
-import { GLOBAL_PERMISSIONS, PROJECT_PERMISSIONS, type RoleName } from '../domain';
+import { ConfirmDialog } from '../components/ConfirmDialog';
+import { ForbiddenError, GLOBAL_PERMISSIONS, PROJECT_PERMISSIONS, type RoleName } from '../domain';
+import { useProjects } from '../projects';
 
 const ROLE_ORDER: readonly RoleName[] = [
   'superuser',
@@ -86,6 +89,27 @@ const MATRIX_ROWS: readonly MatrixRow[] = [
  */
 export function RolesPermissionsPage() {
   const { principal, principals, selectPrincipal } = useAuth();
+  const { repository, refreshProjects } = useProjects();
+  const [confirmResetOpen, setConfirmResetOpen] = useState(false);
+
+  const handleResetDemoData = async () => {
+    if (!principal) {
+      return;
+    }
+    try {
+      await repository.resetToSeed(principal);
+      refreshProjects();
+      toast.success('Demo dataset restored to initial seed.');
+    } catch (err: unknown) {
+      const message =
+        err instanceof ForbiddenError
+          ? 'Permission denied: only Superuser can reset demo data.'
+          : err instanceof Error
+            ? err.message
+            : 'Unable to reset demo dataset.';
+      toast.error(message);
+    }
+  };
 
   return (
     <section aria-labelledby="roles-heading" className="space-y-6">
@@ -104,7 +128,7 @@ export function RolesPermissionsPage() {
           <div className="flex items-center gap-3">
             <ShieldCheck className="h-5 w-5 text-indigo-600" aria-hidden="true" />
             <div>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <span className="text-sm font-semibold text-slate-900">{principal.name}</span>
                 <span
                   className={`rounded-full border px-2 py-0.5 text-xs font-medium ${ROLE_BADGE_CLASSES[principal.role]}`}
@@ -132,6 +156,40 @@ export function RolesPermissionsPage() {
           </PermissionGuard>
         </div>
       )}
+
+      <section
+        aria-labelledby="demo-reset-heading"
+        className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-xs"
+      >
+        <div className="max-w-xl">
+          <h2 id="demo-reset-heading" className="text-base font-medium text-slate-900">
+            Demo Dataset Controls
+          </h2>
+          <p className="mt-0.5 text-xs text-slate-600">
+            Restore all 3 seeded Lakeside projects, 120 alias-only participants, survey questions,
+            answers, and group sessions without opening browser DevTools.
+          </p>
+        </div>
+
+        <PermissionGuard
+          requireSuperuser
+          fallback={
+            <span className="inline-flex items-center gap-1.5 rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-600">
+              <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+              Reset locked (requires Superuser)
+            </span>
+          }
+        >
+          <button
+            type="button"
+            onClick={() => setConfirmResetOpen(true)}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs font-medium text-red-700 hover:bg-red-100"
+          >
+            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+            Reset Demo Data
+          </button>
+        </PermissionGuard>
+      </section>
 
       <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
         <div className="border-b border-slate-200 px-5 py-3">
@@ -248,6 +306,16 @@ export function RolesPermissionsPage() {
           })}
         </div>
       </section>
+
+      {confirmResetOpen && (
+        <ConfirmDialog
+          title="Reset demo dataset to initial seed?"
+          description="This restores all seeded Lakeside projects, alias-only participants, survey questions, answers, and group sessions, discarding any local browser edits."
+          confirmLabel="Reset Demo Data"
+          onConfirm={handleResetDemoData}
+          onClose={() => setConfirmResetOpen(false)}
+        />
+      )}
     </section>
   );
 }
