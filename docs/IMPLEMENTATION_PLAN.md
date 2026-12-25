@@ -12,7 +12,7 @@
 | Phase 5 | Growth-score engine and analytics | [#6](https://github.com/mahisreedhar/program-impact-dashboard/issues/6)   | Done        |
 | Phase 6 | Participants list and detail      | [#7](https://github.com/mahisreedhar/program-impact-dashboard/issues/7)   | Done        |
 | Phase 7 | Survey builder and group sessions | [#8](https://github.com/mahisreedhar/program-impact-dashboard/issues/8)   | Done        |
-| Phase 8 | Polish, docs and deploy           | [#9](https://github.com/mahisreedhar/program-impact-dashboard/issues/9)   | Not started |
+| Phase 8 | Polish, docs and deploy           | [#9](https://github.com/mahisreedhar/program-impact-dashboard/issues/9)   | Done        |
 | Phase 9 | Final audit and v1.0.0 release    | [#10](https://github.com/mahisreedhar/program-impact-dashboard/issues/10) | Not started |
 
 ---
@@ -175,15 +175,15 @@
 
 ## Phase 8 — Polish, docs and deploy
 
-**Status:** Not started  
+**Status:** Done  
 **Goal:** Finalize UI polish, accessibility, `README.md`, `docs/ARCHITECTURE.md`, and deployment configuration.
 
 **Tasks:**
 
-- [ ] Complete `README.md` with overview, architecture summary, local setup, and demo guide
-- [ ] Complete `docs/ARCHITECTURE.md` with accurate diagrams and module descriptions
-- [ ] Audit accessibility (keyboard nav, ARIA labels, contrast) and responsive layout
-- [ ] Add static deployment config (e.g. GitHub Pages / Vercel / Netlify SPA fallback)
+- [x] Complete `README.md` with overview, architecture summary, local setup, and demo guide
+- [x] Complete `docs/ARCHITECTURE.md` with accurate diagrams and module descriptions
+- [x] Audit accessibility (keyboard nav, ARIA labels, contrast) and responsive layout
+- [x] Add static deployment config (e.g. GitHub Pages / Vercel / Netlify SPA fallback)
 
 **Acceptance Criteria:**
 

@@ -2,97 +2,108 @@
 
 ## Overview
 
-**Lakeside Community Program** Impact Dashboard is a client-side React + TypeScript portfolio application. It runs as a static frontend with zero backend dependencies (see [ADR-0002](adr/0002-client-side-mock-repository.md)) while modeling multi-project RBAC, participant growth monitoring, survey workflows, and group sessions.
+**Lakeside Community Program** Impact Dashboard is a client-side React 19 + TypeScript (strict) portfolio application. It runs as a static single-page application with zero backend runtime dependencies (see [ADR-0002](adr/0002-client-side-mock-repository.md) and [ADR-0007](adr/0007-route-code-splitting-and-spa-hosting.md)) while modeling multi-project role-based access control (RBAC), anthropometric growth-score analytics, survey rule workflows, and group session tracking.
+
+Static hosting deep-link support (`/participants/part-101`, `/surveys/builder`, `/analytics`) is configured out of the box via `vercel.json` (Vercel) and `public/_redirects` (Netlify / Cloudflare Pages).
+
+```mermaid
+flowchart TD
+  Router["src/App.tsx (BrowserRouter + React.lazy + Suspense)"] --> Shell["AppShell (Skip Link, Desktop Sidebar, Mobile Drawer, RoleSwitcher)"]
+  Shell --> Pages["Feature Pages (/, /projects, /analytics, /participants, /surveys/*, /sessions, /roles)"]
+  Pages --> Hooks["Feature Hooks & Contexts (AuthContext, ProjectContext)"]
+  Pages --> Engines["Pure Calculation Engines (LMS Z-Scores, Cohort Analytics, Survey Rules, Safe CSV)"]
+  Hooks --> Repo["Repository Interface (Async Contract)"]
+  Repo --> LocalRepo["LocalStorageRepository (RBAC Assertions + structuredClone Isolation)"]
+  LocalRepo --> Storage["Browser localStorage (lcp_impact_dashboard_v1, schemaVersion = 1)"]
+  LocalRepo --> Seed["Deterministic Seed Generator (Mulberry32 PRNG)"]
+```
 
 ## Layers
 
 - **Domain Layer (`src/domain/`):**
-  - `entities.ts`: Domain models (`Project`, `Participant`, `Visit`, `Measurement`, `SurveyQuestion`, `SurveyAnswer`, `GroupSession`, `StaffMember`, `PermissionRecord`, `DatasetSnapshot`).
+  - `entities.ts`: Domain models (`Project`, `Participant`, `Visit`, `Measurement`, `SurveyQuestion`, `SurveyVisibilityRule`, `SurveyAnswer`, `GroupSession`, `StaffMember`, `PermissionRecord`, `DatasetSnapshot`).
   - `permissions.ts`: Global (`manage_users`, `manage_question_bank`, `view_all_projects`) and project-scoped (`view`, `configure`, `manage_questions`, `manage_staff`, `view_data`, `edit_data`, `view_analytics`) permission keys, `Principal` model, and assertion helpers.
   - `errors.ts`: Typed `RepositoryError` hierarchy (`ForbiddenError`, `NotFoundError`, `ValidationError`).
 - **Synthetic Data Layer (`src/data/`):**
-  - `prng.ts`: Deterministic Mulberry32 seeded PRNG (`createPrng`).
-  - `seed.ts`: Deterministic generator (`generateSeedData`, `getSeedPrincipals`) producing 3 fictional projects, 120 alias-only participants (`Participant 101`–`Participant 220`), baseline/endline visits and synthetic measurements, 8 staff principals across 5 roles, survey questions/answers, and 12 group sessions.
+  - `prng.ts`: Deterministic zero-dependency Mulberry32 seeded PRNG (`createPrng`).
+  - `seed.ts`: Deterministic generator (`generateSeedData`, `getSeedPrincipals`) producing 3 fictional Lakeside projects, 120 alias-only participants (`Participant 101`–`Participant 220`), baseline/endline visits and synthetic measurements, 8 staff principals across 5 roles, survey questions/answers, and 12 group sessions.
 - **Repository Layer (`src/repositories/`):**
   - `repository.ts`: Async `Repository` interface covering CRUD, filtered queries, analytics snapshots, and `resetToSeed`.
-  - `localStorageRepository.ts`: `LocalStorageRepository` backed by versioned `localStorage` (`lcp_impact_dashboard_v1`, `schemaVersion = 1`) with automatic seed recovery and `structuredClone` isolation.
+  - `localStorageRepository.ts`: `LocalStorageRepository` backed by versioned `localStorage` (`lcp_impact_dashboard_v1`, `schemaVersion = 1`) with automatic seed recovery and `structuredClone` isolation ([ADR-0006](adr/0006-versioned-localstorage-and-deterministic-prng.md)).
 - **Auth & UI Guard Layer (`src/auth/`):**
-  - `authStorage.ts`: Isolates `sessionStorage` persistence (`lcp_demo_active_principal_v1`) for the active demo principal so UI components never touch storage directly.
-  - `AuthContext.tsx` / `authContextDef.ts` / `useAuth.ts`: Provides the active `Principal`, all 8 seeded principals, the 5 canonical role principals, `selectPrincipal`, and `signOut`.
+  - `authStorage.ts`: Isolates `sessionStorage` persistence (`lcp_demo_active_principal_v1`) for the active demo principal so UI components never touch browser storage directly.
+  - `AuthContext.tsx` / `authContextDef.ts` / `useAuth.ts`: Exposes the active `Principal`, all 8 seeded principals, the 5 canonical demo principals, `selectPrincipal`, and `signOut`.
   - `usePermissions.ts`: Exposes `hasGlobalPermission`, `hasProjectPermission`, `canAccessAnyProject`, and `isSuperuser`, delegating directly to `src/domain/permissions.ts`.
-  - `ProtectedRoute.tsx` & `PermissionGuard.tsx`: Route-level and element-level UI guards sharing the same domain permission rules.
+  - `ProtectedRoute.tsx` & `PermissionGuard.tsx`: Route-level and element-level UI guards sharing the domain permission helpers.
 - **Project & Overview Layer (`src/projects/`, `src/overview/`):**
-  - `ProjectProvider` / `useProjects` own the shared `LocalStorageRepository` instance and expose `projects`, `activeProjectId`, `activeProject`, `loading`, `error`, `setActiveProject`, and `refreshProjects`. Projects come from `repository.listProjects(principal)`; selections are stored with the principal that made them, so switching roles reloads the list and resets a selection the new principal cannot access (a lone accessible project is auto-selected).
-  - `useProjectActions` wraps create/edit/delete through the repository, shows toasts, and maps `ForbiddenError` to a permission-denied message. `ProjectCard`, `ProjectFormDialog`, `ConfirmDeleteDialog`, and `ProjectSwitcher` are presentational, with `PermissionGuard` gating Create/Delete (superuser) and Edit (`configure`).
-  - `src/overview/`: pure `computeOverviewMetrics` (participant total, distinct baseline/endline completion, group sessions, recent visits) plus `useProjectMetrics`, `KpiCards`, `CompletionChart`, and `RecentVisitsTable`.
-- **Growth-Score & Export Utilities (`src/utils/`):**
-  - `growthReferenceTables.ts`: Illustrative simplified LMS anchor tables (0–60 months, 45–120 cm) calibrated for the demo dataset and `ILLUSTRATIVE_DATA_DISCLAIMER`.
-  - `growthScore.ts`: Pure Box-Cox LMS calculation (`calculateLmsZScore` with `|L| <= 1e-6` log fallback and `[-6, +6]` clamping), linear interpolation (`interpolateLms`), MUAC thresholds, and `computeGrowthScores`.
-  - `csvExport.ts`: RFC 4180 CSV serializer (`escapeCsvCell`, `buildCsv`, `downloadCsv`) with spreadsheet formula-injection neutralization (`=`, `+`, `-`, `@`, `\t`, `\r`).
+  - `ProjectProvider` / `useProjects`: Owns the shared `Repository` instance and exposes `projects`, `activeProjectId`, `activeProject`, `loading`, `error`, `setActiveProject`, and `refreshProjects`. Selections are scoped to the principal that made them, resetting automatically on role switches when the new principal cannot view the previous project (auto-selecting when exactly one project is accessible).
+  - `useProjectActions`, `ProjectCard`, `ProjectFormDialog`, `ConfirmDeleteDialog`, and `ProjectSwitcher`: Manage project selection and `PermissionGuard`-gated Create/Delete (superuser) and Edit (`configure`) flows.
+  - `src/overview/`: `computeOverviewMetrics`, `useProjectMetrics`, `KpiCards`, `CompletionChart`, and `RecentVisitsTable`.
+- **Pure Utilities (`src/utils/`):**
+  - `growthReferenceTables.ts`: Illustrative simplified LMS anchor tables (0–60 months, 45–120 cm) calibrated for the synthetic dataset and `ILLUSTRATIVE_DATA_DISCLAIMER` ([ADR-0004](adr/0004-illustrative-growth-reference-data.md)).
+  - `growthScore.ts`: Pure Box-Cox LMS calculation, linear table interpolation, MUAC cutoffs, and overall status derivation.
+  - `csvExport.ts`: RFC 4180 CSV serializer and browser download helper with spreadsheet formula-injection protection.
 - **Analytics Layer (`src/analytics/`, `AnalyticsPage`):**
-  - `analyticsMetrics.ts`: Pure cohort aggregation (`buildProjectAnalytics`, `filterAnalyticsRows`, `buildAnalyticsCsv`) producing 5 KPI summaries, baseline vs. endline prevalence comparison, and alias-only participant drilldown rows.
-  - `useProjectAnalytics`: Fetches `getProjectAnalyticsSnapshot` through `Repository` as the active principal and computes `ProjectAnalyticsSummary`.
-  - `AnalyticsKpiCards`, `PhaseComparisonChart`, `AnalyticsDrilldownTable`, and `AnalyticsPage` (`/analytics`, gated by `ProtectedRoute` on `view_analytics`).
+  - `analyticsMetrics.ts`, `useProjectAnalytics`, `AnalyticsKpiCards`, `PhaseComparisonChart`, and `AnalyticsDrilldownTable` powering `/analytics` (`view_analytics`).
 - **Participants Layer (`src/participants/`, `ParticipantsPage`, `ParticipantDetailPage`):**
-  - `participantUtils.ts`: Pure enrichment (`buildParticipantRows`, `buildParticipantPhaseDetail`, `derivePhaseStatus`), multi-facet filtering (`filterParticipants`), deterministic sorting (`sortParticipants`), pagination (`paginateItems`), and alias-only CSV export (`buildParticipantsCsv`) reusing `computeGrowthScores` and `buildCsv`.
-  - `useParticipantsData` / `useParticipantDetail`: Fetch participant, visit, measurement, and survey records exclusively via `Repository` as the active principal, handling `NotFoundError` and `ForbiddenError` states cleanly.
-  - `ParticipantFiltersBar`, `ParticipantsTable`, `GrowthStatusBadge`, `PhaseComparisonPanel`, and `SurveyResponsesPanel`: Presentational components with `PermissionGuard` (`edit_data`) gating inline survey answer persistence.
+  - `participantUtils.ts`, `useParticipantsData`, `useParticipantDetail`, `ParticipantFiltersBar`, `ParticipantsTable`, `GrowthStatusBadge`, `PhaseComparisonPanel`, and `SurveyResponsesPanel` powering `/participants` and `/participants/:participantId` (`view_data`, inline survey edits gated on `edit_data`).
 - **Surveys Layer (`src/surveys/`, `SurveysPage`):**
-  - `surveyRules.ts` & `surveyUtils.ts`: Pure conditional-visibility evaluation (`isQuestionVisible`, `getVisibleQuestions`), baseline-to-endline prefill (`prefillEndlineAnswers`), section grouping (`groupQuestionsBySection`), and section-scoped reordering (`computeReorderedOrders`).
-  - `useQuestionBank` & `QuestionBankTab` (`/surveys/question-bank`): Global Question Bank CRUD gated on `manage_question_bank` via `PermissionGuard` and `Repository`.
-  - `useProjectSurveyBuilder`, `SurveyBuilderTab`, `QuestionFormDialog`, & `SurveyPreviewPanel` (`/surveys/builder`): Project-scoped survey builder with section organization, up/down reordering, conditional-visibility and baseline-prefill configuration gated on `manage_questions`, plus an interactive live rule preview.
+  - `surveyRules.ts`, `surveyUtils.ts`, `useQuestionBank`, `QuestionBankTab`, `useProjectSurveyBuilder`, `SurveyBuilderTab`, `QuestionFormDialog`, and `SurveyPreviewPanel` powering `/surveys/question-bank` (`manage_question_bank`) and `/surveys/builder` (`manage_questions`).
 - **Group Sessions Layer (`src/sessions/`, `GroupSessionsPage`):**
-  - `useGroupSessions`, `SessionCard`, `SessionFormDialog`, & `GroupSessionsPage` (`/sessions`): Project-scoped workshop tracking with site filtering, alias-only participant attendee selection, `edit_data`-gated CRUD via `Repository`, and loading/empty/error/no-active-project states.
-- **UI / App Shell (`src/components/`, `src/pages/`):**
-  - React Router v7 layout (`AppShell`), topbar `RoleSwitcher`, shared `CustomSelect` and `ConfirmDialog` controls, `RolePickerPage` (demo sign-in), `RolesPermissionsPage` (`/roles`), `NotAuthorizedPage` ("No Access"), `ErrorBoundary`, and page views. UI components never access storage directly.
+  - `useGroupSessions`, `SessionCard`, and `SessionFormDialog` powering `/sessions` (`view_data`, mutations gated on `edit_data`).
+- **UI Shell & Routing (`src/App.tsx`, `src/components/`, `src/pages/`):**
+  - `src/App.tsx`: Lazy-loads heavy route views via `React.lazy` and per-route `<Suspense>` fallbacks inside `AppShell` ([ADR-0007](adr/0007-route-code-splitting-and-spa-hosting.md)).
+  - `AppShell.tsx`: Provides a keyboard `Skip to main content` link, permission-filtered desktop sidebar and collapsible mobile navigation drawer (`Escape` and backdrop dismissal), active project badge, and topbar `RoleSwitcher`.
+  - `RolesPermissionsPage.tsx` (`/roles`): Renders the 5-role capability matrix, seeded user switcher cards, and the Superuser-gated **Reset Demo Data** workflow backed by `ConfirmDialog` and `repository.resetToSeed`.
+  - Shared accessible controls (`CustomSelect`, `StatusMultiSelect`, `ConfirmDialog`, `ErrorBoundary`), `RolePickerPage`, `NotAuthorizedPage`, and `NotFoundPage`.
 
 ## Data Flow
 
-1. UI components and hooks obtain a `Repository` instance and pass the active `Principal` to every repository call.
-2. `LocalStorageRepository` validates the principal's permissions first, then reads or updates the `DatasetSnapshot` in `Storage` (auto-seeding if empty, corrupted, or mismatched `schemaVersion`).
-3. Cloned domain objects are returned to callers so in-memory UI mutations cannot corrupt stored state.
+1. UI hooks obtain the shared `Repository` from `useProjects()` and pass the active `Principal` from `useAuth()` into every repository call.
+2. `LocalStorageRepository` asserts the principal's permission first, reads or mutates the `DatasetSnapshot` in `Storage` (self-healing from `generateSeedData` if empty, corrupted, or version-mismatched), and returns `structuredClone`d copies so UI state mutations never leak into storage.
 
-### Overview data flow
+### Feature Data Flows
 
-1. `OverviewPage` reads `activeProject` from `useProjects()`.
-2. `useProjectMetrics` calls `listParticipants`, `listVisits`, and `listGroupSessions` for that project as the active principal (requires `view_data`; a `ForbiddenError` becomes the page's error state).
-3. `computeOverviewMetrics` reduces the results to KPIs, chart data, and alias-only recent visits, which the presentational components render. The `/projects` cards reuse the same hook for their progress bars.
-
-### Analytics data flow
-
-1. `/analytics` is gated by `ProtectedRoute` requiring `view_analytics` on at least one project.
-2. `AnalyticsPage` reads `activeProject` from `useProjects()` and invokes `useProjectAnalytics`, which calls `repository.getProjectAnalyticsSnapshot(principal, projectId)`.
-3. `buildProjectAnalytics` computes HAZ/WAZ/WHZ and MUAC classifications via `computeGrowthScores`, summarizes the 5 clickable KPI cohorts and baseline vs. endline prevalence chart, and feeds `AnalyticsDrilldownTable` plus safe `buildAnalyticsCsv` downloads.
-
-### Participants data flow
-
-1. `/participants` and `/participants/:participantId` are gated by `ProtectedRoute` requiring `view_data` on at least one project (roles with `view_analytics` only, such as Multi-Site Viewer, render `NotAuthorizedPage`).
-2. `useParticipantsData` queries `listParticipants`, `listVisits`, and `listMeasurements` across `view_data`-permitted projects, derives z-scores and status pills via `computeGrowthScores`, and supports client-side filtering, sorting, pagination, and full filtered CSV export (`buildParticipantsCsv`).
-3. `useParticipantDetail` resolves the participant via `getParticipant` across permitted projects (mapping `NotFoundError` and `ForbiddenError` to dedicated UI states), loads visit measurements and survey Q&A, renders side-by-side Baseline vs. Endline comparisons, and gates inline `saveSurveyAnswer` mutations behind `PermissionGuard` (`edit_data`).
-
-### Surveys & Group Sessions data flow
-
-1. `/surveys`, `/surveys/question-bank`, and `/surveys/builder` are gated by `ProtectedRoute` (`manage_question_bank` OR `manage_questions`). Global bank CRUD routes through `listGlobalSurveyQuestions` / `createGlobalSurveyQuestion` / `updateGlobalSurveyQuestion` / `deleteGlobalSurveyQuestion`; project survey questions route through `listProjectSurveyQuestions` / `createProjectSurveyQuestion` / `updateProjectSurveyQuestion` / `deleteProjectSurveyQuestion` (leaving global questions read-only in the project builder).
-2. `SurveyPreviewPanel` evaluates conditional visibility (`isQuestionVisible`) and baseline-to-endline prefill (`prefillEndlineAnswers`) purely in memory without mutating stored participant records.
-3. `/sessions` is gated by `ProtectedRoute` (`view_data`). `useGroupSessions` fetches `listGroupSessions` and `listParticipants` for the active project, renders alias-only attendees, and gates `createGroupSession` / `updateGroupSession` / `deleteGroupSession` behind `PermissionGuard` (`edit_data`) with `ForbiddenError` toast feedback.
+- **Overview (`/`):** `useProjectMetrics` fetches `listParticipants`, `listVisits`, and `listGroupSessions` for `activeProject` (`view_data`); `computeOverviewMetrics` produces KPI totals, completion rates, and alias-only recent visits. `/projects` reuses `useProjectMetrics` for card progress bars.
+- **Analytics (`/analytics`):** `ProtectedRoute` requires `view_analytics`. `useProjectAnalytics` calls `getProjectAnalyticsSnapshot`, and `buildProjectAnalytics` derives 5 clickable cohort KPIs, baseline vs. endline prevalence series, drilldown rows, and safe CSV exports (`buildAnalyticsCsv`).
+- **Participants (`/participants`, `/participants/:participantId`):** `ProtectedRoute` requires `view_data` (blocking `view_analytics`-only roles such as Multi-Site Viewer). `useParticipantsData` aggregates participants, visits, and measurements across `view_data`-permitted projects for client-side filtering, sorting, pagination, and CSV export (`buildParticipantsCsv`). `useParticipantDetail` resolves individual records (mapping `NotFoundError` and `ForbiddenError` to dedicated views) and persists inline `saveSurveyAnswer` edits (`edit_data`).
+- **Surveys (`/surveys/*`) & Group Sessions (`/sessions`):** Global Question Bank CRUD calls `list/create/update/deleteGlobalSurveyQuestion` (`manage_question_bank`); Project Survey Builder calls `list/create/update/deleteProjectSurveyQuestion` (`manage_questions`) while evaluating live visibility and prefill previews purely in memory. Group Sessions fetches `listGroupSessions` + `listParticipants` (`view_data`) and gates session CRUD on `edit_data`.
+- **Demo Seed Reset (`/roles`):** Confirming **Reset Demo Data** invokes `repository.resetToSeed(principal)` (enforcing `assertSuperuser`), calls `refreshProjects()` on `ProjectContext` to reload visible project state, and surfaces toast feedback.
 
 ## Permissions Model
 
-Per [ADR-0003](adr/0003-repository-permission-enforcement.md), authorization uses `src/domain/permissions.ts` as a single source of truth across both the repository and UI layers:
+Per [ADR-0003](adr/0003-repository-permission-enforcement.md), authorization uses `src/domain/permissions.ts` as the single source of truth across repository and UI layers:
 
-- **Repository Enforcement:** Every `Repository` method validates the passed `Principal` before reading or mutating state.
-- **UI & Route Gating:** `usePermissions`, `ProtectedRoute`, and `PermissionGuard` delegate to the same domain helpers to hide inaccessible navigation items, gate UI controls, and render `NotAuthorizedPage` on unauthorized routes.
-- **Superuser (`isSuperuser: true`):** Bypasses all global and project-scoped checks, and is required for `createProject`, `deleteProject`, and `resetToSeed`.
-- **Global Admin:** Holds global permissions (`manage_users`, `manage_question_bank`, `view_all_projects`) plus explicit project grants.
-- **Project-Scoped Roles (`project_manager`, `data_editor`, `viewer`):** Access is strictly isolated to assigned `projectId`s; cross-project reads or mutations throw `ForbiddenError`.
+- **Repository Enforcement:** Every `Repository` method validates the caller `Principal` before reading or writing data, throwing `ForbiddenError` on unauthorized calls regardless of UI state.
+- **UI & Route Gating:** `usePermissions`, `ProtectedRoute`, and `PermissionGuard` hide unauthorized navigation links/controls and render `NotAuthorizedPage` before lazy route chunks are mounted.
+- **Superuser (`isSuperuser: true`):** Bypasses all global and project-scoped checks; required for `createProject`, `deleteProject`, and `resetToSeed`.
+- **Global Admin:** Holds global permissions (`manage_users`, `manage_question_bank`, `view_all_projects`) plus explicit read-only project grants.
+- **Project-Scoped Roles (`project_manager`, `data_editor`, `viewer`):** Strictly isolated to assigned `projectId`s; cross-project reads or mutations throw `ForbiddenError`.
+
+## Pure Calculation Engines
+
+All domain analytics, rule evaluations, and exports are implemented as deterministic, side-effect-free TypeScript modules with dedicated unit test suites:
+
+- **LMS Growth-Score Engine (`src/utils/growthScore.ts`, `src/utils/growthReferenceTables.ts`):**
+  - Linearly interpolates `L`, `M`, `S` parameters across age (`0–60` months) and height (`45–120` cm) reference anchors by sex.
+  - Computes Box-Cox z-scores `((X / M)^L - 1) / (L * S)` with logarithmic fallback `ln(X / M) / S` when `|L| <= 1e-6`, clamped to `[-6, +6]`.
+  - Classifies `HAZ` (stunting), `WAZ` (underweight), `WHZ` (wasting), `MUAC` (`< 11.5 cm` SAM, `11.5–12.4 cm` MAM, `12.5–13.4 cm` At Risk), and composite `GrowthStatus` (`Severe`, `Moderate`, `At Risk`, `Normal`, `Pending`).
+- **Cohort & Overview Aggregators (`src/analytics/analyticsMetrics.ts`, `src/overview/overviewMetrics.ts`):**
+  - Reduce project snapshots into cohort prevalence counts/percentages, baseline vs. endline comparison series, KPI completion rates, and alias-only recent visit lists.
+- **Participant Directory Engine (`src/participants/participantUtils.ts`):**
+  - Derives visit phase coverage (`both`, `baseline`, `endline`, `pending`), latest measurements, multi-facet filtering, deterministic sorting, and pagination slices.
+- **Survey Rules Engine (`src/surveys/surveyRules.ts`):**
+  - Evaluates `isQuestionVisible` / `getVisibleQuestions` for parent-answer dependencies, `prefillEndlineAnswers` (copying baseline answers into empty endline fields without overwriting existing endline responses), section grouping, and section-scoped question reordering.
+- **Formula-Safe CSV Serializer (`src/utils/csvExport.ts`):**
+  - Implements RFC 4180 quoting/escaping and prefixes dangerous leading spreadsheet characters (`=`, `+`, `-`, `@`, `\t`, `\r`) with a single quote (`'`) while preserving negative numeric values (e.g., `-2.15`).
 
 ## Testing Strategy
 
-- **Seed & Determinism Tests (`src/data/seed.test.ts`):** Verify deterministic output across runs, expected entity counts, valid synthetic measurement bounds and MUAC tiers, and alias-only fields.
-- **Repository & RBAC Tests (`src/repositories/localStorageRepository.test.ts`):** Verify auto-seeding, corrupted/stale JSON recovery, CRUD persistence, cascading deletes, superuser bypass, global vs. project permission boundaries, and cross-project isolation.
-- **Auth & Permission Guard Tests (`src/auth/permissions.test.tsx`):** Verify `usePermissions`, `PermissionGuard`, and `ProtectedRoute` across all 5 roles, superuser bypass, project-scoped denial, and signed-out state.
-- **Project & Overview Tests (`src/projects/ProjectContext.test.tsx`, `src/overview/overviewMetrics.test.ts`, `src/pages/ProjectsPage.test.tsx`, `src/pages/OverviewPage.test.tsx`):** Verify permission-filtered project lists per role, role-switch selection reset, gated create/edit/delete with persistence, `ForbiddenError` toasts, KPI/recent-visit rendering, and loading/empty/error states.
-- **Growth-Score, Export & Analytics Tests (`src/utils/growthScore.test.ts`, `src/utils/csvExport.test.ts`, `src/analytics/analyticsMetrics.test.ts`, `src/pages/AnalyticsPage.test.tsx`):** Verify hand-checked Box-Cox and log-fallback LMS calculations, `[-6, +6]` clamping, exact MUAC boundaries, RFC 4180 CSV escaping and formula-injection neutralization, cohort filtering, permission gating, illustrative disclaimer visibility, and CSV download triggers.
-- **Participants Tests (`src/participants/participantUtils.test.ts`, `src/pages/ParticipantsPage.test.tsx`, `src/pages/ParticipantDetailPage.test.tsx`):** Verify pure filtering/sorting/pagination/status derivation (including `Pending` without measurements), CSV export, `view_data` route gating, Baseline vs. Endline rendering, `NotFoundError`/`ForbiddenError` handling, and `edit_data` gating for inline survey response persistence.
-- **Surveys & Group Sessions Tests (`src/surveys/surveyRules.test.ts`, `src/pages/SurveysPage.test.tsx`, `src/pages/GroupSessionsPage.test.tsx`):** Verify pure conditional-visibility evaluation, baseline-to-endline prefill preservation, section grouping/reordering, Question Bank CRUD + `manage_question_bank` gating, Survey Builder reordering + `manage_questions` gating + interactive live preview, and Group Sessions CRUD + alias-only attendee selection + `edit_data`/`view_data` gating.
-- **UI & Shell Tests (`src/App.test.tsx`):** Component and routing tests covering role switching, navigation gating, sign-out/role picker flow, `/roles` matrix, and error/404 boundaries using Vitest + React Testing Library.
+The Vitest + React Testing Library suite runs in `jsdom` across 19 test files (130+ tests):
+
+- **Seed & Determinism (`src/data/seed.test.ts`):** Verifies reproducible Mulberry32 output across runs, entity counts, synthetic anthropometric bounds, and alias-only fields.
+- **Repository & RBAC (`src/repositories/localStorageRepository.test.ts`):** Verifies auto-seeding, corrupted/stale JSON recovery, CRUD persistence, cascading deletes, superuser `resetToSeed`, global vs. project permission enforcement, and cross-project isolation.
+- **Auth & Guards (`src/auth/permissions.test.tsx`):** Verifies `usePermissions`, `PermissionGuard`, and `ProtectedRoute` across all 5 roles, superuser bypass, and signed-out state.
+- **Pure Engines (`src/utils/growthScore.test.ts`, `src/utils/csvExport.test.ts`, `src/overview/overviewMetrics.test.ts`, `src/analytics/analyticsMetrics.test.ts`, `src/participants/participantUtils.test.ts`, `src/surveys/surveyRules.test.ts`):** Hand-checked Box-Cox/log z-scores, clamping, MUAC boundaries, CSV escaping/formula neutralization, cohort aggregation, filtering/sorting/pagination, conditional survey visibility, and baseline prefill preservation.
+- **Feature Views & Shared Controls (`src/projects/ProjectContext.test.tsx`, `src/components/CustomSelect.test.tsx`, `src/pages/*.test.tsx`):** Verifies loading/empty/error/forbidden states, project switching, analytics KPI filtering & CSV export, participant detail inline survey editing, Question Bank & Survey Builder live preview, and Group Sessions CRUD.
+- **App Shell, Lazy Routes & Accessibility (`src/App.test.tsx`):** Verifies `Suspense` fallback and lazy-loaded route transitions, keyboard `Skip to main content` focus management, collapsible mobile navigation drawer, topbar role switching, **Reset Demo Data** confirmation flow, 404 routing, and `ErrorBoundary` recovery.
