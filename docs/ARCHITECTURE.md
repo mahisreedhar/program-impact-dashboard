@@ -25,6 +25,14 @@
   - `ProjectProvider` / `useProjects` own the shared `LocalStorageRepository` instance and expose `projects`, `activeProjectId`, `activeProject`, `loading`, `error`, `setActiveProject`, and `refreshProjects`. Projects come from `repository.listProjects(principal)`; selections are stored with the principal that made them, so switching roles reloads the list and resets a selection the new principal cannot access (a lone accessible project is auto-selected).
   - `useProjectActions` wraps create/edit/delete through the repository, shows toasts, and maps `ForbiddenError` to a permission-denied message. `ProjectCard`, `ProjectFormDialog`, `ConfirmDeleteDialog`, and `ProjectSwitcher` are presentational, with `PermissionGuard` gating Create/Delete (superuser) and Edit (`configure`).
   - `src/overview/`: pure `computeOverviewMetrics` (participant total, distinct baseline/endline completion, group sessions, recent visits) plus `useProjectMetrics`, `KpiCards`, `CompletionChart`, and `RecentVisitsTable`.
+- **Growth-Score & Export Utilities (`src/utils/`):**
+  - `growthReferenceTables.ts`: Illustrative simplified LMS anchor tables (0–60 months, 45–120 cm) calibrated for the demo dataset and `ILLUSTRATIVE_DATA_DISCLAIMER`.
+  - `growthScore.ts`: Pure Box-Cox LMS calculation (`calculateLmsZScore` with `|L| <= 1e-6` log fallback and `[-6, +6]` clamping), linear interpolation (`interpolateLms`), MUAC thresholds, and `computeGrowthScores`.
+  - `csvExport.ts`: RFC 4180 CSV serializer (`escapeCsvCell`, `buildCsv`, `downloadCsv`) with spreadsheet formula-injection neutralization (`=`, `+`, `-`, `@`, `\t`, `\r`).
+- **Analytics Layer (`src/analytics/`, `AnalyticsPage`):**
+  - `analyticsMetrics.ts`: Pure cohort aggregation (`buildProjectAnalytics`, `filterAnalyticsRows`, `buildAnalyticsCsv`) producing 5 KPI summaries, baseline vs. endline prevalence comparison, and alias-only participant drilldown rows.
+  - `useProjectAnalytics`: Fetches `getProjectAnalyticsSnapshot` through `Repository` as the active principal and computes `ProjectAnalyticsSummary`.
+  - `AnalyticsKpiCards`, `PhaseComparisonChart`, `AnalyticsDrilldownTable`, and `AnalyticsPage` (`/analytics`, gated by `ProtectedRoute` on `view_analytics`).
 - **UI / App Shell (`src/components/`, `src/pages/`):**
   - React Router v7 layout (`AppShell`), topbar `RoleSwitcher`, `RolePickerPage` (demo sign-in), `RolesPermissionsPage` (`/roles`), `NotAuthorizedPage` ("No Access"), `ErrorBoundary`, and page views. UI components never access storage directly.
 
@@ -39,6 +47,12 @@
 1. `OverviewPage` reads `activeProject` from `useProjects()`.
 2. `useProjectMetrics` calls `listParticipants`, `listVisits`, and `listGroupSessions` for that project as the active principal (requires `view_data`; a `ForbiddenError` becomes the page's error state).
 3. `computeOverviewMetrics` reduces the results to KPIs, chart data, and alias-only recent visits, which the presentational components render. The `/projects` cards reuse the same hook for their progress bars.
+
+### Analytics data flow
+
+1. `/analytics` is gated by `ProtectedRoute` requiring `view_analytics` on at least one project.
+2. `AnalyticsPage` reads `activeProject` from `useProjects()` and invokes `useProjectAnalytics`, which calls `repository.getProjectAnalyticsSnapshot(principal, projectId)`.
+3. `buildProjectAnalytics` computes HAZ/WAZ/WHZ and MUAC classifications via `computeGrowthScores`, summarizes the 5 clickable KPI cohorts and baseline vs. endline prevalence chart, and feeds `AnalyticsDrilldownTable` plus safe `buildAnalyticsCsv` downloads.
 
 ## Permissions Model
 
@@ -56,4 +70,5 @@ Per [ADR-0003](adr/0003-repository-permission-enforcement.md), authorization use
 - **Repository & RBAC Tests (`src/repositories/localStorageRepository.test.ts`):** Verify auto-seeding, corrupted/stale JSON recovery, CRUD persistence, cascading deletes, superuser bypass, global vs. project permission boundaries, and cross-project isolation.
 - **Auth & Permission Guard Tests (`src/auth/permissions.test.tsx`):** Verify `usePermissions`, `PermissionGuard`, and `ProtectedRoute` across all 5 roles, superuser bypass, project-scoped denial, and signed-out state.
 - **Project & Overview Tests (`src/projects/ProjectContext.test.tsx`, `src/overview/overviewMetrics.test.ts`, `src/pages/ProjectsPage.test.tsx`, `src/pages/OverviewPage.test.tsx`):** Verify permission-filtered project lists per role, role-switch selection reset, gated create/edit/delete with persistence, `ForbiddenError` toasts, KPI/recent-visit rendering, and loading/empty/error states.
+- **Growth-Score, Export & Analytics Tests (`src/utils/growthScore.test.ts`, `src/utils/csvExport.test.ts`, `src/analytics/analyticsMetrics.test.ts`, `src/pages/AnalyticsPage.test.tsx`):** Verify hand-checked Box-Cox and log-fallback LMS calculations, `[-6, +6]` clamping, exact MUAC boundaries, RFC 4180 CSV escaping and formula-injection neutralization, cohort filtering, permission gating, illustrative disclaimer visibility, and CSV download triggers.
 - **UI & Shell Tests (`src/App.test.tsx`):** Component and routing tests covering role switching, navigation gating, sign-out/role picker flow, `/roles` matrix, and error/404 boundaries using Vitest + React Testing Library.

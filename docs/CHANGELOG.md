@@ -28,6 +28,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Projects page (`/projects`): permission-gated project cards with baseline/endline progress, Create/Edit/Delete dialogs (`PermissionGuard` plus `ForbiddenError` toasts), and loading, empty, and error states.
 - Overview dashboard (`/`): active project header and switcher, KPI cards, Baseline vs. Endline Recharts summary, alias-only recent visits table, and pure `computeOverviewMetrics` with unit tests.
 - Sidebar "Projects" link and topbar active-project link.
+- Growth-score engine (`src/utils/growthScore.ts`) and illustrative linear-interpolated LMS reference tables (`src/utils/growthReferenceTables.ts`) computing clamped HAZ, WAZ, WHZ (`|L| <= 1e-6` log fallback), MUAC cutoffs, and overall status, with hand-checked unit tests (`src/utils/growthScore.test.ts`).
+- Safe RFC 4180 CSV export utility (`src/utils/csvExport.ts`) with spreadsheet formula-injection protection and unit tests (`src/utils/csvExport.test.ts`).
+- Pure cohort analytics aggregator (`src/analytics/analyticsMetrics.ts`) and `/analytics` page (`AnalyticsPage`, `AnalyticsKpiCards`, `PhaseComparisonChart`, `AnalyticsDrilldownTable`) gated by `view_analytics`, with visible illustrative-data disclaimer banner, clickable KPI cohort filters, Recharts baseline vs. endline chart, alias-only drilldown table, CSV download, and unit/component tests.
 
 ## [0.0.0] - 2026-12-24
 

@@ -9,7 +9,7 @@
 | Phase 2 | Data layer and synthetic data     | [#3](https://github.com/mahisreedhar/program-impact-dashboard/issues/3)   | Done        |
 | Phase 3 | Role switcher and permissions     | [#4](https://github.com/mahisreedhar/program-impact-dashboard/issues/4)   | Done        |
 | Phase 4 | Project selector and overview     | [#5](https://github.com/mahisreedhar/program-impact-dashboard/issues/5)   | Done        |
-| Phase 5 | Growth-score engine and analytics | [#6](https://github.com/mahisreedhar/program-impact-dashboard/issues/6)   | Not started |
+| Phase 5 | Growth-score engine and analytics | [#6](https://github.com/mahisreedhar/program-impact-dashboard/issues/6)   | Done        |
 | Phase 6 | Participants list and detail      | [#7](https://github.com/mahisreedhar/program-impact-dashboard/issues/7)   | Not started |
 | Phase 7 | Survey builder and group sessions | [#8](https://github.com/mahisreedhar/program-impact-dashboard/issues/8)   | Not started |
 | Phase 8 | Polish, docs and deploy           | [#9](https://github.com/mahisreedhar/program-impact-dashboard/issues/9)   | Not started |
@@ -118,15 +118,15 @@
 
 ## Phase 5 — Growth-score engine and analytics
 
-**Status:** Not started  
+**Status:** Done  
 **Goal:** Implement pure growth-score and analytics functions with unit tests and interactive Recharts visualizations, including a visible illustrative-data disclaimer.
 
 **Tasks:**
 
-- [ ] Implement pure functions for growth-score calculation, cohort aggregation, and trend series
-- [ ] Write thorough unit tests for edge cases (empty sets, single points, bounds)
-- [ ] Build Analytics page with Recharts visualizations and illustrative-reference disclaimer
-- [ ] Ensure accessible chart descriptions and loading/empty/error states
+- [x] Implement pure functions for growth-score calculation, cohort aggregation, and trend series
+- [x] Write thorough unit tests for edge cases (empty sets, single points, bounds)
+- [x] Build Analytics page with Recharts visualizations and illustrative-reference disclaimer
+- [x] Ensure accessible chart descriptions and loading/empty/error states
 
 **Acceptance Criteria:**
 
