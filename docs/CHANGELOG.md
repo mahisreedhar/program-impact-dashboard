@@ -8,11 +8,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+
 - Structured GitHub issue templates (`.github/ISSUE_TEMPLATE/bug_report.yml`, `feature_request.yml`, `config.yml`).
 - Issue-first branching, PR closing-keyword rules, and milestone-to-release mapping in `docs/CONTRIBUTING.md`, `docs/GIT_WORKFLOW.md`, and `docs/pull_request_template.md`.
 - Public roadmap links in `README.md` and phase issue links in `docs/IMPLEMENTATION_PLAN.md`.
+- Vite + React + strict TypeScript + Tailwind CSS v4 project scaffolding and `package.json` scripts (`lint`, `typecheck`, `test`, `build`, `check`).
+- Minimal app shell with responsive sidebar, topbar, `ErrorBoundary`, `OverviewPage` placeholder, `NotFoundPage` (404), and Vitest + Testing Library tests.
+- ESLint flat config (`.ts`/`.tsx`), Prettier, Husky (`lint-staged`, `gitleaks` staged scan, `commitlint` Conventional Commits).
+- GitHub Actions CI workflow (`.github/workflows/ci.yml`) and weekly grouped Dependabot configuration (`.github/dependabot.yml`).
+- ADR-0005 documenting tooling, CI, and git hook choices.
 
 ## [0.0.0] - 2026-12-24
 
 ### Added
+
 - Repository initialized with governance, agent rules (`AGENTS.md`), implementation plan, ADRs (`0000`–`0004`), git workflow, security/sanitization policies, and root configuration files.
