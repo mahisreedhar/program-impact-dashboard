@@ -146,7 +146,8 @@ describe('AnalyticsPage', () => {
     renderWithProviders(<AnalyticsPage />, { principalId: 'staff-08' });
 
     expect(await screen.findByText(/select a project/i, { selector: 'p' })).toBeInTheDocument();
-    await user.selectOptions(screen.getByLabelText(/switch project/i), 'proj-north');
+    await user.click(screen.getByLabelText(/switch project/i));
+    await user.click(screen.getByRole('option', { name: /lakeside north/i }));
 
     expect(await screen.findByRole('list', { name: /analytics key metrics/i })).toBeInTheDocument();
   });
@@ -164,7 +165,8 @@ describe('AnalyticsPage', () => {
 
     const user = userEvent.setup();
     renderWithProviders(<AnalyticsPage />, { principalId: 'staff-01', repository: emptyRepo });
-    await user.selectOptions(await screen.findByLabelText(/switch project/i), 'proj-empty');
+    await user.click(await screen.findByLabelText(/switch project/i));
+    await user.click(screen.getByRole('option', { name: /empty project/i }));
     expect(await screen.findByText(/no analytics data yet/i)).toBeInTheDocument();
 
     const errorRepo = createTestRepository();

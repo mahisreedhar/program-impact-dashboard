@@ -60,12 +60,14 @@ describe('OverviewPage', () => {
 
     expect(await screen.findByText(/select a project/i, { selector: 'p' })).toBeInTheDocument();
 
-    await user.selectOptions(screen.getByLabelText(/switch project/i), 'proj-south');
+    await user.click(screen.getByLabelText(/switch project/i));
+    await user.click(screen.getByRole('option', { name: /lakeside south/i }));
     expect(await screen.findByRole('list', { name: /key metrics/i })).toBeInTheDocument();
     expect(screen.getByText(/LCP-SOUTH/)).toBeInTheDocument();
     expect(kpi('Total participants').getByText('36')).toBeInTheDocument();
 
-    await user.selectOptions(screen.getByLabelText(/switch project/i), 'proj-central');
+    await user.click(screen.getByLabelText(/switch project/i));
+    await user.click(screen.getByRole('option', { name: /lakeside central/i }));
     await waitFor(() => expect(screen.getByText(/LCP-CENTRAL/)).toBeInTheDocument());
     expect(kpi('Total participants').getByText('40')).toBeInTheDocument();
   });
@@ -91,7 +93,8 @@ describe('OverviewPage', () => {
     });
     const user = userEvent.setup();
     renderWithProviders(<OverviewPage />, { principalId: 'staff-01', repository });
-    await user.selectOptions(await screen.findByLabelText(/switch project/i), 'proj-empty');
+    await user.click(await screen.findByLabelText(/switch project/i));
+    await user.click(screen.getByRole('option', { name: /empty project/i }));
     expect(await screen.findByText(/no participants yet/i)).toBeInTheDocument();
   });
 
