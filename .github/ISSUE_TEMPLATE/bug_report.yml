@@ -1,0 +1,54 @@
+name: Bug Report
+description: Report a defect or unexpected behavior in the dashboard demo
+title: "bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug in **program-impact-dashboard**. Please ensure all examples use fictional data only (see `docs/SANITIZATION.md`).
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear and concise description of the bug.
+      placeholder: Describe what you observed...
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: How can a maintainer reproduce this issue?
+      placeholder: |
+        1. Switch role to '...'
+        2. Navigate to '...'
+        3. Observe error
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What did you expect to happen instead?
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - ui
+        - data
+        - analytics
+        - auth
+        - ci
+        - docs
+    validations:
+      required: false
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Browser, OS, and Node.js version (if running locally).
+      placeholder: e.g., Chrome 131 on macOS, Node v22
