@@ -6,6 +6,8 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 import { AnalyticsPage } from './pages/AnalyticsPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { OverviewPage } from './pages/OverviewPage';
+import { ParticipantDetailPage } from './pages/ParticipantDetailPage';
+import { ParticipantsPage } from './pages/ParticipantsPage';
 import { ProjectsPage } from './pages/ProjectsPage';
 import { ProjectProvider } from './projects';
 import { RolesPermissionsPage } from './pages/RolesPermissionsPage';
@@ -49,7 +51,18 @@ export function App() {
                   path="participants"
                   element={
                     <ProtectedRoute anyProjectPermission="view_data" resourceName="Participants">
-                      <PhasePlaceholder title="Participants" phase="Phase 6" />
+                      <ParticipantsPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="participants/:participantId"
+                  element={
+                    <ProtectedRoute
+                      anyProjectPermission="view_data"
+                      resourceName="Participant Detail"
+                    >
+                      <ParticipantDetailPage />
                     </ProtectedRoute>
                   }
                 />

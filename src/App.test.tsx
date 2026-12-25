@@ -68,6 +68,19 @@ describe('App shell', () => {
     expect(screen.getByText(/manage_question_bank or manage_questions/i)).toBeInTheDocument();
   });
 
+  it('blocks Multi-Site Viewer on /participants and renders NotAuthorizedPage', async () => {
+    const user = userEvent.setup();
+    window.history.pushState({}, '', '/participants');
+    render(<App />);
+
+    await user.click(screen.getByRole('button', { name: /switch demo role/i }));
+    await user.click(screen.getByRole('menuitem', { name: /switch role \/ sign out/i }));
+    await user.click(screen.getByRole('button', { name: /sign in as multi-site viewer/i }));
+
+    expect(screen.getByRole('heading', { name: /no access/i })).toBeInTheDocument();
+    expect(screen.getByText(/view_data/i)).toBeInTheDocument();
+  });
+
   it('signs out to the role picker screen and signs back in', async () => {
     const user = userEvent.setup();
     window.history.pushState({}, '', '/');
