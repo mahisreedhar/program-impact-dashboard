@@ -1,6 +1,8 @@
-import { render, screen } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
+import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from './App';
+import { clearStoredPrincipalId } from './auth';
 import { ErrorBoundary } from './components/ErrorBoundary';
 
 function ThrowingComponent(): never {
@@ -8,6 +10,10 @@ function ThrowingComponent(): never {
 }
 
 describe('App shell', () => {
+  beforeEach(() => {
+    clearStoredPrincipalId();
+  });
+
   it('renders sidebar navigation, topbar, and overview heading', () => {
     window.history.pushState({}, '', '/');
     render(<App />);
@@ -15,6 +21,69 @@ describe('App shell', () => {
     expect(screen.getByRole('navigation', { name: /primary navigation/i })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /program overview/i })).toBeInTheDocument();
     expect(screen.getByText(/synthetic data only/i)).toBeInTheDocument();
+  });
+
+  it('switches roles in the topbar and updates visible navigation and active badge', async () => {
+    const user = userEvent.setup();
+    window.history.pushState({}, '', '/');
+    render(<App />);
+
+    const nav = screen.getByRole('navigation', { name: /primary navigation/i });
+    expect(within(nav).getByRole('link', { name: /surveys/i })).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /switch demo role/i }));
+    await user.click(screen.getByRole('menuitemradio', { name: /central viewer/i }));
+
+    expect(screen.getByRole('button', { name: /switch demo role/i })).toHaveTextContent(
+      /central viewer/i,
+    );
+    expect(within(nav).queryByRole('link', { name: /surveys/i })).not.toBeInTheDocument();
+    expect(within(nav).getByRole('link', { name: /analytics/i })).toBeInTheDocument();
+  });
+
+  it('renders NotAuthorizedPage when navigating to a restricted route as Viewer', async () => {
+    const user = userEvent.setup();
+    window.history.pushState({}, '', '/');
+    render(<App />);
+
+    await user.click(screen.getByRole('button', { name: /switch demo role/i }));
+    await user.click(screen.getByRole('menuitemradio', { name: /central viewer/i }));
+
+    window.history.pushState({}, '', '/surveys');
+    render(<App />);
+
+    expect(screen.getByRole('heading', { name: /no access/i })).toBeInTheDocument();
+    expect(screen.getByText(/manage_question_bank or manage_questions/i)).toBeInTheDocument();
+  });
+
+  it('signs out to the role picker screen and signs back in', async () => {
+    const user = userEvent.setup();
+    window.history.pushState({}, '', '/');
+    render(<App />);
+
+    await user.click(screen.getByRole('button', { name: /switch demo role/i }));
+    await user.click(screen.getByRole('menuitem', { name: /switch role \/ sign out/i }));
+
+    expect(
+      screen.getByRole('heading', { name: /demo sign-in — select a role/i }),
+    ).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /sign in as north data editor/i }));
+
+    expect(screen.getByRole('heading', { name: /program overview/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /switch demo role/i })).toHaveTextContent(
+      /north data editor/i,
+    );
+  });
+
+  it('renders the Roles & Permissions matrix and seeded demo users on /roles', () => {
+    window.history.pushState({}, '', '/roles');
+    render(<App />);
+
+    expect(screen.getByRole('heading', { name: /roles & permissions/i })).toBeInTheDocument();
+    expect(screen.getByRole('table')).toBeInTheDocument();
+    expect(screen.getByText(/seeded demo users/i)).toBeInTheDocument();
+    expect(screen.getByText(/multi-site viewer/i)).toBeInTheDocument();
   });
 
   it('renders the 404 page for unknown routes', () => {

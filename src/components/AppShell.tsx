@@ -1,17 +1,87 @@
-import { LayoutDashboard, Users, ClipboardList, BarChart3, ShieldCheck } from 'lucide-react';
+import {
+  BarChart3,
+  ClipboardList,
+  LayoutDashboard,
+  Shield,
+  ShieldCheck,
+  Users,
+} from 'lucide-react';
 import { NavLink, Outlet } from 'react-router';
+import {
+  ROLE_BADGE_CLASSES,
+  ROLE_LABELS,
+  evaluatePermissionRequirement,
+  useAuth,
+  usePermissions,
+  type PermissionRequirement,
+} from '../auth';
+import { RolePickerPage } from '../pages/RolePickerPage';
+import { RoleSwitcher } from './RoleSwitcher';
 
-const NAV_ITEMS = [
-  { to: '/', label: 'Overview', icon: LayoutDashboard, end: true },
-  { to: '/analytics', label: 'Analytics', icon: BarChart3, end: false },
-  { to: '/participants', label: 'Participants', icon: Users, end: false },
-  { to: '/surveys', label: 'Surveys', icon: ClipboardList, end: false },
-] as const;
+interface NavItem {
+  to: string;
+  label: string;
+  icon: typeof LayoutDashboard;
+  end: boolean;
+  requirement?: PermissionRequirement;
+}
+
+const NAV_ITEMS: readonly NavItem[] = [
+  {
+    to: '/',
+    label: 'Overview',
+    icon: LayoutDashboard,
+    end: true,
+    requirement: { anyProjectPermission: 'view' },
+  },
+  {
+    to: '/analytics',
+    label: 'Analytics',
+    icon: BarChart3,
+    end: false,
+    requirement: { anyProjectPermission: 'view_analytics' },
+  },
+  {
+    to: '/participants',
+    label: 'Participants',
+    icon: Users,
+    end: false,
+    requirement: { anyProjectPermission: 'view_data' },
+  },
+  {
+    to: '/surveys',
+    label: 'Surveys',
+    icon: ClipboardList,
+    end: false,
+    requirement: {
+      globalPermission: 'manage_question_bank',
+      anyProjectPermission: 'manage_questions',
+      requireAny: true,
+    },
+  },
+  {
+    to: '/roles',
+    label: 'Roles & Permissions',
+    icon: Shield,
+    end: false,
+  },
+];
 
 /**
- * Primary dashboard layout with a responsive sidebar, topbar, and routed content outlet.
+ * Primary dashboard layout with permission-gated sidebar navigation, topbar role switcher, and content outlet.
  */
 export function AppShell() {
+  const { principal } = useAuth();
+  const permissions = usePermissions();
+
+  if (!principal) {
+    return <RolePickerPage />;
+  }
+
+  const visibleNavItems = NAV_ITEMS.filter((item) =>
+    item.requirement ? evaluatePermissionRequirement(permissions, item.requirement) : true,
+  );
+
   return (
     <div className="flex min-h-screen bg-slate-50 text-slate-900">
       <aside
@@ -26,7 +96,7 @@ export function AppShell() {
           </div>
         </div>
         <nav aria-label="Primary navigation" className="flex-1 space-y-1 p-3">
-          {NAV_ITEMS.map(({ to, label, icon: Icon, end }) => (
+          {visibleNavItems.map(({ to, label, icon: Icon, end }) => (
             <NavLink
               key={to}
               to={to}
@@ -44,6 +114,15 @@ export function AppShell() {
             </NavLink>
           ))}
         </nav>
+
+        <div className="border-t border-slate-200 p-4">
+          <p className="truncate text-sm font-medium text-slate-900">{principal.name}</p>
+          <span
+            className={`mt-1 inline-block rounded-full border px-2 py-0.5 text-xs font-medium ${ROLE_BADGE_CLASSES[principal.role]}`}
+          >
+            {ROLE_LABELS[principal.role]}
+          </span>
+        </div>
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
@@ -56,9 +135,7 @@ export function AppShell() {
               Demo Environment — Synthetic Data Only
             </span>
           </div>
-          <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">
-            Phase 1 Shell
-          </span>
+          <RoleSwitcher />
         </header>
 
         <main className="flex-1 p-6">
