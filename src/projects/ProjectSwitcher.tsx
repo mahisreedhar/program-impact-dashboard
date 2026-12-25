@@ -1,4 +1,6 @@
+import { ChevronDown } from 'lucide-react';
 import { useId } from 'react';
+import { SELECT_CONTROL_CLASSES } from '../components/SelectField';
 import { useProjects } from './useProjects';
 
 /**
@@ -17,21 +19,27 @@ export function ProjectSwitcher() {
       <label htmlFor={selectId} className="text-sm text-slate-600">
         Switch project
       </label>
-      <select
-        id={selectId}
-        value={activeProjectId ?? ''}
-        onChange={(e) => setActiveProject(e.target.value || null)}
-        className="rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-sm text-slate-900"
-      >
-        <option value="" disabled>
-          Select a project…
-        </option>
-        {projects.map((p) => (
-          <option key={p.id} value={p.id}>
-            {p.name}
+      <div className="relative">
+        <select
+          id={selectId}
+          value={activeProjectId ?? ''}
+          onChange={(e) => setActiveProject(e.target.value || null)}
+          className={SELECT_CONTROL_CLASSES}
+        >
+          <option value="" disabled>
+            Select a project…
           </option>
-        ))}
-      </select>
+          {projects.map((p) => (
+            <option key={p.id} value={p.id}>
+              {p.name}
+            </option>
+          ))}
+        </select>
+        <ChevronDown
+          className="pointer-events-none absolute right-3 top-3 h-4 w-4 text-slate-400"
+          aria-hidden="true"
+        />
+      </div>
     </div>
   );
 }

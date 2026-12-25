@@ -38,7 +38,7 @@
   - `useParticipantsData` / `useParticipantDetail`: Fetch participant, visit, measurement, and survey records exclusively via `Repository` as the active principal, handling `NotFoundError` and `ForbiddenError` states cleanly.
   - `ParticipantFiltersBar`, `ParticipantsTable`, `GrowthStatusBadge`, `PhaseComparisonPanel`, and `SurveyResponsesPanel`: Presentational components with `PermissionGuard` (`edit_data`) gating inline survey answer persistence.
 - **UI / App Shell (`src/components/`, `src/pages/`):**
-  - React Router v7 layout (`AppShell`), topbar `RoleSwitcher`, `RolePickerPage` (demo sign-in), `RolesPermissionsPage` (`/roles`), `NotAuthorizedPage` ("No Access"), `ErrorBoundary`, and page views. UI components never access storage directly.
+  - React Router v7 layout (`AppShell`), topbar `RoleSwitcher`, shared `SelectField` control, `RolePickerPage` (demo sign-in), `RolesPermissionsPage` (`/roles`), `NotAuthorizedPage` ("No Access"), `ErrorBoundary`, and page views. UI components never access storage directly.
 
 ## Data Flow
 

@@ -36,6 +36,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Participant detail page (`/participants/:participantId`, `ParticipantDetailPage`, `PhaseComparisonPanel`, `SurveyResponsesPanel`, `useParticipantDetail`) gated on `view_data`, displaying an alias-only header, side-by-side Baseline vs. Endline measurements and z-scores with `Pending` handling and illustrative-data note, `NotFoundError`/`ForbiddenError` states, and `PermissionGuard`-gated (`edit_data`) inline survey response editing persisted through `Repository` with toast feedback.
 - Unit and component tests (`src/participants/participantUtils.test.ts`, `src/pages/ParticipantsPage.test.tsx`, `src/pages/ParticipantDetailPage.test.tsx`, and `src/App.test.tsx`).
 
+### Changed
+
+- Standardized participants filter and project switcher select controls with shared `SelectField` styling, height, labels, custom chevrons, and aligned action buttons.
+
 ## [0.0.0] - 2026-12-24
 
 ### Added
