@@ -2,18 +2,18 @@
 
 ## Phase Status
 
-| Phase | Name | Issue | Status |
-| --- | --- | --- | --- |
-| Phase 0 | Repo bootstrap and docs | [#1](https://github.com/mahisreedhar/program-impact-dashboard/issues/1) | Done |
-| Phase 1 | Tooling, CI and hooks | [#2](https://github.com/mahisreedhar/program-impact-dashboard/issues/2) | Done |
-| Phase 2 | Data layer and synthetic data | [#3](https://github.com/mahisreedhar/program-impact-dashboard/issues/3) | Not started |
-| Phase 3 | Role switcher and permissions | [#4](https://github.com/mahisreedhar/program-impact-dashboard/issues/4) | Not started |
-| Phase 4 | Project selector and overview | [#5](https://github.com/mahisreedhar/program-impact-dashboard/issues/5) | Not started |
-| Phase 5 | Growth-score engine and analytics | [#6](https://github.com/mahisreedhar/program-impact-dashboard/issues/6) | Not started |
-| Phase 6 | Participants list and detail | [#7](https://github.com/mahisreedhar/program-impact-dashboard/issues/7) | Not started |
-| Phase 7 | Survey builder and group sessions | [#8](https://github.com/mahisreedhar/program-impact-dashboard/issues/8) | Not started |
-| Phase 8 | Polish, docs and deploy | [#9](https://github.com/mahisreedhar/program-impact-dashboard/issues/9) | Not started |
-| Phase 9 | Final audit and v1.0.0 release | [#10](https://github.com/mahisreedhar/program-impact-dashboard/issues/10) | Not started |
+| Phase   | Name                              | Issue                                                                     | Status      |
+| ------- | --------------------------------- | ------------------------------------------------------------------------- | ----------- |
+| Phase 0 | Repo bootstrap and docs           | [#1](https://github.com/mahisreedhar/program-impact-dashboard/issues/1)   | Done        |
+| Phase 1 | Tooling, CI and hooks             | [#2](https://github.com/mahisreedhar/program-impact-dashboard/issues/2)   | Done        |
+| Phase 2 | Data layer and synthetic data     | [#3](https://github.com/mahisreedhar/program-impact-dashboard/issues/3)   | Done        |
+| Phase 3 | Role switcher and permissions     | [#4](https://github.com/mahisreedhar/program-impact-dashboard/issues/4)   | Not started |
+| Phase 4 | Project selector and overview     | [#5](https://github.com/mahisreedhar/program-impact-dashboard/issues/5)   | Not started |
+| Phase 5 | Growth-score engine and analytics | [#6](https://github.com/mahisreedhar/program-impact-dashboard/issues/6)   | Not started |
+| Phase 6 | Participants list and detail      | [#7](https://github.com/mahisreedhar/program-impact-dashboard/issues/7)   | Not started |
+| Phase 7 | Survey builder and group sessions | [#8](https://github.com/mahisreedhar/program-impact-dashboard/issues/8)   | Not started |
+| Phase 8 | Polish, docs and deploy           | [#9](https://github.com/mahisreedhar/program-impact-dashboard/issues/9)   | Not started |
+| Phase 9 | Final audit and v1.0.0 release    | [#10](https://github.com/mahisreedhar/program-impact-dashboard/issues/10) | Not started |
 
 ---
 
@@ -59,16 +59,16 @@
 
 ## Phase 2 — Data layer and synthetic data
 
-**Status:** Not started  
+**Status:** Done  
 **Goal:** Define domain models, the `Repository` interface, deterministic synthetic seed data for Lakeside Community Program, and the `localStorage`-backed mock repository.
 
 **Tasks:**
 
-- [ ] Define TypeScript types for projects, participants, assessments, surveys, sessions, and principals
-- [ ] Define `Repository` interface and error types
-- [ ] Implement deterministic synthetic data generator (using aliases like `Participant 101`)
-- [ ] Implement `localStorage`-backed `MockRepository` with reset/seed support
-- [ ] Write unit tests covering repository CRUD, seeding, and determinism
+- [x] Define TypeScript types for projects, participants, assessments, surveys, sessions, and principals
+- [x] Define `Repository` interface and error types
+- [x] Implement deterministic synthetic data generator (using aliases like `Participant 101`)
+- [x] Implement `localStorage`-backed `MockRepository` with reset/seed support
+- [x] Write unit tests covering repository CRUD, seeding, and determinism
 
 **Acceptance Criteria:**
 

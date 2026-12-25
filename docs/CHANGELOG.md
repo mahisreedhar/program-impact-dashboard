@@ -17,6 +17,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - ESLint flat config (`.ts`/`.tsx`), Prettier, Husky (`lint-staged`, `gitleaks` staged scan, `commitlint` Conventional Commits).
 - GitHub Actions CI workflow (`.github/workflows/ci.yml`) and weekly grouped Dependabot configuration (`.github/dependabot.yml`).
 - ADR-0005 documenting tooling, CI, and git hook choices.
+- Domain layer (`src/domain/`): entity types, global and project-scoped permission keys, `Principal` helpers, and typed `RepositoryError` classes (`ForbiddenError`, `NotFoundError`, `ValidationError`).
+- Deterministic Mulberry32 PRNG (`src/data/prng.ts`) and synthetic seed generator (`src/data/seed.ts`) producing 3 Lakeside Community Program projects, 120 alias-only participants, baseline/endline visits and synthetic measurements, 8 staff principals across 5 roles, survey questions/answers, and 12 group sessions.
+- `Repository` interface and `LocalStorageRepository` (`src/repositories/`) with versioned storage (`lcp_impact_dashboard_v1`), auto-seed recovery, cascading deletes, and repository-level RBAC enforcement.
+- Unit tests (`src/data/seed.test.ts`, `src/repositories/localStorageRepository.test.ts`) and ADR-0006 documenting versioned `localStorage` snapshots, Mulberry32 PRNG, and typed repository errors.
 
 ## [0.0.0] - 2026-12-24
 
