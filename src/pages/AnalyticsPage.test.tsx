@@ -78,6 +78,15 @@ describe('AnalyticsPage', () => {
     ).toBeInTheDocument();
 
     expect(screen.getByRole('img', { name: /stunted: baseline/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /paired outcome shift/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /z-score distribution/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: /demographic & site breakdown/i }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /status composition/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: /session attendance vs\. outcomes/i }),
+    ).toBeInTheDocument();
 
     const table = screen.getByRole('table', { name: /participant growth drilldown/i });
     const rows = within(table).getAllByRole('row').slice(1);
@@ -150,6 +159,56 @@ describe('AnalyticsPage', () => {
     await user.click(screen.getByRole('option', { name: /lakeside north/i }));
 
     expect(await screen.findByRole('list', { name: /analytics key metrics/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /paired outcome shift/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /z-score distribution/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: /demographic & site breakdown/i }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /status composition/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: /session attendance vs\. outcomes/i }),
+    ).toBeInTheDocument();
+  });
+
+  it('switches Z-score histogram metrics and demographic breakdown dimensions cleanly', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<AnalyticsPage />, { principalId: 'staff-03' });
+
+    await screen.findByRole('list', { name: /analytics key metrics/i });
+
+    const metricGroup = screen.getByRole('group', { name: /z-score metric/i });
+    const hazBtn = within(metricGroup).getByRole('button', { name: 'HAZ' });
+    const wazBtn = within(metricGroup).getByRole('button', { name: 'WAZ' });
+    const whzBtn = within(metricGroup).getByRole('button', { name: 'WHZ' });
+
+    expect(hazBtn).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByText(/latest haz \(n=44\)/i)).toBeInTheDocument();
+
+    await user.click(wazBtn);
+    expect(wazBtn).toHaveAttribute('aria-pressed', 'true');
+    expect(hazBtn).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.getByText(/latest waz \(n=44\)/i)).toBeInTheDocument();
+
+    await user.click(whzBtn);
+    expect(whzBtn).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByText(/latest whz \(n=44\)/i)).toBeInTheDocument();
+
+    const dimGroup = screen.getByRole('group', { name: /breakdown dimension/i });
+    const siteBtn = within(dimGroup).getByRole('button', { name: 'By Site' });
+    const ageBtn = within(dimGroup).getByRole('button', { name: 'By Age' });
+    const sexBtn = within(dimGroup).getByRole('button', { name: 'By Sex' });
+
+    expect(siteBtn).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('img', { name: /site-a1/i })).toBeInTheDocument();
+
+    await user.click(ageBtn);
+    expect(ageBtn).toHaveAttribute('aria-pressed', 'true');
+    expect(siteBtn).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.getByRole('img', { name: /0–11m/i })).toBeInTheDocument();
+
+    await user.click(sexBtn);
+    expect(sexBtn).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('img', { name: /female \(n=/i })).toBeInTheDocument();
   });
 
   it('shows empty and error states cleanly', async () => {

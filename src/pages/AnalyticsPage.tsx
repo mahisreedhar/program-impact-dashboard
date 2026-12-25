@@ -4,7 +4,12 @@ import toast from 'react-hot-toast';
 import { Link } from 'react-router';
 import { AnalyticsDrilldownTable } from '../analytics/AnalyticsDrilldownTable';
 import { AnalyticsKpiCards } from '../analytics/AnalyticsKpiCards';
+import { DemographicBreakdownCard } from '../analytics/DemographicBreakdownCard';
+import { PairedOutcomeShiftCard } from '../analytics/PairedOutcomeShiftCard';
 import { PhaseComparisonChart } from '../analytics/PhaseComparisonChart';
+import { SessionAttendanceOutcomesCard } from '../analytics/SessionAttendanceOutcomesCard';
+import { StatusDonutCard } from '../analytics/StatusDonutCard';
+import { ZScoreHistogramCard } from '../analytics/ZScoreHistogramCard';
 import {
   buildAnalyticsCsv,
   filterAnalyticsRows,
@@ -135,11 +140,22 @@ export function AnalyticsPage() {
             activeFilter={activeFilter}
             onSelectFilter={setActiveFilter}
           />
-          <PhaseComparisonChart
-            data={analytics.phaseComparison}
-            baselineAssessed={analytics.baselineAssessed}
-            endlineAssessed={analytics.endlineAssessed}
-          />
+          <div className="grid gap-6 lg:grid-cols-2">
+            <PhaseComparisonChart
+              data={analytics.phaseComparison}
+              baselineAssessed={analytics.baselineAssessed}
+              endlineAssessed={analytics.endlineAssessed}
+            />
+            <StatusDonutCard data={analytics.statusComposition} />
+          </div>
+          <div className="grid gap-6 lg:grid-cols-2">
+            <PairedOutcomeShiftCard data={analytics.pairedOutcomeShift} />
+            <ZScoreHistogramCard histograms={analytics.zScoreHistograms} />
+          </div>
+          <div className="grid gap-6 lg:grid-cols-2">
+            <DemographicBreakdownCard breakdowns={analytics.demographicBreakdowns} />
+            <SessionAttendanceOutcomesCard data={analytics.sessionAttendanceOutcomes} />
+          </div>
           <AnalyticsDrilldownTable
             rows={filteredRows}
             totalCount={analytics.totalParticipants}
