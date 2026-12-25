@@ -339,6 +339,8 @@ function buildSurveyQuestions(): SurveyQuestion[] {
       required: true,
       order: 1,
       active: true,
+      section: 'Nutrition & Meals',
+      prefillFromBaseline: false,
     },
     {
       id: 'q-global-2',
@@ -348,6 +350,8 @@ function buildSurveyQuestions(): SurveyQuestion[] {
       required: true,
       order: 2,
       active: true,
+      section: 'Caregiver Engagement',
+      prefillFromBaseline: false,
     },
     {
       id: 'q-global-3',
@@ -358,6 +362,8 @@ function buildSurveyQuestions(): SurveyQuestion[] {
       required: true,
       order: 3,
       active: true,
+      section: 'Household Context',
+      prefillFromBaseline: true,
     },
     {
       id: 'q-global-4',
@@ -368,6 +374,8 @@ function buildSurveyQuestions(): SurveyQuestion[] {
       required: false,
       order: 4,
       active: true,
+      section: 'Nutrition & Meals',
+      prefillFromBaseline: false,
     },
   ];
 
@@ -381,6 +389,8 @@ function buildSurveyQuestions(): SurveyQuestion[] {
       required: false,
       order: 5,
       active: true,
+      section: 'Project Follow-up',
+      prefillFromBaseline: true,
     },
     {
       id: `q-${cfg.id}-2`,
@@ -390,6 +400,12 @@ function buildSurveyQuestions(): SurveyQuestion[] {
       required: false,
       order: 6,
       active: true,
+      section: 'Project Follow-up',
+      prefillFromBaseline: false,
+      visibilityRule: {
+        dependsOnQuestionId: 'q-global-2',
+        equalsValue: false,
+      },
     },
   ]);
 

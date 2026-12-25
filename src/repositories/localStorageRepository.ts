@@ -88,6 +88,74 @@ function generateId(prefix: string, existingIds: readonly string[]): string {
   return candidate;
 }
 
+function isChoiceQuestionType(type: SurveyQuestion['type']): boolean {
+  return type === 'single_choice' || type === 'multi_choice';
+}
+
+function buildSurveyQuestion(
+  id: string,
+  projectId: string | null,
+  input: CreateSurveyQuestionInput,
+  defaultOrder: number,
+): SurveyQuestion {
+  const prompt = input.prompt.trim();
+  if (!prompt) {
+    throw new ValidationError('Survey question prompt is required.');
+  }
+  const options =
+    isChoiceQuestionType(input.type) && input.options && input.options.length > 0
+      ? [...input.options]
+      : undefined;
+
+  return {
+    id,
+    projectId,
+    prompt,
+    type: input.type,
+    options,
+    required: input.required ?? false,
+    order: input.order ?? defaultOrder,
+    active: input.active ?? true,
+    section: input.section?.trim() || undefined,
+    prefillFromBaseline: input.prefillFromBaseline ?? false,
+    visibilityRule: input.visibilityRule ? { ...input.visibilityRule } : undefined,
+  };
+}
+
+function applySurveyQuestionUpdate(
+  existing: SurveyQuestion,
+  input: UpdateSurveyQuestionInput,
+): SurveyQuestion {
+  if (input.prompt !== undefined && !input.prompt.trim()) {
+    throw new ValidationError('Survey question prompt is required.');
+  }
+
+  const nextType = input.type ?? existing.type;
+  const rawOptions =
+    input.options !== undefined
+      ? input.options.length > 0
+        ? [...input.options]
+        : undefined
+      : existing.options;
+
+  let nextVisibilityRule = existing.visibilityRule;
+  if (input.visibilityRule === null) {
+    nextVisibilityRule = undefined;
+  } else if (input.visibilityRule !== undefined) {
+    nextVisibilityRule = { ...input.visibilityRule };
+  }
+
+  return {
+    ...existing,
+    ...input,
+    prompt: input.prompt !== undefined ? input.prompt.trim() : existing.prompt,
+    type: nextType,
+    options: isChoiceQuestionType(nextType) ? rawOptions : undefined,
+    section: input.section !== undefined ? input.section.trim() || undefined : existing.section,
+    visibilityRule: nextVisibilityRule,
+  };
+}
+
 /**
  * Client-side Repository implementation backed by browser Storage (localStorage).
  * Enforces RBAC on every method before reading or mutating state.
@@ -623,16 +691,7 @@ export class LocalStorageRepository implements Repository {
         'q-global',
         snapshot.surveyQuestions.map((q) => q.id),
       );
-    const question: SurveyQuestion = {
-      id,
-      projectId: null,
-      prompt: input.prompt.trim(),
-      type: input.type,
-      options: input.options ? [...input.options] : undefined,
-      required: input.required ?? false,
-      order: input.order ?? snapshot.surveyQuestions.length + 1,
-      active: input.active ?? true,
-    };
+    const question = buildSurveyQuestion(id, null, input, snapshot.surveyQuestions.length + 1);
     snapshot.surveyQuestions.push(question);
     this.saveSnapshot(snapshot);
     return cloneData(question);
@@ -653,11 +712,7 @@ export class LocalStorageRepository implements Repository {
       throw new NotFoundError('SurveyQuestion', questionId);
     }
 
-    const updated: SurveyQuestion = {
-      ...existing,
-      ...input,
-      options: input.options ? [...input.options] : existing.options,
-    };
+    const updated = applySurveyQuestionUpdate(existing, input);
     snapshot.surveyQuestions[index] = updated;
     this.saveSnapshot(snapshot);
     return cloneData(updated);
@@ -717,16 +772,7 @@ export class LocalStorageRepository implements Repository {
         `q-${projectId}`,
         snapshot.surveyQuestions.map((q) => q.id),
       );
-    const question: SurveyQuestion = {
-      id,
-      projectId,
-      prompt: input.prompt.trim(),
-      type: input.type,
-      options: input.options ? [...input.options] : undefined,
-      required: input.required ?? false,
-      order: input.order ?? snapshot.surveyQuestions.length + 1,
-      active: input.active ?? true,
-    };
+    const question = buildSurveyQuestion(id, projectId, input, snapshot.surveyQuestions.length + 1);
     snapshot.surveyQuestions.push(question);
     this.saveSnapshot(snapshot);
     return cloneData(question);
@@ -755,11 +801,7 @@ export class LocalStorageRepository implements Repository {
       throw new NotFoundError('SurveyQuestion', questionId);
     }
 
-    const updated: SurveyQuestion = {
-      ...existing,
-      ...input,
-      options: input.options ? [...input.options] : existing.options,
-    };
+    const updated = applySurveyQuestionUpdate(existing, input);
     snapshot.surveyQuestions[index] = updated;
     this.saveSnapshot(snapshot);
     return cloneData(updated);
@@ -927,6 +969,12 @@ export class LocalStorageRepository implements Repository {
     input: CreateGroupSessionInput,
   ): Promise<GroupSession> {
     assertProjectPermission(principal, projectId, 'edit_data', 'create group session');
+    if (!input.title.trim()) {
+      throw new ValidationError('Session title is required.');
+    }
+    if (!input.date.trim() || !input.siteCode.trim()) {
+      throw new ValidationError('Session date and site code are required.');
+    }
     const snapshot = this.loadSnapshot();
     this.requireProject(snapshot, projectId);
 
@@ -940,8 +988,8 @@ export class LocalStorageRepository implements Repository {
       id,
       projectId,
       title: input.title.trim(),
-      date: input.date,
-      siteCode: input.siteCode,
+      date: input.date.trim(),
+      siteCode: input.siteCode.trim(),
       facilitatorStaffId: input.facilitatorStaffId ?? principal.id,
       topics: [...input.topics],
       attendeeParticipantIds: [...input.attendeeParticipantIds],
@@ -959,6 +1007,15 @@ export class LocalStorageRepository implements Repository {
     input: UpdateGroupSessionInput,
   ): Promise<GroupSession> {
     assertProjectPermission(principal, projectId, 'edit_data', 'update group session');
+    if (input.title !== undefined && !input.title.trim()) {
+      throw new ValidationError('Session title is required.');
+    }
+    if (
+      (input.date !== undefined && !input.date.trim()) ||
+      (input.siteCode !== undefined && !input.siteCode.trim())
+    ) {
+      throw new ValidationError('Session date and site code are required.');
+    }
     const snapshot = this.loadSnapshot();
     this.requireProject(snapshot, projectId);
 
@@ -973,6 +1030,9 @@ export class LocalStorageRepository implements Repository {
     const updated: GroupSession = {
       ...existing,
       ...input,
+      title: input.title !== undefined ? input.title.trim() : existing.title,
+      date: input.date !== undefined ? input.date.trim() : existing.date,
+      siteCode: input.siteCode !== undefined ? input.siteCode.trim() : existing.siteCode,
       topics: input.topics ? [...input.topics] : existing.topics,
       attendeeParticipantIds: input.attendeeParticipantIds
         ? [...input.attendeeParticipantIds]

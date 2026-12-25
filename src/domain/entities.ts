@@ -49,6 +49,11 @@ export interface Measurement {
   recordedAt: string;
 }
 
+export interface SurveyVisibilityRule {
+  dependsOnQuestionId: string;
+  equalsValue: string | number | boolean;
+}
+
 export interface SurveyQuestion {
   id: string;
   projectId: string | null;
@@ -58,6 +63,9 @@ export interface SurveyQuestion {
   required: boolean;
   order: number;
   active: boolean;
+  section?: string;
+  prefillFromBaseline?: boolean;
+  visibilityRule?: SurveyVisibilityRule;
 }
 
 export type SurveyAnswerValue = string | number | boolean | string[];
