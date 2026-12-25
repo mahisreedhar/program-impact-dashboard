@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Build & test output
+dist/
+dist-ssr/
+coverage/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# OS & editor files
+.DS_Store
+*.local
+
+# Local sanitization denylist
+.denylist.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
