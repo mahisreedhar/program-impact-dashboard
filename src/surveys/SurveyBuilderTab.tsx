@@ -21,7 +21,7 @@ type BuilderDialogState =
  * and interactive preview.
  */
 export function SurveyBuilderTab() {
-  const { projects, activeProject, loading: projectsLoading } = useProjects();
+  const { projects, activeProject, loading: projectsLoading, error: projectsError } = useProjects();
   const { hasProjectPermission } = usePermissions();
   const {
     questions,
@@ -58,6 +58,17 @@ export function SurveyBuilderTab() {
     );
   }
 
+  if (projectsError || error) {
+    return (
+      <div
+        role="alert"
+        className="rounded-xl border border-red-200 bg-red-50 p-6 text-sm text-red-800"
+      >
+        Unable to load project survey: {projectsError ?? error}
+      </div>
+    );
+  }
+
   if (projects.length === 0) {
     return (
       <div role="status" className="rounded-xl border border-slate-200 bg-white p-8 text-center">
@@ -74,17 +85,6 @@ export function SurveyBuilderTab() {
         <p className="mt-1 text-sm text-slate-600">
           Choose an active project using the project switcher above.
         </p>
-      </div>
-    );
-  }
-
-  if (error) {
-    return (
-      <div
-        role="alert"
-        className="rounded-xl border border-red-200 bg-red-50 p-6 text-sm text-red-800"
-      >
-        Unable to load project survey: {error}
       </div>
     );
   }
