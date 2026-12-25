@@ -23,6 +23,18 @@ describe('App shell', () => {
     expect(screen.getByText(/synthetic data only/i)).toBeInTheDocument();
   });
 
+  it('opens a project from /projects and shows its overview', async () => {
+    const user = userEvent.setup();
+    window.history.pushState({}, '', '/projects');
+    render(<App />);
+
+    expect(await screen.findByRole('heading', { name: 'Projects' })).toBeInTheDocument();
+    await user.click(await screen.findByRole('button', { name: /open project lakeside north/i }));
+
+    expect(await screen.findByRole('list', { name: /key metrics/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /project: lakeside north/i })).toBeInTheDocument();
+  });
+
   it('switches roles in the topbar and updates visible navigation and active badge', async () => {
     const user = userEvent.setup();
     window.history.pushState({}, '', '/');
