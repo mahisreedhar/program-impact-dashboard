@@ -2,6 +2,8 @@
 
 <!-- Brief description of what this PR accomplishes and why. -->
 
+Closes #<!-- issue-number (or use "Part of #<issue-number>" for partial progress) -->
+
 ## Phase and Plan Link
 
 - Phase: <!-- e.g., Phase 1 — Tooling, CI and hooks -->

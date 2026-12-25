@@ -2,18 +2,18 @@
 
 ## Phase Status
 
-| Phase | Name | Status |
-| --- | --- | --- |
-| Phase 0 | Repo bootstrap and docs | Done |
-| Phase 1 | Tooling, CI and hooks | Not started |
-| Phase 2 | Data layer and synthetic data | Not started |
-| Phase 3 | Role switcher and permissions | Not started |
-| Phase 4 | Project selector and overview | Not started |
-| Phase 5 | Growth-score engine and analytics | Not started |
-| Phase 6 | Participants list and detail | Not started |
-| Phase 7 | Survey builder and group sessions | Not started |
-| Phase 8 | Polish, docs and deploy | Not started |
-| Phase 9 | Final audit and v1.0.0 release | Not started |
+| Phase | Name | Issue | Status |
+| --- | --- | --- | --- |
+| Phase 0 | Repo bootstrap and docs | [#1](https://github.com/mahisreedhar/program-impact-dashboard/issues/1) | Done |
+| Phase 1 | Tooling, CI and hooks | [#2](https://github.com/mahisreedhar/program-impact-dashboard/issues/2) | Not started |
+| Phase 2 | Data layer and synthetic data | [#3](https://github.com/mahisreedhar/program-impact-dashboard/issues/3) | Not started |
+| Phase 3 | Role switcher and permissions | [#4](https://github.com/mahisreedhar/program-impact-dashboard/issues/4) | Not started |
+| Phase 4 | Project selector and overview | [#5](https://github.com/mahisreedhar/program-impact-dashboard/issues/5) | Not started |
+| Phase 5 | Growth-score engine and analytics | [#6](https://github.com/mahisreedhar/program-impact-dashboard/issues/6) | Not started |
+| Phase 6 | Participants list and detail | [#7](https://github.com/mahisreedhar/program-impact-dashboard/issues/7) | Not started |
+| Phase 7 | Survey builder and group sessions | [#8](https://github.com/mahisreedhar/program-impact-dashboard/issues/8) | Not started |
+| Phase 8 | Polish, docs and deploy | [#9](https://github.com/mahisreedhar/program-impact-dashboard/issues/9) | Not started |
+| Phase 9 | Final audit and v1.0.0 release | [#10](https://github.com/mahisreedhar/program-impact-dashboard/issues/10) | Not started |
 
 ---
 

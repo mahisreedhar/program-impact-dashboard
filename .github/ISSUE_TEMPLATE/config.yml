@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Contribution Guidelines
+    url: https://github.com/mahisreedhar/program-impact-dashboard/blob/main/docs/CONTRIBUTING.md
+    about: Read our workflow, branching rules, and sanitization policy before opening an issue.

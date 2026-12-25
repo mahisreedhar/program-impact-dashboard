@@ -24,11 +24,11 @@ Project: **program-impact-dashboard** — public portfolio admin dashboard demo 
 For every implementation phase:
 1. Read `AGENTS.md` and `docs/IMPLEMENTATION_PLAN.md` first.
 2. State which phase this is and restate its acceptance criteria before editing any code.
-3. Create a branch named `feat/<phase-slug>` (or `fix/`, `docs/`, `chore/`) from an up-to-date `main`.
+3. Create a branch including the issue number—e.g., `feat/<issue>-<short-slug>`, `fix/<issue>-<short-slug>`, `chore/<issue>-<short-slug>`, or `docs/<issue>-<short-slug>`—from an up-to-date `main`.
 4. Work in small commits (one logical change each); commit tests alongside the code they cover.
 5. Before finishing, run lint, typecheck, test, and build.
 6. Update `docs/CHANGELOG.md` under `Unreleased`, tick the phase checkboxes and status in `docs/IMPLEMENTATION_PLAN.md`, add an ADR in `docs/adr/` for any significant decision, and update `docs/ARCHITECTURE.md` if structure changed.
-7. Finish with a PR description following `docs/pull_request_template.md`, the output of `git log --oneline main..HEAD`, and a "How to verify" list.
+7. Finish with a PR description following `docs/pull_request_template.md` (referencing the issue with `Closes #<N>` or `Part of #<N>`), the output of `git log --oneline main..HEAD`, and a "How to verify" list.
 
 ## Git Rules
 - Use Conventional Commits (`feat`, `fix`, `docs`, `test`, `refactor`, `chore`, `ci`, `build`, `perf`) with an imperative subject under 72 characters and a body explaining *why* when non-trivial.
@@ -36,6 +36,7 @@ For every implementation phase:
 - NEVER push, merge, rebase published branches, force-push, amend published commits, run `git config`, or use `--no-verify`.
 - NEVER commit `.env` files, secrets, `.denylist.local`, or build output (`dist/`, `coverage/`).
 - NEVER commit directly to `main` after the initial commit.
+- `gh` CLI: may be used for issues, labels, milestones, and read-only queries, but NEVER run `gh pr merge`, `gh release`, `gh repo` edits, `gh secret`, or any `gh api` call that modifies repo settings or visibility.
 
 ## Quality Bar
 - No unused dependencies, no empty folders, no dead code, no `TODO` without an issue reference.
