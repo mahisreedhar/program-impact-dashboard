@@ -16,8 +16,13 @@
 - **Repository Layer (`src/repositories/`):**
   - `repository.ts`: Async `Repository` interface covering CRUD, filtered queries, analytics snapshots, and `resetToSeed`.
   - `localStorageRepository.ts`: `LocalStorageRepository` backed by versioned `localStorage` (`lcp_impact_dashboard_v1`, `schemaVersion = 1`) with automatic seed recovery and `structuredClone` isolation.
+- **Auth & UI Guard Layer (`src/auth/`):**
+  - `authStorage.ts`: Isolates `sessionStorage` persistence (`lcp_demo_active_principal_v1`) for the active demo principal so UI components never touch storage directly.
+  - `AuthContext.tsx` / `authContextDef.ts` / `useAuth.ts`: Provides the active `Principal`, all 8 seeded principals, the 5 canonical role principals, `selectPrincipal`, and `signOut`.
+  - `usePermissions.ts`: Exposes `hasGlobalPermission`, `hasProjectPermission`, `canAccessAnyProject`, and `isSuperuser`, delegating directly to `src/domain/permissions.ts`.
+  - `ProtectedRoute.tsx` & `PermissionGuard.tsx`: Route-level and element-level UI guards sharing the same domain permission rules.
 - **UI / App Shell (`src/components/`, `src/pages/`):**
-  - React Router v7 layout (`AppShell`), `ErrorBoundary`, and page views. UI components never access `localStorage` directly.
+  - React Router v7 layout (`AppShell`), topbar `RoleSwitcher`, `RolePickerPage` (demo sign-in), `RolesPermissionsPage` (`/roles`), `NotAuthorizedPage` ("No Access"), `ErrorBoundary`, and page views. UI components never access storage directly.
 
 ## Data Flow
 
@@ -27,8 +32,10 @@
 
 ## Permissions Model
 
-Per [ADR-0003](adr/0003-repository-permission-enforcement.md), authorization is enforced inside every `Repository` method:
+Per [ADR-0003](adr/0003-repository-permission-enforcement.md), authorization uses `src/domain/permissions.ts` as a single source of truth across both the repository and UI layers:
 
+- **Repository Enforcement:** Every `Repository` method validates the passed `Principal` before reading or mutating state.
+- **UI & Route Gating:** `usePermissions`, `ProtectedRoute`, and `PermissionGuard` delegate to the same domain helpers to hide inaccessible navigation items, gate UI controls, and render `NotAuthorizedPage` on unauthorized routes.
 - **Superuser (`isSuperuser: true`):** Bypasses all global and project-scoped checks, and is required for `createProject`, `deleteProject`, and `resetToSeed`.
 - **Global Admin:** Holds global permissions (`manage_users`, `manage_question_bank`, `view_all_projects`) plus explicit project grants.
 - **Project-Scoped Roles (`project_manager`, `data_editor`, `viewer`):** Access is strictly isolated to assigned `projectId`s; cross-project reads or mutations throw `ForbiddenError`.
@@ -37,4 +44,5 @@ Per [ADR-0003](adr/0003-repository-permission-enforcement.md), authorization is 
 
 - **Seed & Determinism Tests (`src/data/seed.test.ts`):** Verify deterministic output across runs, expected entity counts, valid synthetic measurement bounds and MUAC tiers, and alias-only fields.
 - **Repository & RBAC Tests (`src/repositories/localStorageRepository.test.ts`):** Verify auto-seeding, corrupted/stale JSON recovery, CRUD persistence, cascading deletes, superuser bypass, global vs. project permission boundaries, and cross-project isolation.
-- **UI & Shell Tests (`src/App.test.tsx`):** Component and routing tests using Vitest + React Testing Library.
+- **Auth & Permission Guard Tests (`src/auth/permissions.test.tsx`):** Verify `usePermissions`, `PermissionGuard`, and `ProtectedRoute` across all 5 roles, superuser bypass, project-scoped denial, and signed-out state.
+- **UI & Shell Tests (`src/App.test.tsx`):** Component and routing tests covering role switching, navigation gating, sign-out/role picker flow, `/roles` matrix, and error/404 boundaries using Vitest + React Testing Library.

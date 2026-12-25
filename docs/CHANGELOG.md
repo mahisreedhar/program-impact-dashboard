@@ -21,6 +21,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Deterministic Mulberry32 PRNG (`src/data/prng.ts`) and synthetic seed generator (`src/data/seed.ts`) producing 3 Lakeside Community Program projects, 120 alias-only participants, baseline/endline visits and synthetic measurements, 8 staff principals across 5 roles, survey questions/answers, and 12 group sessions.
 - `Repository` interface and `LocalStorageRepository` (`src/repositories/`) with versioned storage (`lcp_impact_dashboard_v1`), auto-seed recovery, cascading deletes, and repository-level RBAC enforcement.
 - Unit tests (`src/data/seed.test.ts`, `src/repositories/localStorageRepository.test.ts`) and ADR-0006 documenting versioned `localStorage` snapshots, Mulberry32 PRNG, and typed repository errors.
+- Auth & permission layer (`src/auth/`): `AuthContext` backed by seeded demo principals with isolated `sessionStorage` persistence (`authStorage.ts`), `usePermissions` hook delegating to `src/domain/permissions.ts`, `ProtectedRoute`, and `PermissionGuard`.
+- Role switcher UI (`RoleSwitcher` topbar dropdown), demo sign-in / role picker screen (`RolePickerPage`), `NotAuthorizedPage` ("No Access") fallback, permission-gated sidebar navigation in `AppShell`, and `/roles` (`RolesPermissionsPage`) capability matrix.
+- Unit and component tests (`src/auth/permissions.test.tsx`, `src/App.test.tsx`) covering all 5 roles, superuser bypass, project-scoped denial, route/UI guards, and role switching.
 
 ## [0.0.0] - 2026-12-24
 
