@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Expanded `/analytics` with 5 new pure-computed Recharts visualizations and unit/component tests:
+  - `PairedOutcomeShiftCard` (`computePairedOutcomeShift`): baseline-to-endline Improved / Unchanged / Worsened horizontal stacked bar and mean `ΔHAZ`, `ΔWAZ`, `ΔWHZ`, and `ΔMUAC` summary strip.
+  - `ZScoreHistogramCard` (`computeZScoreHistograms`): segmented `HAZ` / `WAZ` / `WHZ` distribution histogram with a `-2 SD` reference line and below-threshold highlighting.
+  - `DemographicBreakdownCard` (`computeDemographicBreakdowns`): segmented `By Site` / `By Age` / `By Sex` stacked status bar chart.
+  - `StatusDonutCard` (`computeStatusComposition`): cohort nutrition status donut chart with centered total assessed count.
+  - `SessionAttendanceOutcomesCard` (`computeSessionAttendanceOutcomes`): grouped comparison of Normal-status and endline improvement rates for participants with `≥ 1 Session` vs. `0 Sessions`, preserving `view_analytics`-only access for Multi-Site Viewer.
+
 - Structured GitHub issue templates (`.github/ISSUE_TEMPLATE/bug_report.yml`, `feature_request.yml`, `config.yml`).
 - Issue-first branching, PR closing-keyword rules, and milestone-to-release mapping in `docs/CONTRIBUTING.md`, `docs/GIT_WORKFLOW.md`, and `docs/pull_request_template.md`.
 - Public roadmap links in `README.md` and phase issue links in `docs/IMPLEMENTATION_PLAN.md`.
