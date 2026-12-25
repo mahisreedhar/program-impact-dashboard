@@ -3,6 +3,7 @@ import { BrowserRouter, Route, Routes } from 'react-router';
 import { AuthProvider, ProtectedRoute } from './auth';
 import { AppShell } from './components/AppShell';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { AnalyticsPage } from './pages/AnalyticsPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { OverviewPage } from './pages/OverviewPage';
 import { ProjectsPage } from './pages/ProjectsPage';
@@ -40,7 +41,7 @@ export function App() {
                   path="analytics"
                   element={
                     <ProtectedRoute anyProjectPermission="view_analytics" resourceName="Analytics">
-                      <PhasePlaceholder title="Analytics" phase="Phase 5" />
+                      <AnalyticsPage />
                     </ProtectedRoute>
                   }
                 />
