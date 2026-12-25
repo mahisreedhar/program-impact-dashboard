@@ -14,13 +14,29 @@ describe('App shell', () => {
     clearStoredPrincipalId();
   });
 
-  it('renders sidebar navigation, topbar, and overview heading', () => {
+  it('renders sidebar navigation, topbar, Suspense fallback, and lazy-loaded overview heading', async () => {
     window.history.pushState({}, '', '/');
     render(<App />);
 
     expect(screen.getByRole('navigation', { name: /primary navigation/i })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: /program overview/i })).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent(/loading page/i);
+    expect(await screen.findByRole('heading', { name: /program overview/i })).toBeInTheDocument();
     expect(screen.getByText(/synthetic data only/i)).toBeInTheDocument();
+  });
+
+  it('lazy-loads heavy routes (/analytics and /participants) through Suspense', async () => {
+    window.history.pushState({}, '', '/analytics');
+    const analyticsView = render(<App />);
+
+    expect(
+      await screen.findByRole('heading', { name: /growth & impact analytics/i }),
+    ).toBeInTheDocument();
+    analyticsView.unmount();
+
+    window.history.pushState({}, '', '/participants');
+    render(<App />);
+
+    expect(await screen.findByRole('heading', { name: /^participants$/i })).toBeInTheDocument();
   });
 
   it('opens a project from /projects and shows its overview', async () => {
@@ -115,17 +131,19 @@ describe('App shell', () => {
 
     await user.click(screen.getByRole('button', { name: /sign in as north data editor/i }));
 
-    expect(screen.getByRole('heading', { name: /program overview/i })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: /program overview/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /switch demo role/i })).toHaveTextContent(
       /north data editor/i,
     );
   });
 
-  it('renders the Roles & Permissions matrix and seeded demo users on /roles', () => {
+  it('renders the Roles & Permissions matrix and seeded demo users on /roles', async () => {
     window.history.pushState({}, '', '/roles');
     render(<App />);
 
-    expect(screen.getByRole('heading', { name: /roles & permissions/i })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { name: /roles & permissions/i }),
+    ).toBeInTheDocument();
     expect(screen.getByRole('table')).toBeInTheDocument();
     expect(screen.getByText(/seeded demo users/i)).toBeInTheDocument();
     expect(screen.getByText(/multi-site viewer/i)).toBeInTheDocument();
