@@ -2,18 +2,18 @@
 
 ## Phase Status
 
-| Phase   | Name                              | Issue                                                                     | Status      |
-| ------- | --------------------------------- | ------------------------------------------------------------------------- | ----------- |
-| Phase 0 | Repo bootstrap and docs           | [#1](https://github.com/mahisreedhar/program-impact-dashboard/issues/1)   | Done        |
-| Phase 1 | Tooling, CI and hooks             | [#2](https://github.com/mahisreedhar/program-impact-dashboard/issues/2)   | Done        |
-| Phase 2 | Data layer and synthetic data     | [#3](https://github.com/mahisreedhar/program-impact-dashboard/issues/3)   | Done        |
-| Phase 3 | Role switcher and permissions     | [#4](https://github.com/mahisreedhar/program-impact-dashboard/issues/4)   | Done        |
-| Phase 4 | Project selector and overview     | [#5](https://github.com/mahisreedhar/program-impact-dashboard/issues/5)   | Done        |
-| Phase 5 | Growth-score engine and analytics | [#6](https://github.com/mahisreedhar/program-impact-dashboard/issues/6)   | Done        |
-| Phase 6 | Participants list and detail      | [#7](https://github.com/mahisreedhar/program-impact-dashboard/issues/7)   | Done        |
-| Phase 7 | Survey builder and group sessions | [#8](https://github.com/mahisreedhar/program-impact-dashboard/issues/8)   | Done        |
-| Phase 8 | Polish, docs and deploy           | [#9](https://github.com/mahisreedhar/program-impact-dashboard/issues/9)   | Done        |
-| Phase 9 | Final audit and v1.0.0 release    | [#10](https://github.com/mahisreedhar/program-impact-dashboard/issues/10) | Not started |
+| Phase   | Name                              | Issue                                                                     | Status |
+| ------- | --------------------------------- | ------------------------------------------------------------------------- | ------ |
+| Phase 0 | Repo bootstrap and docs           | [#1](https://github.com/mahisreedhar/program-impact-dashboard/issues/1)   | Done   |
+| Phase 1 | Tooling, CI and hooks             | [#2](https://github.com/mahisreedhar/program-impact-dashboard/issues/2)   | Done   |
+| Phase 2 | Data layer and synthetic data     | [#3](https://github.com/mahisreedhar/program-impact-dashboard/issues/3)   | Done   |
+| Phase 3 | Role switcher and permissions     | [#4](https://github.com/mahisreedhar/program-impact-dashboard/issues/4)   | Done   |
+| Phase 4 | Project selector and overview     | [#5](https://github.com/mahisreedhar/program-impact-dashboard/issues/5)   | Done   |
+| Phase 5 | Growth-score engine and analytics | [#6](https://github.com/mahisreedhar/program-impact-dashboard/issues/6)   | Done   |
+| Phase 6 | Participants list and detail      | [#7](https://github.com/mahisreedhar/program-impact-dashboard/issues/7)   | Done   |
+| Phase 7 | Survey builder and group sessions | [#8](https://github.com/mahisreedhar/program-impact-dashboard/issues/8)   | Done   |
+| Phase 8 | Polish, docs and deploy           | [#9](https://github.com/mahisreedhar/program-impact-dashboard/issues/9)   | Done   |
+| Phase 9 | Final audit and v1.0.0 release    | [#10](https://github.com/mahisreedhar/program-impact-dashboard/issues/10) | Done   |
 
 ---
 
@@ -194,15 +194,15 @@
 
 ## Phase 9 — Final audit and v1.0.0 release
 
-**Status:** Not started  
+**Status:** Done  
 **Goal:** Run full sanitization, quality, and security audit, finalize `docs/CHANGELOG.md`, and tag `v1.0.0`.
 
 **Tasks:**
 
-- [ ] Audit codebase against `.denylist.local` and `docs/SANITIZATION.md`
-- [ ] Verify zero unused dependencies, dead code, or unreferenced `TODO`s
-- [ ] Run full `lint`, `typecheck`, `test`, and `build` suite
-- [ ] Update `docs/CHANGELOG.md` for `1.0.0` and prepare release notes
+- [x] Audit codebase against `.denylist.local` and `docs/SANITIZATION.md`
+- [x] Verify zero unused dependencies, dead code, or unreferenced `TODO`s
+- [x] Run full `lint`, `typecheck`, `test`, and `build` suite
+- [x] Update `docs/CHANGELOG.md` for `1.0.0` and prepare release notes
 
 **Acceptance Criteria:**
 

@@ -95,7 +95,7 @@ All domain analytics, rule evaluations, and exports are implemented as determini
 - **Survey Rules Engine (`src/surveys/surveyRules.ts`):**
   - Evaluates `isQuestionVisible` / `getVisibleQuestions` for parent-answer dependencies, `prefillEndlineAnswers` (copying baseline answers into empty endline fields without overwriting existing endline responses), section grouping, and section-scoped question reordering.
 - **Formula-Safe CSV Serializer (`src/utils/csvExport.ts`):**
-  - Implements RFC 4180 quoting/escaping and prefixes dangerous leading spreadsheet characters (`=`, `+`, `-`, `@`, `\t`, `\r`) with a single quote (`'`) while preserving negative numeric values (e.g., `-2.15`).
+  - Implements RFC 4180 quoting/escaping and prefixes all dangerous leading spreadsheet characters (`=`, `+`, `-`, `@`, `\t`, `\r`)—including negative numeric values such as `-2.15` (`'-2.15`)—with a single quote (`'`).
 
 ## Testing Strategy
 

@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-25
+
 ### Added
 
 - Structured GitHub issue templates (`.github/ISSUE_TEMPLATE/bug_report.yml`, `feature_request.yml`, `config.yml`).
@@ -41,13 +43,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Unit and component tests (`src/surveys/surveyRules.test.ts`, `src/pages/SurveysPage.test.tsx`, `src/pages/GroupSessionsPage.test.tsx`, and updated `src/repositories/localStorageRepository.test.ts` and `src/App.test.tsx`).
 - Route-level code splitting (`React.lazy` + `Suspense`) for all 8 dashboard pages in `src/App.tsx`, eliminating Vite's 500 kB chunk-size warning while keeping `AppShell` and `ProtectedRoute` responsive.
 - Accessibility and responsive shell polish: keyboard `Skip to main content` link, collapsible mobile navigation drawer (`Escape` and backdrop close), global `:focus-visible` outline rings in `src/index.css`, and Superuser-gated **Reset Demo Data** workflow (`ConfirmDialog` + `repository.resetToSeed` + toast feedback) on `/roles`.
+- Deep Forest & Sage visual theme (`src/index.css` `@theme` design tokens, `#065F46` Deep Forest primary CTAs, `#ECFDF5` Soft Sage active highlights, `#FAFAF9` Warm Stone surfaces, `#059669` focus rings, and Warm Stone / Deep Forest Recharts series) replacing indigo/slate accents.
 - Static SPA deep-link rewrite configs (`vercel.json` for Vercel and `public/_redirects` for Netlify/Cloudflare Pages) and ADR-0007 documenting route code-splitting and static hosting.
 - Complete portfolio `README.md` (highlights, disclaimer, Mermaid architecture diagram, 3-command local setup, 5-role switcher guide, and production tradeoffs) and finalized `docs/ARCHITECTURE.md`.
 - Tests in `src/App.test.tsx` covering lazy-loaded route `Suspense` rendering, skip-to-content keyboard focus, mobile navigation drawer, and **Reset Demo Data** confirmation flow.
 
 ### Changed
 
-- Standardized participants filter and project switcher select controls with shared `SelectField` styling, height, labels, custom chevrons, and aligned action buttons.
+- Standardized participants filter and project switcher select controls with shared `CustomSelect` styling, height, labels, custom chevrons, and aligned action buttons.
+- Fixed `docs/ARCHITECTURE.md` CSV formula-injection description to match `src/utils/csvExport.ts` (negative numbers such as `-2.15` are prefixed with `'`) and resolved an async `act(...)` warning in `src/pages/ParticipantDetailPage.test.tsx`.
 - Unified page loading and error alert card styling across Overview, Projects, Analytics, Participants, Participant Detail, Surveys, and Group Sessions, fixed `/sessions` heading hierarchy (`h1` → `h2`), and formatted pre-existing Phase 0 docs/templates to pass `npm run format:check`.
 
 ## [0.0.0] - 2026-12-24
