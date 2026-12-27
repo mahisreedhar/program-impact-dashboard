@@ -10,7 +10,7 @@ interface ProjectFormDialogProps {
 }
 
 const STATUSES: readonly ProjectStatus[] = ['active', 'planning', 'completed'];
-const FIELD = 'mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900';
+const FIELD = 'mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 text-sm text-stone-900';
 
 /**
  * Modal form for creating or editing a project.
@@ -46,7 +46,7 @@ export function ProjectFormDialog({ project, onSubmit, onClose }: ProjectFormDia
   };
 
   return (
-    <div className="fixed inset-0 z-40 flex items-center justify-center bg-slate-900/40 p-4">
+    <div className="fixed inset-0 z-40 flex items-center justify-center bg-stone-900/40 p-4">
       <div
         role="dialog"
         aria-modal="true"
@@ -54,11 +54,11 @@ export function ProjectFormDialog({ project, onSubmit, onClose }: ProjectFormDia
         onKeyDown={(e) => e.key === 'Escape' && onClose()}
         className="w-full max-w-lg rounded-xl bg-white p-6 shadow-xl"
       >
-        <h2 id={titleId} className="text-lg font-semibold text-slate-900">
+        <h2 id={titleId} className="text-lg font-semibold text-stone-900">
           {project ? 'Edit project' : 'Create project'}
         </h2>
         <form onSubmit={handleSubmit} className="mt-4 space-y-3">
-          <label className="block text-sm font-medium text-slate-700">
+          <label className="block text-sm font-medium text-stone-700">
             Name
             <input
               required
@@ -68,7 +68,7 @@ export function ProjectFormDialog({ project, onSubmit, onClose }: ProjectFormDia
               className={FIELD}
             />
           </label>
-          <label className="block text-sm font-medium text-slate-700">
+          <label className="block text-sm font-medium text-stone-700">
             Code
             <input
               required
@@ -77,7 +77,7 @@ export function ProjectFormDialog({ project, onSubmit, onClose }: ProjectFormDia
               className={FIELD}
             />
           </label>
-          <label className="block text-sm font-medium text-slate-700">
+          <label className="block text-sm font-medium text-stone-700">
             Description
             <textarea
               value={description}
@@ -87,7 +87,7 @@ export function ProjectFormDialog({ project, onSubmit, onClose }: ProjectFormDia
             />
           </label>
           <div className="grid grid-cols-2 gap-3">
-            <label className="block text-sm font-medium text-slate-700">
+            <label className="block text-sm font-medium text-stone-700">
               Status
               <select
                 value={status}
@@ -101,7 +101,7 @@ export function ProjectFormDialog({ project, onSubmit, onClose }: ProjectFormDia
                 ))}
               </select>
             </label>
-            <label className="block text-sm font-medium text-slate-700">
+            <label className="block text-sm font-medium text-stone-700">
               Start date
               <input
                 required
@@ -112,7 +112,7 @@ export function ProjectFormDialog({ project, onSubmit, onClose }: ProjectFormDia
               />
             </label>
           </div>
-          <label className="block text-sm font-medium text-slate-700">
+          <label className="block text-sm font-medium text-stone-700">
             Site codes (comma-separated)
             <input
               value={siteCodes}
@@ -125,14 +125,14 @@ export function ProjectFormDialog({ project, onSubmit, onClose }: ProjectFormDia
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+              className="rounded-lg border border-stone-300 px-3 py-2 text-sm font-medium text-stone-700 hover:bg-stone-50"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="rounded-lg bg-indigo-600 px-3 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-50"
+              className="rounded-lg bg-emerald-800 px-3 py-2 text-sm font-medium text-white hover:bg-emerald-900 disabled:opacity-50"
             >
               {project ? 'Save changes' : 'Create project'}
             </button>

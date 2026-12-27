@@ -3,6 +3,11 @@ import { useAuth } from '../auth';
 import type { Project } from '../domain';
 import { LocalStorageRepository, type Repository } from '../repositories';
 import { ProjectContext, type ProjectContextValue } from './projectContextDef';
+import {
+  clearStoredActiveProjectId,
+  readStoredActiveProjectId,
+  writeStoredActiveProjectId,
+} from './projectStorage';
 
 export interface ProjectProviderProps {
   children: ReactNode;
@@ -38,7 +43,13 @@ export function ProjectProvider({
   );
   const [reloadToken, setReloadToken] = useState(0);
   const [result, setResult] = useState<LoadResult | null>(null);
-  const [selection, setSelection] = useState<Selection | null>(null);
+  const [selection, setSelection] = useState<Selection | null>(() => {
+    if (!principal) {
+      return null;
+    }
+    const storedProjectId = readStoredActiveProjectId();
+    return storedProjectId ? { principalId: principal.id, projectId: storedProjectId } : null;
+  });
 
   // Drop selections made under a different principal (adjusting state during render).
   if (selection && selection.principalId !== principal?.id) {
@@ -49,6 +60,7 @@ export function ProjectProvider({
 
   useEffect(() => {
     if (!principal || key === null) {
+      clearStoredActiveProjectId();
       return;
     }
     let cancelled = false;
@@ -81,10 +93,24 @@ export function ProjectProvider({
     projects.find((p) => p.id === selectedId) ?? (projects.length === 1 ? projects[0]! : null);
   const activeProjectId = activeProject?.id ?? null;
 
+  useEffect(() => {
+    if (!principal || loading) {
+      return;
+    }
+    if (selectedId && !projects.some((p) => p.id === selectedId)) {
+      clearStoredActiveProjectId();
+    } else if (selection && selection.principalId === principal.id) {
+      writeStoredActiveProjectId(selection.projectId);
+    } else if (selection === null) {
+      clearStoredActiveProjectId();
+    }
+  }, [principal, loading, projects, selectedId, selection]);
+
   const setActiveProject = useCallback(
     (projectId: string | null) => {
       if (principal) {
         setSelection({ principalId: principal.id, projectId });
+        writeStoredActiveProjectId(projectId);
       }
     },
     [principal],

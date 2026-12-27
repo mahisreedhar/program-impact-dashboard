@@ -4,7 +4,12 @@ import toast from 'react-hot-toast';
 import { Link } from 'react-router';
 import { AnalyticsDrilldownTable } from '../analytics/AnalyticsDrilldownTable';
 import { AnalyticsKpiCards } from '../analytics/AnalyticsKpiCards';
+import { DemographicBreakdownCard } from '../analytics/DemographicBreakdownCard';
+import { PairedOutcomeShiftCard } from '../analytics/PairedOutcomeShiftCard';
 import { PhaseComparisonChart } from '../analytics/PhaseComparisonChart';
+import { SessionAttendanceOutcomesCard } from '../analytics/SessionAttendanceOutcomesCard';
+import { StatusDonutCard } from '../analytics/StatusDonutCard';
+import { ZScoreHistogramCard } from '../analytics/ZScoreHistogramCard';
 import {
   buildAnalyticsCsv,
   filterAnalyticsRows,
@@ -35,11 +40,11 @@ function StateMessage({
     <div
       role={role}
       className={`rounded-xl border p-8 text-center ${
-        isAlert ? 'border-red-200 bg-red-50' : 'border-slate-200 bg-white'
+        isAlert ? 'border-red-200 bg-red-50' : 'border-stone-200 bg-white'
       }`}
     >
-      <p className={`font-medium ${isAlert ? 'text-red-900' : 'text-slate-900'}`}>{title}</p>
-      <div className={`mt-1 text-sm ${isAlert ? 'text-red-800' : 'text-slate-600'}`}>
+      <p className={`font-medium ${isAlert ? 'text-red-900' : 'text-stone-900'}`}>{title}</p>
+      <div className={`mt-1 text-sm ${isAlert ? 'text-red-800' : 'text-stone-600'}`}>
         {children}
       </div>
     </div>
@@ -76,7 +81,7 @@ export function AnalyticsPage() {
       <div
         role="status"
         aria-busy="true"
-        className="rounded-xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-600"
+        className="rounded-xl border border-stone-200 bg-white p-8 text-center text-sm text-stone-600"
       >
         Loading analytics…
       </div>
@@ -97,7 +102,7 @@ export function AnalyticsPage() {
     body = (
       <StateMessage title="Select a project">
         Choose a project on the{' '}
-        <Link to="/projects" className="font-medium text-indigo-700 underline">
+        <Link to="/projects" className="font-medium text-emerald-800 underline">
           Projects page
         </Link>{' '}
         or use the switcher above to view growth-score analytics.
@@ -135,11 +140,22 @@ export function AnalyticsPage() {
             activeFilter={activeFilter}
             onSelectFilter={setActiveFilter}
           />
-          <PhaseComparisonChart
-            data={analytics.phaseComparison}
-            baselineAssessed={analytics.baselineAssessed}
-            endlineAssessed={analytics.endlineAssessed}
-          />
+          <div className="grid gap-6 lg:grid-cols-2">
+            <PhaseComparisonChart
+              data={analytics.phaseComparison}
+              baselineAssessed={analytics.baselineAssessed}
+              endlineAssessed={analytics.endlineAssessed}
+            />
+            <StatusDonutCard data={analytics.statusComposition} />
+          </div>
+          <div className="grid gap-6 lg:grid-cols-2">
+            <PairedOutcomeShiftCard data={analytics.pairedOutcomeShift} />
+            <ZScoreHistogramCard histograms={analytics.zScoreHistograms} />
+          </div>
+          <div className="grid gap-6 lg:grid-cols-2">
+            <DemographicBreakdownCard breakdowns={analytics.demographicBreakdowns} />
+            <SessionAttendanceOutcomesCard data={analytics.sessionAttendanceOutcomes} />
+          </div>
           <AnalyticsDrilldownTable
             rows={filteredRows}
             totalCount={analytics.totalParticipants}
@@ -157,16 +173,16 @@ export function AnalyticsPage() {
     <section aria-labelledby="analytics-heading" className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 id="analytics-heading" className="text-2xl font-semibold text-slate-900">
+          <h1 id="analytics-heading" className="text-2xl font-semibold text-stone-900">
             Growth &amp; Impact Analytics
           </h1>
           {activeProject ? (
-            <p className="mt-1 text-sm text-slate-600">
-              <span className="font-medium text-slate-900">{activeProject.name}</span> ·{' '}
+            <p className="mt-1 text-sm text-stone-600">
+              <span className="font-medium text-stone-900">{activeProject.name}</span> ·{' '}
               {activeProject.code} · {activeProject.siteCodes.join(', ')}
             </p>
           ) : (
-            <p className="mt-1 text-sm text-slate-600">Lakeside Community Program</p>
+            <p className="mt-1 text-sm text-stone-600">Lakeside Community Program</p>
           )}
         </div>
         <ProjectSwitcher />

@@ -1,6 +1,7 @@
 import { Check, ChevronDown, LogOut } from 'lucide-react';
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import toast from 'react-hot-toast';
+import { useNavigate } from 'react-router';
 import { ROLE_BADGE_CLASSES, ROLE_DESCRIPTIONS, ROLE_LABELS, useAuth } from '../auth';
 
 /**
@@ -8,6 +9,7 @@ import { ROLE_BADGE_CLASSES, ROLE_DESCRIPTIONS, ROLE_LABELS, useAuth } from '../
  */
 export function RoleSwitcher() {
   const { principal, demoRolePrincipals, selectPrincipal, signOut } = useAuth();
+  const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -65,6 +67,7 @@ export function RoleSwitcher() {
     selectPrincipal(principalId);
     setOpen(false);
     toast.success(`Switched to ${name} (${roleLabel})`);
+    navigate('/projects');
   };
 
   const handleSignOut = () => {
@@ -82,15 +85,15 @@ export function RoleSwitcher() {
         aria-label="Switch demo role"
         onClick={() => setOpen((prev) => !prev)}
         onKeyDown={handleTriggerKeyDown}
-        className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm text-slate-700 shadow-xs hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+        className="inline-flex items-center gap-2 rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-sm text-stone-700 shadow-xs hover:bg-stone-50 focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:ring-offset-2"
       >
-        <span className="font-medium text-slate-900">{principal.name}</span>
+        <span className="font-medium text-stone-900">{principal.name}</span>
         <span
           className={`rounded-full border px-2 py-0.5 text-xs font-medium ${ROLE_BADGE_CLASSES[principal.role]}`}
         >
           {ROLE_LABELS[principal.role]}
         </span>
-        <ChevronDown className="h-4 w-4 text-slate-500" aria-hidden="true" />
+        <ChevronDown className="h-4 w-4 text-stone-500" aria-hidden="true" />
       </button>
 
       {open && (
@@ -98,9 +101,9 @@ export function RoleSwitcher() {
           role="menu"
           aria-label="Demo roles"
           onKeyDown={handleMenuKeyDown}
-          className="absolute right-0 z-30 mt-2 w-80 rounded-xl border border-slate-200 bg-white p-1.5 shadow-lg"
+          className="absolute right-0 z-30 mt-2 w-80 rounded-xl border border-stone-200 bg-white p-1.5 shadow-lg"
         >
-          <div className="px-2.5 py-1.5 text-xs font-semibold uppercase tracking-wide text-slate-500">
+          <div className="px-2.5 py-1.5 text-xs font-semibold uppercase tracking-wide text-stone-500">
             Switch Demo Role
           </div>
           {demoRolePrincipals.map((item, index) => {
@@ -116,29 +119,29 @@ export function RoleSwitcher() {
                 role="menuitemradio"
                 aria-checked={isActive}
                 onClick={() => handleSelectRole(item.id, item.name, roleLabel)}
-                className={`flex w-full items-start gap-2.5 rounded-lg px-2.5 py-2 text-left transition-colors focus:bg-indigo-50 focus:outline-none ${
-                  isActive ? 'bg-indigo-50/70' : 'hover:bg-slate-50'
+                className={`flex w-full items-start gap-2.5 rounded-lg px-2.5 py-2 text-left transition-colors focus:bg-emerald-50 focus:outline-none ${
+                  isActive ? 'bg-emerald-50/70' : 'hover:bg-stone-50'
                 }`}
               >
-                <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center text-indigo-600">
+                <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center text-emerald-800">
                   {isActive && <Check className="h-4 w-4" aria-hidden="true" />}
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="truncate text-sm font-medium text-slate-900">{item.name}</span>
+                    <span className="truncate text-sm font-medium text-stone-900">{item.name}</span>
                     <span
                       className={`shrink-0 rounded-full border px-2 py-0.5 text-[11px] font-medium ${ROLE_BADGE_CLASSES[item.role]}`}
                     >
                       {roleLabel}
                     </span>
                   </div>
-                  <p className="mt-0.5 text-xs text-slate-500">{ROLE_DESCRIPTIONS[item.role]}</p>
+                  <p className="mt-0.5 text-xs text-stone-500">{ROLE_DESCRIPTIONS[item.role]}</p>
                 </div>
               </button>
             );
           })}
 
-          <div className="my-1.5 border-t border-slate-100" />
+          <div className="my-1.5 border-t border-stone-100" />
 
           <button
             ref={(el) => {
@@ -147,9 +150,9 @@ export function RoleSwitcher() {
             type="button"
             role="menuitem"
             onClick={handleSignOut}
-            className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-sm font-medium text-slate-700 hover:bg-slate-100 focus:bg-slate-100 focus:outline-none"
+            className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-sm font-medium text-stone-700 hover:bg-stone-100 focus:bg-stone-100 focus:outline-none"
           >
-            <LogOut className="h-4 w-4 text-slate-500" aria-hidden="true" />
+            <LogOut className="h-4 w-4 text-stone-500" aria-hidden="true" />
             <span>Switch Role / Sign Out</span>
           </button>
         </div>

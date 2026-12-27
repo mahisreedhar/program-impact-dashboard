@@ -1,5 +1,14 @@
 @import 'tailwindcss';
 
+@theme {
+  --color-forest-800: #065f46;
+  --color-forest-900: #064e3b;
+  --color-sage-50: #ecfdf5;
+  --color-sage-200: #a7f3d0;
+  --color-sage-900: #064e3b;
+  --color-stone-canvas: #fafaf9;
+}
+
 @layer base {
   a:focus-visible,
   button:focus-visible,
@@ -7,7 +16,7 @@
   select:focus-visible,
   textarea:focus-visible,
   summary:focus-visible {
-    outline: 2px solid var(--color-indigo-600);
+    outline: 2px solid var(--color-emerald-700);
     outline-offset: 2px;
   }
 }
