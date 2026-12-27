@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-27
+
 ### Added
 
 - Expanded `/analytics` with 5 new pure-computed Recharts visualizations and unit/component tests:
@@ -57,7 +59,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Made **Projects** (`/`, `/projects`) the default landing route and moved **Program Overview** to `/overview`; clicking **Open Project** sets `activeProjectId` and navigates to `/overview`.
 - Refactored `AppShell` (desktop sidebar and mobile drawer) into a two-mode context-aware navigation shell: Global view (`Projects`, `Question Bank`, `Roles & Permissions`) when no project is active, and Project view (`← All Projects`, active project header pill, project-scoped `Overview`, `Analytics`, `Participants`, `Group Sessions`, `Surveys`, plus `Roles & Permissions`) when inside an active project.
 - Replaced all `indigo-*`, `purple-*`, `violet-*`, and `slate-*` palette classes/hex values with a **Deep Forest & Sage** (`emerald-800`/`emerald-900`, `emerald-50`/`emerald-200`) and **Warm Stone** (`stone-50`/`stone-200`/`stone-600`/`stone-900`) visual theme across UI components, `:focus-visible` rings, and Recharts visualizations while preserving semantic status colors.
-- Standardized participants filter and project switcher select controls with shared `SelectField` styling, height, labels, custom chevrons, and aligned action buttons.
+- Standardized participants filter and project switcher select controls with shared `CustomSelect` styling, height, labels, custom chevrons, and aligned action buttons.
 - Unified page loading and error alert card styling across Overview, Projects, Analytics, Participants, Participant Detail, Surveys, and Group Sessions, fixed `/sessions` heading hierarchy (`h1` → `h2`), and formatted pre-existing Phase 0 docs/templates to pass `npm run format:check`.
 
 ## [0.0.0] - 2026-12-24

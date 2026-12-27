@@ -194,15 +194,15 @@
 
 ## Phase 9 — Final audit and v1.0.0 release
 
-**Status:** Not started  
+**Status:** Done  
 **Goal:** Run full sanitization, quality, and security audit, finalize `docs/CHANGELOG.md`, and tag `v1.0.0`.
 
 **Tasks:**
 
-- [ ] Audit codebase against `.denylist.local` and `docs/SANITIZATION.md`
-- [ ] Verify zero unused dependencies, dead code, or unreferenced `TODO`s
-- [ ] Run full `lint`, `typecheck`, `test`, and `build` suite
-- [ ] Update `docs/CHANGELOG.md` for `1.0.0` and prepare release notes
+- [x] Audit codebase against `.denylist.local` and `docs/SANITIZATION.md`
+- [x] Verify zero unused dependencies, dead code, or unreferenced `TODO`s
+- [x] Run full `lint`, `typecheck`, `test`, and `build` suite
+- [x] Update `docs/CHANGELOG.md` for `1.0.0` and prepare release notes
 
 **Acceptance Criteria:**
 
