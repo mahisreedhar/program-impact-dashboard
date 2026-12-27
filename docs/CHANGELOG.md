@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Expanded `/analytics` with 5 new pure-computed Recharts visualizations and unit/component tests:
+  - `PairedOutcomeShiftCard` (`computePairedOutcomeShift`): baseline-to-endline Improved / Unchanged / Worsened horizontal stacked bar and mean `ΔHAZ`, `ΔWAZ`, `ΔWHZ`, and `ΔMUAC` summary strip.
+  - `ZScoreHistogramCard` (`computeZScoreHistograms`): segmented `HAZ` / `WAZ` / `WHZ` distribution histogram with a `-2 SD` reference line and below-threshold highlighting.
+  - `DemographicBreakdownCard` (`computeDemographicBreakdowns`): segmented `By Site` / `By Age` / `By Sex` stacked status bar chart.
+  - `StatusDonutCard` (`computeStatusComposition`): cohort nutrition status donut chart with centered total assessed count.
+  - `SessionAttendanceOutcomesCard` (`computeSessionAttendanceOutcomes`): grouped comparison of Normal-status and endline improvement rates for participants with `≥ 1 Session` vs. `0 Sessions`, preserving `view_analytics`-only access for Multi-Site Viewer.
+
 - Structured GitHub issue templates (`.github/ISSUE_TEMPLATE/bug_report.yml`, `feature_request.yml`, `config.yml`).
 - Issue-first branching, PR closing-keyword rules, and milestone-to-release mapping in `docs/CONTRIBUTING.md`, `docs/GIT_WORKFLOW.md`, and `docs/pull_request_template.md`.
 - Public roadmap links in `README.md` and phase issue links in `docs/IMPLEMENTATION_PLAN.md`.
@@ -47,6 +54,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Made **Projects** (`/`, `/projects`) the default landing route and moved **Program Overview** to `/overview`; clicking **Open Project** sets `activeProjectId` and navigates to `/overview`.
+- Refactored `AppShell` (desktop sidebar and mobile drawer) into a two-mode context-aware navigation shell: Global view (`Projects`, `Question Bank`, `Roles & Permissions`) when no project is active, and Project view (`← All Projects`, active project header pill, project-scoped `Overview`, `Analytics`, `Participants`, `Group Sessions`, `Surveys`, plus `Roles & Permissions`) when inside an active project.
+- Replaced all `indigo-*`, `purple-*`, `violet-*`, and `slate-*` palette classes/hex values with a **Deep Forest & Sage** (`emerald-800`/`emerald-900`, `emerald-50`/`emerald-200`) and **Warm Stone** (`stone-50`/`stone-200`/`stone-600`/`stone-900`) visual theme across UI components, `:focus-visible` rings, and Recharts visualizations while preserving semantic status colors.
 - Standardized participants filter and project switcher select controls with shared `SelectField` styling, height, labels, custom chevrons, and aligned action buttons.
 - Unified page loading and error alert card styling across Overview, Projects, Analytics, Participants, Participant Detail, Surveys, and Group Sessions, fixed `/sessions` heading hierarchy (`h1` → `h2`), and formatted pre-existing Phase 0 docs/templates to pass `npm run format:check`.
 

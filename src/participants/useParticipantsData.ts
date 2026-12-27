@@ -20,13 +20,19 @@ export interface UseParticipantsDataResult {
 }
 
 /**
- * Loads participants, visits, and measurements for all projects the active principal can read
- * with `view_data`, exclusively through the Repository interface.
+ * Loads participants, visits, and measurements for the active project when the principal can
+ * read it with `view_data`, exclusively through the Repository interface.
  */
 export function useParticipantsData(): UseParticipantsDataResult {
   const { principal } = useAuth();
   const { hasProjectPermission } = usePermissions();
-  const { repository, projects, loading: projectsLoading, error: projectsError } = useProjects();
+  const {
+    repository,
+    projects,
+    activeProject,
+    loading: projectsLoading,
+    error: projectsError,
+  } = useProjects();
   const [state, setState] = useState<LoadedParticipantsState | null>(null);
 
   const accessibleProjects = useMemo(() => {
@@ -36,7 +42,14 @@ export function useParticipantsData(): UseParticipantsDataResult {
     return projects.filter((p) => hasProjectPermission(p.id, 'view_data'));
   }, [principal, projects, hasProjectPermission]);
 
-  const projectIdsKey = accessibleProjects.map((p) => p.id).join(',');
+  const targetProjects = useMemo(() => {
+    if (!activeProject) {
+      return [] as Project[];
+    }
+    return accessibleProjects.filter((p) => p.id === activeProject.id);
+  }, [activeProject, accessibleProjects]);
+
+  const projectIdsKey = targetProjects.map((p) => p.id).join(',');
   const loadKey =
     principal && !projectsLoading && !projectsError ? `${principal.id}:${projectIdsKey}` : null;
 
@@ -45,13 +58,13 @@ export function useParticipantsData(): UseParticipantsDataResult {
       return;
     }
 
-    if (accessibleProjects.length === 0) {
+    if (targetProjects.length === 0) {
       return;
     }
 
     let cancelled = false;
     Promise.all(
-      accessibleProjects.map(async (project) => {
+      targetProjects.map(async (project) => {
         const [participants, visits, measurements] = await Promise.all([
           repository.listParticipants(principal, project.id),
           repository.listVisits(principal, project.id),
@@ -89,9 +102,9 @@ export function useParticipantsData(): UseParticipantsDataResult {
     return () => {
       cancelled = true;
     };
-  }, [repository, principal, accessibleProjects, loadKey]);
+  }, [repository, principal, targetProjects, loadKey]);
 
-  const emptyProjects = loadKey !== null && accessibleProjects.length === 0;
+  const emptyProjects = loadKey !== null && targetProjects.length === 0;
   const loaded = loadKey !== null && state?.key === loadKey ? state : null;
   const loading = projectsLoading || (loadKey !== null && !emptyProjects && loaded === null);
   const error = projectsError ?? loaded?.error ?? null;
@@ -101,12 +114,12 @@ export function useParticipantsData(): UseParticipantsDataResult {
       return [] as ParticipantSummaryRow[];
     }
     return buildParticipantRows(
-      accessibleProjects,
+      targetProjects,
       loaded.participants,
       loaded.visits,
       loaded.measurements,
     );
-  }, [accessibleProjects, loaded, error]);
+  }, [targetProjects, loaded, error]);
 
   return {
     accessibleProjects,
