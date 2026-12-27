@@ -1,4 +1,5 @@
-import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis } from 'recharts';
+import { ChartTooltip } from '../components/ChartTooltip';
 import type { PairedOutcomeShiftSummary } from './analyticsBreakdowns';
 
 interface PairedOutcomeShiftCardProps {
@@ -80,7 +81,7 @@ export function PairedOutcomeShiftCard({ data }: PairedOutcomeShiftCardProps) {
               >
                 <XAxis type="number" domain={[0, 100]} hide />
                 <YAxis type="category" dataKey="label" hide />
-                <Tooltip formatter={(value) => `${value}%`} />
+                <ChartTooltip formatter={(value) => `${value}%`} />
                 <Bar dataKey="Improved" stackId="shift" fill="#059669" radius={[4, 0, 0, 4]} />
                 <Bar dataKey="Unchanged" stackId="shift" fill="#94a3b8" />
                 <Bar dataKey="Worsened" stackId="shift" fill="#e11d48" radius={[0, 4, 4, 0]} />

@@ -1,13 +1,5 @@
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  Legend,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from 'recharts';
+import { ChartTooltip } from '../components/ChartTooltip';
+import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, XAxis, YAxis } from 'recharts';
 import type { PhaseComparisonDatum } from './analyticsMetrics';
 
 interface PhaseComparisonChartProps {
@@ -57,7 +49,7 @@ export function PhaseComparisonChart({
             <CartesianGrid strokeDasharray="3 3" vertical={false} />
             <XAxis dataKey="indicator" />
             <YAxis allowDecimals={false} domain={[0, 100]} unit="%" />
-            <Tooltip formatter={(value) => `${value}%`} />
+            <ChartTooltip formatter={(value) => `${value}%`} />
             <Legend />
             <Bar dataKey="Baseline" fill="#A8A29E" radius={[4, 4, 0, 0]} />
             <Bar dataKey="Endline" fill="#065F46" radius={[4, 4, 0, 0]} />

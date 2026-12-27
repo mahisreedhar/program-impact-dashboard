@@ -1,14 +1,6 @@
 import { useState } from 'react';
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  Legend,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from 'recharts';
+import { ChartTooltip } from '../components/ChartTooltip';
+import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, XAxis, YAxis } from 'recharts';
 import {
   STATUS_CHART_COLORS,
   STATUS_ORDER,
@@ -83,7 +75,7 @@ export function DemographicBreakdownCard({ breakdowns }: DemographicBreakdownCar
             <CartesianGrid strokeDasharray="3 3" vertical={false} />
             <XAxis dataKey="group" tick={{ fontSize: 12 }} />
             <YAxis allowDecimals={false} />
-            <Tooltip />
+            <ChartTooltip />
             <Legend />
             {STATUS_ORDER.map((status) => (
               <Bar

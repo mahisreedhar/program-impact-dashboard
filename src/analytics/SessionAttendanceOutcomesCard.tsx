@@ -1,13 +1,5 @@
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  Legend,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from 'recharts';
+import { ChartTooltip } from '../components/ChartTooltip';
+import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, XAxis, YAxis } from 'recharts';
 import type { SessionAttendanceOutcomesSummary } from './analyticsBreakdowns';
 
 interface SessionAttendanceOutcomesCardProps {
@@ -86,7 +78,7 @@ export function SessionAttendanceOutcomesCard({ data }: SessionAttendanceOutcome
                 <CartesianGrid strokeDasharray="3 3" vertical={false} />
                 <XAxis dataKey="cohort" />
                 <YAxis allowDecimals={false} domain={[0, 100]} unit="%" />
-                <Tooltip formatter={(value) => `${value}%`} />
+                <ChartTooltip formatter={(value) => `${value}%`} />
                 <Legend />
                 <Bar dataKey="Normal Status (%)" fill="#78716C" radius={[4, 4, 0, 0]} />
                 <Bar dataKey="Improved at Endline (%)" fill="#065F46" radius={[4, 4, 0, 0]} />
