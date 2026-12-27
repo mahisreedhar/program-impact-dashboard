@@ -2,7 +2,7 @@
 
 Multi-project program monitoring and growth-analytics admin dashboard built with React 19, TypeScript (strict), Tailwind CSS v4, and Recharts—featuring repository-enforced RBAC, deterministic synthetic data, and pure calculation engines with zero backend dependencies.
 
-**Live Demo:** _[Live Demo — coming at v1.0.0]_
+**Live Demo:** [program-impact-dashboard-nwrq.vercel.app](https://program-impact-dashboard-nwrq.vercel.app/)
 
 > **Disclaimer:** Illustrative demo, simplified reference data, not for clinical use. All projects, staff accounts, and alias-only records (`Participant 101`–`Participant 220`) represent the fictional **Lakeside Community Program**.
 
@@ -13,18 +13,18 @@ Multi-project program monitoring and growth-analytics admin dashboard built with
 - **Defense-in-Depth RBAC:** Every method on the `Repository` interface requires an explicit `Principal` and enforces global and project-scoped permissions independent of UI route/button guards.
 - **Zero-Backend Deterministic Sandbox:** Seeded via a zero-dependency Mulberry32 PRNG (`120` alias-only participants across `3` Lakeside centers) in versioned `localStorage`, with a 1-click **Reset Demo Data** control on `/roles`.
 - **Pure Calculation Engines:** Box-Cox LMS z-score interpolation (`HAZ`, `WAZ`, `WHZ`) and `MUAC` classification, survey conditional-visibility and baseline-to-endline prefill rules, and formula-injection-safe RFC 4180 CSV serialization.
-- **Production-Grade Frontend Hygiene:** Route-level code splitting (`React.lazy` + `Suspense`), accessible keyboard navigation (skip link, focus rings, ARIA dialogs/menus, collapsible mobile drawer), strict TypeScript, ESLint, Prettier, Husky + Commitlint, and 130+ Vitest + React Testing Library tests.
+- **Production-Grade Frontend Hygiene:** Route-level code splitting (`React.lazy` + `Suspense`), accessible keyboard navigation (skip link, focus rings, ARIA dialogs/menus, collapsible mobile drawer), strict TypeScript, ESLint, Prettier, Husky + Commitlint, and 148 Vitest + React Testing Library tests.
 
 ---
 
 ## Screenshots
 
-| View                                                    | Preview Placeholder                                                                                                                                 |
-| ------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Projects & Overview (`/`, `/projects`, `/overview`)** | _Screenshot placeholder — Project-first landing cards, Program Overview KPIs, Baseline vs. Endline completion chart, and alias-only recent visits._ |
-| **Growth & Impact Analytics (`/analytics`)**            | _Screenshot placeholder — Illustrative-data disclaimer, clickable cohort KPI filters, prevalence chart, and CSV drilldown export._                  |
-| **Participants Directory & Detail (`/participants`)**   | _Screenshot placeholder — Multi-facet search/filter directory and side-by-side Baseline vs. Endline z-score comparison._                            |
-| **Survey Builder (`/surveys/builder`)**                 | _Screenshot placeholder — Global Question Bank, section ordering, conditional visibility rules, and live baseline-prefill preview._                 |
+| View                                              | Preview                                                                                                            |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| **Projects (`/projects`)**                        | ![Projects directory](docs/screenshots/Screenshot%202026-12-27%20at%2011.47.19%E2%80%AFAM.png)                     |
+| **Growth & Impact Analytics (`/analytics`)**      | ![Growth and Impact Analytics](docs/screenshots/Screenshot%202026-12-27%20at%2011.49.37%E2%80%AFAM.png)            |
+| **Participants Directory (`/participants`)**      | ![Participants directory](docs/screenshots/Screenshot%202026-12-27%20at%2011.48.28%E2%80%AFAM.png)                 |
+| **Participant Detail (`/participants/part-103`)** | ![Participant detail baseline vs endline](docs/screenshots/Screenshot%202026-12-27%20at%2011.48.40%E2%80%AFAM.png) |
 
 ---
 
