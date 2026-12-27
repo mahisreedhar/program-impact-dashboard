@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import toast, { Toaster } from 'react-hot-toast';
 import { MemoryRouter, Route, Routes } from 'react-router';
@@ -42,6 +42,7 @@ function renderDetailRoute(
 
 describe('ParticipantDetailPage', () => {
   afterEach(() => {
+    cleanup();
     toast.remove();
   });
 
@@ -187,6 +188,13 @@ describe('ParticipantDetailPage', () => {
     });
     await user.selectOptions(boolInput, 'false');
     await user.click(screen.getByRole('button', { name: /^save$/i }));
+    await waitFor(() => {
+      expect(
+        screen.queryByRole('combobox', {
+          name: /response for primary caregiver attended a community workshop in the past 30 days\?/i,
+        }),
+      ).not.toBeInTheDocument();
+    });
 
     const baselineVisit = (
       await repository.listVisits(superuser, 'proj-north', {
