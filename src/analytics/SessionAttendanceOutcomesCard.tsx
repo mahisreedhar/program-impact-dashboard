@@ -46,34 +46,34 @@ export function SessionAttendanceOutcomesCard({ data }: SessionAttendanceOutcome
   return (
     <section
       aria-labelledby="session-attendance-heading"
-      className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-4 shadow-sm"
+      className="flex flex-col justify-between rounded-xl border border-stone-200 bg-white p-4 shadow-sm"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 id="session-attendance-heading" className="text-base font-medium text-slate-900">
+        <h2 id="session-attendance-heading" className="text-base font-medium text-stone-900">
           Session Attendance vs. Outcomes
         </h2>
-        <p className="text-xs text-slate-500">{data.totalSessions} group sessions</p>
+        <p className="text-xs text-stone-500">{data.totalSessions} group sessions</p>
       </div>
 
       {data.totalSessions === 0 ? (
-        <div className="mt-4 flex flex-1 items-center justify-center rounded-lg border border-dashed border-slate-200 p-6 text-center text-sm text-slate-600">
+        <div className="mt-4 flex flex-1 items-center justify-center rounded-lg border border-dashed border-stone-200 p-6 text-center text-sm text-stone-600">
           No group sessions recorded for this project yet.
         </div>
       ) : (
         <div className="mt-4 space-y-3">
           <div className="grid grid-cols-2 gap-2 text-xs">
-            <div className="rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2">
-              <p className="font-medium text-slate-600">
+            <div className="rounded-lg border border-stone-200 bg-stone-50/70 px-3 py-2">
+              <p className="font-medium text-stone-600">
                 {attended.label} (n={attended.participantCount}) vs. {notAttended.label} (n=
                 {notAttended.participantCount})
               </p>
-              <p className="mt-0.5 font-semibold text-slate-900">
+              <p className="mt-0.5 font-semibold text-stone-900">
                 Normal rate diff: {formatRateDelta(data.normalRateDeltaPct)}
               </p>
             </div>
-            <div className="rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2">
-              <p className="font-medium text-slate-600">Endline improvement diff</p>
-              <p className="mt-0.5 font-semibold text-slate-900">
+            <div className="rounded-lg border border-stone-200 bg-stone-50/70 px-3 py-2">
+              <p className="font-medium text-stone-600">Endline improvement diff</p>
+              <p className="mt-0.5 font-semibold text-stone-900">
                 {formatRateDelta(data.improvedRateDeltaPct)}
               </p>
             </div>
@@ -88,8 +88,8 @@ export function SessionAttendanceOutcomesCard({ data }: SessionAttendanceOutcome
                 <YAxis allowDecimals={false} domain={[0, 100]} unit="%" />
                 <Tooltip formatter={(value) => `${value}%`} />
                 <Legend />
-                <Bar dataKey="Normal Status (%)" fill="#059669" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="Improved at Endline (%)" fill="#4f46e5" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="Normal Status (%)" fill="#78716C" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="Improved at Endline (%)" fill="#065F46" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>

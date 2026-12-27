@@ -41,14 +41,14 @@ export function ZScoreHistogramCard({ histograms }: ZScoreHistogramCardProps) {
   return (
     <section
       aria-labelledby="zscore-histogram-heading"
-      className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-4 shadow-sm"
+      className="flex flex-col justify-between rounded-xl border border-stone-200 bg-white p-4 shadow-sm"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 id="zscore-histogram-heading" className="text-base font-medium text-slate-900">
+          <h2 id="zscore-histogram-heading" className="text-base font-medium text-stone-900">
             Z-Score Distribution
           </h2>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-stone-500">
             Latest {metricLabel} (n={totalWithMetric})
           </p>
         </div>
@@ -56,7 +56,7 @@ export function ZScoreHistogramCard({ histograms }: ZScoreHistogramCardProps) {
         <div
           role="group"
           aria-label="Z-score metric"
-          className="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5"
+          className="inline-flex rounded-lg border border-stone-200 bg-stone-50 p-0.5"
         >
           {METRIC_OPTIONS.map((option) => {
             const active = metric === option.key;
@@ -68,8 +68,8 @@ export function ZScoreHistogramCard({ histograms }: ZScoreHistogramCardProps) {
                 onClick={() => setMetric(option.key)}
                 className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
                   active
-                    ? 'bg-indigo-600 text-white shadow-xs'
-                    : 'text-slate-700 hover:text-slate-900'
+                    ? 'bg-emerald-800 text-white shadow-xs'
+                    : 'text-stone-700 hover:text-stone-900'
                 }`}
               >
                 {option.label}
@@ -80,7 +80,7 @@ export function ZScoreHistogramCard({ histograms }: ZScoreHistogramCardProps) {
       </div>
 
       {totalWithMetric === 0 ? (
-        <div className="mt-4 flex flex-1 items-center justify-center rounded-lg border border-dashed border-slate-200 p-6 text-center text-sm text-slate-600">
+        <div className="mt-4 flex flex-1 items-center justify-center rounded-lg border border-dashed border-stone-200 p-6 text-center text-sm text-stone-600">
           No {metricLabel} measurements recorded for this cohort.
         </div>
       ) : (
@@ -103,19 +103,19 @@ export function ZScoreHistogramCard({ histograms }: ZScoreHistogramCardProps) {
                 />
                 <Bar dataKey="count" radius={[4, 4, 0, 0]}>
                   {buckets.map((entry) => (
-                    <Cell key={entry.bucket} fill={entry.belowThreshold ? '#e11d48' : '#4f46e5'} />
+                    <Cell key={entry.bucket} fill={entry.belowThreshold ? '#e11d48' : '#065F46'} />
                   ))}
                 </Bar>
               </BarChart>
             </ResponsiveContainer>
           </div>
-          <div className="mt-2 flex flex-wrap items-center gap-4 text-xs text-slate-600">
+          <div className="mt-2 flex flex-wrap items-center gap-4 text-xs text-stone-600">
             <span className="inline-flex items-center gap-1.5">
               <span className="h-2.5 w-2.5 rounded-sm bg-rose-600" aria-hidden="true" />
               Below -2 SD
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-sm bg-indigo-600" aria-hidden="true" />
+              <span className="h-2.5 w-2.5 rounded-sm bg-emerald-800" aria-hidden="true" />
               At / above -2 SD
             </span>
           </div>

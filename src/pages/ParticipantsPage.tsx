@@ -33,11 +33,11 @@ function StateMessage({
     <div
       role={role}
       className={`rounded-xl border p-8 text-center ${
-        isAlert ? 'border-red-200 bg-red-50' : 'border-slate-200 bg-white'
+        isAlert ? 'border-red-200 bg-red-50' : 'border-stone-200 bg-white'
       }`}
     >
-      <p className={`font-medium ${isAlert ? 'text-red-900' : 'text-slate-900'}`}>{title}</p>
-      <div className={`mt-1 text-sm ${isAlert ? 'text-red-800' : 'text-slate-600'}`}>
+      <p className={`font-medium ${isAlert ? 'text-red-900' : 'text-stone-900'}`}>{title}</p>
+      <div className={`mt-1 text-sm ${isAlert ? 'text-red-800' : 'text-stone-600'}`}>
         {children}
       </div>
     </div>
@@ -148,7 +148,7 @@ export function ParticipantsPage() {
       <div
         role="status"
         aria-busy="true"
-        className="rounded-xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-600"
+        className="rounded-xl border border-stone-200 bg-white p-8 text-center text-sm text-stone-600"
       >
         Loading participants…
       </div>
@@ -177,13 +177,13 @@ export function ParticipantsPage() {
         {!activeProjectId && accessibleProjects.length > 1 && (
           <div
             role="status"
-            className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-600"
+            className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-stone-200 bg-white px-4 py-3 text-sm text-stone-600"
           >
             <span>
               Viewing participants across all accessible projects. Open a project for a focused
               workspace.
             </span>
-            <Link to="/projects" className="font-medium text-indigo-700 underline">
+            <Link to="/projects" className="font-medium text-emerald-800 underline">
               Back to Projects
             </Link>
           </div>
@@ -205,7 +205,7 @@ export function ParticipantsPage() {
             <button
               type="button"
               onClick={handleResetFilters}
-              className="mt-3 inline-flex h-10 items-center rounded-lg border border-slate-300 bg-white px-3 text-sm font-medium text-slate-700 hover:bg-slate-50 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+              className="mt-3 inline-flex h-10 items-center rounded-lg border border-stone-300 bg-white px-3 text-sm font-medium text-stone-700 hover:bg-stone-50 focus:border-emerald-700 focus:outline-none focus:ring-1 focus:ring-emerald-700"
             >
               Clear filters
             </button>
@@ -232,10 +232,10 @@ export function ParticipantsPage() {
     <section aria-labelledby="participants-heading" className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 id="participants-heading" className="text-2xl font-semibold text-slate-900">
+          <h1 id="participants-heading" className="text-2xl font-semibold text-stone-900">
             Participants
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-stone-600">
             Alias-only participant directory, visit phase coverage, and derived growth status.
           </p>
         </div>

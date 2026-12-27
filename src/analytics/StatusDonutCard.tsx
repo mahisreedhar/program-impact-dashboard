@@ -17,13 +17,13 @@ export function StatusDonutCard({ data }: StatusDonutCardProps) {
   return (
     <section
       aria-labelledby="status-composition-heading"
-      className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-4 shadow-sm"
+      className="flex flex-col justify-between rounded-xl border border-stone-200 bg-white p-4 shadow-sm"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 id="status-composition-heading" className="text-base font-medium text-slate-900">
+        <h2 id="status-composition-heading" className="text-base font-medium text-stone-900">
           Status Composition
         </h2>
-        <p className="text-xs text-slate-500">{data.totalParticipants} enrolled</p>
+        <p className="text-xs text-stone-500">{data.totalParticipants} enrolled</p>
       </div>
 
       <div className="mt-4 grid items-center gap-4 sm:grid-cols-2">
@@ -49,15 +49,15 @@ export function StatusDonutCard({ data }: StatusDonutCardProps) {
             </PieChart>
           </ResponsiveContainer>
           <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-            <span className="text-2xl font-semibold text-slate-900">{data.assessedCount}</span>
-            <span className="text-xs font-medium text-slate-500">Assessed</span>
+            <span className="text-2xl font-semibold text-stone-900">{data.assessedCount}</span>
+            <span className="text-xs font-medium text-stone-500">Assessed</span>
           </div>
         </div>
 
         <ul aria-label="Status composition breakdown" className="space-y-2 text-sm">
           {data.slices.map((slice) => (
             <li key={slice.status} className="flex items-center justify-between gap-2">
-              <span className="flex items-center gap-2 text-slate-700">
+              <span className="flex items-center gap-2 text-stone-700">
                 <span
                   className="h-3 w-3 shrink-0 rounded-full"
                   style={{ backgroundColor: STATUS_CHART_COLORS[slice.status] }}
@@ -65,7 +65,7 @@ export function StatusDonutCard({ data }: StatusDonutCardProps) {
                 />
                 {slice.status}
               </span>
-              <span className="font-mono text-xs text-slate-600">
+              <span className="font-mono text-xs text-stone-600">
                 {slice.count} ({slice.percentage}%)
               </span>
             </li>

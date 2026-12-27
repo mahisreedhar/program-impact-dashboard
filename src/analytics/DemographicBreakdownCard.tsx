@@ -43,17 +43,17 @@ export function DemographicBreakdownCard({ breakdowns }: DemographicBreakdownCar
   return (
     <section
       aria-labelledby="demographic-breakdown-heading"
-      className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-4 shadow-sm"
+      className="flex flex-col justify-between rounded-xl border border-stone-200 bg-white p-4 shadow-sm"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 id="demographic-breakdown-heading" className="text-base font-medium text-slate-900">
+        <h2 id="demographic-breakdown-heading" className="text-base font-medium text-stone-900">
           Demographic &amp; Site Breakdown
         </h2>
 
         <div
           role="group"
           aria-label="Breakdown dimension"
-          className="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5"
+          className="inline-flex rounded-lg border border-stone-200 bg-stone-50 p-0.5"
         >
           {DIMENSION_OPTIONS.map((option) => {
             const active = dimension === option.key;
@@ -65,8 +65,8 @@ export function DemographicBreakdownCard({ breakdowns }: DemographicBreakdownCar
                 onClick={() => setDimension(option.key)}
                 className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
                   active
-                    ? 'bg-indigo-600 text-white shadow-xs'
-                    : 'text-slate-700 hover:text-slate-900'
+                    ? 'bg-emerald-800 text-white shadow-xs'
+                    : 'text-stone-700 hover:text-stone-900'
                 }`}
               >
                 {option.label}

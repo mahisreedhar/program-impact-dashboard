@@ -36,7 +36,7 @@ export function ProjectsPage() {
       <div
         role="status"
         aria-busy="true"
-        className="rounded-xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-600"
+        className="rounded-xl border border-stone-200 bg-white p-8 text-center text-sm text-stone-600"
       >
         Loading projects…
       </div>
@@ -52,9 +52,9 @@ export function ProjectsPage() {
     );
   } else if (projects.length === 0) {
     body = (
-      <div role="status" className="rounded-xl border border-slate-200 bg-white p-8 text-center">
-        <p className="font-medium text-slate-900">No projects to show</p>
-        <p className="mt-1 text-sm text-slate-600">
+      <div role="status" className="rounded-xl border border-stone-200 bg-white p-8 text-center">
+        <p className="font-medium text-stone-900">No projects to show</p>
+        <p className="mt-1 text-sm text-stone-600">
           Your current role has no accessible projects, or all projects have been deleted.
         </p>
       </div>
@@ -84,16 +84,16 @@ export function ProjectsPage() {
     <section aria-labelledby="projects-heading" className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 id="projects-heading" className="text-2xl font-semibold text-slate-900">
+          <h1 id="projects-heading" className="text-2xl font-semibold text-stone-900">
             Projects
           </h1>
-          <p className="mt-1 text-sm text-slate-600">Choose the project you want to work in.</p>
+          <p className="mt-1 text-sm text-stone-600">Choose the project you want to work in.</p>
         </div>
         <PermissionGuard requireSuperuser>
           <button
             type="button"
             onClick={() => setDialog({ kind: 'create' })}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-2 text-sm font-medium text-white hover:bg-indigo-700"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-800 px-3 py-2 text-sm font-medium text-white hover:bg-emerald-900"
           >
             <Plus className="h-4 w-4" aria-hidden="true" /> Create Project
           </button>
