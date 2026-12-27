@@ -9,7 +9,7 @@ Static hosting deep-link support (`/participants/part-101`, `/surveys/builder`, 
 ```mermaid
 flowchart TD
   Router["src/App.tsx (BrowserRouter + React.lazy + Suspense)"] --> Shell["AppShell (Skip Link, Desktop Sidebar, Mobile Drawer, RoleSwitcher)"]
-  Shell --> Pages["Feature Pages (/, /projects, /analytics, /participants, /surveys/*, /sessions, /roles)"]
+  Shell --> Pages["Feature Pages (/, /projects, /overview, /analytics, /participants, /surveys/*, /sessions, /roles)"]
   Pages --> Hooks["Feature Hooks & Contexts (AuthContext, ProjectContext)"]
   Pages --> Engines["Pure Calculation Engines (LMS Z-Scores, Cohort Analytics, Survey Rules, Safe CSV)"]
   Hooks --> Repo["Repository Interface (Async Contract)"]
@@ -53,7 +53,7 @@ flowchart TD
   - `useGroupSessions`, `SessionCard`, and `SessionFormDialog` powering `/sessions` (`view_data`, mutations gated on `edit_data`).
 - **UI Shell & Routing (`src/App.tsx`, `src/components/`, `src/pages/`):**
   - `src/App.tsx`: Lazy-loads heavy route views via `React.lazy` and per-route `<Suspense>` fallbacks inside `AppShell` ([ADR-0007](adr/0007-route-code-splitting-and-spa-hosting.md)).
-  - `AppShell.tsx`: Provides a keyboard `Skip to main content` link, permission-filtered desktop sidebar and collapsible mobile navigation drawer (`Escape` and backdrop dismissal), active project badge, and topbar `RoleSwitcher`.
+  - `AppShell.tsx`: Provides a keyboard `Skip to main content` link, a two-mode context-aware desktop sidebar and collapsible mobile navigation drawer (`Escape` and backdrop dismissal) switching between Global view (`Projects`, `Question Bank`, `Roles & Permissions`) and Project view (`← All Projects`, active project header, project-scoped links, and `Roles & Permissions`), active project topbar pill on project routes, and topbar `RoleSwitcher`.
   - `RolesPermissionsPage.tsx` (`/roles`): Renders the 5-role capability matrix, seeded user switcher cards, and the Superuser-gated **Reset Demo Data** workflow backed by `ConfirmDialog` and `repository.resetToSeed`.
   - Shared accessible controls (`CustomSelect`, `StatusMultiSelect`, `ConfirmDialog`, `ErrorBoundary`), `RolePickerPage`, `NotAuthorizedPage`, and `NotFoundPage`.
 
@@ -64,7 +64,7 @@ flowchart TD
 
 ### Feature Data Flows
 
-- **Overview (`/`):** `useProjectMetrics` fetches `listParticipants`, `listVisits`, and `listGroupSessions` for `activeProject` (`view_data`); `computeOverviewMetrics` produces KPI totals, completion rates, and alias-only recent visits. `/projects` reuses `useProjectMetrics` for card progress bars.
+- **Projects & Overview (`/`, `/projects`, `/overview`):** `/` and `/projects` render `ProjectsPage` (reusing `useProjectMetrics` for card progress bars); opening a project sets `activeProjectId` and navigates to `/overview`, where `useProjectMetrics` fetches `listParticipants`, `listVisits`, and `listGroupSessions` for `activeProject` (`view_data`) and `computeOverviewMetrics` produces KPI totals, completion rates, and alias-only recent visits.
 - **Analytics (`/analytics`):** `ProtectedRoute` requires `view_analytics`. `useProjectAnalytics` calls `getProjectAnalyticsSnapshot`, and `buildProjectAnalytics` derives 5 clickable cohort KPIs, baseline vs. endline prevalence series, status composition donut, paired baseline-to-endline outcome shifts, z-score histograms, demographic/site breakdowns, aggregate session-attendance-vs-outcome comparisons, drilldown rows, and safe CSV exports (`buildAnalyticsCsv`).
 - **Participants (`/participants`, `/participants/:participantId`):** `ProtectedRoute` requires `view_data` (blocking `view_analytics`-only roles such as Multi-Site Viewer). `useParticipantsData` aggregates participants, visits, and measurements across `view_data`-permitted projects for client-side filtering, sorting, pagination, and CSV export (`buildParticipantsCsv`). `useParticipantDetail` resolves individual records (mapping `NotFoundError` and `ForbiddenError` to dedicated views) and persists inline `saveSurveyAnswer` edits (`edit_data`).
 - **Surveys (`/surveys/*`) & Group Sessions (`/sessions`):** Global Question Bank CRUD calls `list/create/update/deleteGlobalSurveyQuestion` (`manage_question_bank`); Project Survey Builder calls `list/create/update/deleteProjectSurveyQuestion` (`manage_questions`) while evaluating live visibility and prefill previews purely in memory. Group Sessions fetches `listGroupSessions` + `listParticipants` (`view_data`) and gates session CRUD on `edit_data`.
