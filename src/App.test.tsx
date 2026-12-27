@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from './App';
 import { clearStoredPrincipalId } from './auth';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { clearStoredActiveProjectId } from './projects';
 
 function ThrowingComponent(): never {
   throw new Error('Test render failure');
@@ -12,6 +13,7 @@ function ThrowingComponent(): never {
 describe('App shell', () => {
   beforeEach(() => {
     clearStoredPrincipalId();
+    clearStoredActiveProjectId();
   });
 
   it('renders global sidebar, topbar, Suspense fallback, and lazy-loaded Projects landing on /', async () => {
@@ -359,5 +361,43 @@ describe('App shell', () => {
     // Verify Lakeside South is restored on /projects
     await user.click(within(nav).getByRole('link', { name: /^projects$/i }));
     expect(await screen.findByText(/lakeside south community center/i)).toBeInTheDocument();
+  });
+
+  it('persists active project across App remount on /participants and clears on All Projects', async () => {
+    const user = userEvent.setup();
+    window.history.pushState({}, '', '/');
+    const first = render(<App />);
+
+    await screen.findByRole('heading', { name: 'Projects' });
+    await user.click(await screen.findByRole('button', { name: /open project lakeside north/i }));
+    await screen.findByRole('heading', { name: /program overview/i });
+
+    const nav = screen.getByRole('navigation', { name: /primary navigation/i });
+    await user.click(within(nav).getByRole('link', { name: /participants/i }));
+    expect(
+      await screen.findByRole('table', { name: /participants directory/i }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/showing 1–15 of 44/i)).toBeInTheDocument();
+    first.unmount();
+
+    // Simulate page reload on /participants
+    window.history.pushState({}, '', '/participants');
+    render(<App />);
+    expect(
+      await screen.findByRole('table', { name: /participants directory/i }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/showing 1–15 of 44/i)).toBeInTheDocument();
+
+    // Clicking All Projects clears activeProjectId and returns to global Projects
+    const sidebar = screen.getByRole('complementary', { name: /sidebar/i });
+    await user.click(within(sidebar).getByRole('button', { name: /all projects/i }));
+    expect(await screen.findByRole('heading', { name: 'Projects' })).toBeInTheDocument();
+
+    window.history.pushState({}, '', '/participants');
+    window.dispatchEvent(new PopStateEvent('popstate'));
+    expect(await screen.findByText(/^select a project$/i)).toBeInTheDocument();
+    expect(
+      screen.queryByRole('table', { name: /participants directory/i }),
+    ).not.toBeInTheDocument();
   });
 });

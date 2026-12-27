@@ -50,30 +50,24 @@ function StateMessage({
  */
 export function ParticipantsPage() {
   const { principal } = useAuth();
-  const { activeProjectId } = useProjects();
+  const { activeProject, activeProjectId } = useProjects();
   const { accessibleProjects, rows, loading, error } = useParticipantsData();
   const navigate = useNavigate();
 
-  const contextKey = `${principal?.id ?? ''}:${activeProjectId ?? 'all'}`;
-  const defaultProjectFilter =
-    activeProjectId && accessibleProjects.some((p) => p.id === activeProjectId)
-      ? activeProjectId
-      : accessibleProjects.length === 1
-        ? accessibleProjects[0]!.id
-        : 'all';
+  const contextKey = `${principal?.id ?? ''}:${activeProjectId ?? 'none'}`;
 
   const [filterState, setFilterState] = useState<{
     contextKey: string;
     filters: ParticipantFilterCriteria;
   }>({
     contextKey,
-    filters: { ...DEFAULT_PARTICIPANT_FILTERS, projectId: defaultProjectFilter },
+    filters: DEFAULT_PARTICIPANT_FILTERS,
   });
 
   if (filterState.contextKey !== contextKey) {
     setFilterState({
       contextKey,
-      filters: { ...DEFAULT_PARTICIPANT_FILTERS, projectId: defaultProjectFilter },
+      filters: DEFAULT_PARTICIPANT_FILTERS,
     });
   }
 
@@ -101,8 +95,7 @@ export function ParticipantsPage() {
     activeFilters.search.trim() !== '' ||
     activeFilters.sex !== 'all' ||
     activeFilters.statuses.length > 0 ||
-    activeFilters.phase !== 'all' ||
-    (accessibleProjects.length > 1 && activeFilters.projectId !== 'all');
+    activeFilters.phase !== 'all';
 
   const handleChangeFilters = (next: ParticipantFilterCriteria) => {
     setFilterState({ contextKey, filters: next });
@@ -112,10 +105,7 @@ export function ParticipantsPage() {
   const handleResetFilters = () => {
     setFilterState({
       contextKey,
-      filters: {
-        ...DEFAULT_PARTICIPANT_FILTERS,
-        projectId: accessibleProjects.length === 1 ? accessibleProjects[0]!.id : 'all',
-      },
+      filters: DEFAULT_PARTICIPANT_FILTERS,
     });
     setPage(1);
   };
@@ -132,11 +122,7 @@ export function ParticipantsPage() {
 
   const handleExportCsv = () => {
     const csv = buildParticipantsCsv(sortedRows);
-    const projectSlug =
-      activeFilters.projectId === 'all'
-        ? 'all-projects'
-        : (accessibleProjects.find((p) => p.id === activeFilters.projectId)?.code.toLowerCase() ??
-          activeFilters.projectId);
+    const projectSlug = activeProject ? activeProject.code.toLowerCase() : 'project';
     const filename = `${projectSlug}-participants.csv`;
     downloadCsv(filename, csv);
     toast.success(`Exported ${sortedRows.length} participants to ${filename}`);
@@ -165,32 +151,33 @@ export function ParticipantsPage() {
         Your current role has no projects with participant view permission.
       </StateMessage>
     );
+  } else if (!activeProject) {
+    body = (
+      <StateMessage title="Select a project">
+        Choose a project on the{' '}
+        <Link to="/projects" className="font-medium text-emerald-800 underline">
+          Projects page
+        </Link>{' '}
+        or use the switcher above to view its participants.
+      </StateMessage>
+    );
+  } else if (!accessibleProjects.some((p) => p.id === activeProject.id)) {
+    body = (
+      <StateMessage title="No accessible participant data">
+        Your current role does not have participant view permission for {activeProject.name}.
+      </StateMessage>
+    );
   } else if (rows.length === 0) {
     body = (
       <StateMessage title="No participants enrolled yet">
-        The accessible projects currently have no enrolled participants.
+        This project currently has no enrolled participants.
       </StateMessage>
     );
   } else {
     body = (
       <div className="space-y-4">
-        {!activeProjectId && accessibleProjects.length > 1 && (
-          <div
-            role="status"
-            className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-stone-200 bg-white px-4 py-3 text-sm text-stone-600"
-          >
-            <span>
-              Viewing participants across all accessible projects. Open a project for a focused
-              workspace.
-            </span>
-            <Link to="/projects" className="font-medium text-emerald-800 underline">
-              Back to Projects
-            </Link>
-          </div>
-        )}
         <ParticipantFiltersBar
           filters={activeFilters}
-          accessibleProjects={accessibleProjects}
           filteredCount={filteredRows.length}
           totalCount={rows.length}
           hasActiveFilters={hasActiveFilters}

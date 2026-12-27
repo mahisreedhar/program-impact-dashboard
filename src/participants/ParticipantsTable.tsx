@@ -99,9 +99,6 @@ export function ParticipantsTable({
               <th scope="col" className="py-2.5 pr-4 font-medium uppercase tracking-wide">
                 Caregiver
               </th>
-              <th scope="col" className="py-2.5 pr-4 font-medium uppercase tracking-wide">
-                Project
-              </th>
               <SortHeader
                 label="Site"
                 columnKey="siteCode"
@@ -162,7 +159,6 @@ export function ParticipantsTable({
                     </Link>
                   </td>
                   <td className="py-3 pr-4 text-stone-700">{row.participant.caregiverAlias}</td>
-                  <td className="py-3 pr-4 text-stone-700">{row.projectName}</td>
                   <td className="py-3 pr-4 font-mono text-xs text-stone-700">
                     {row.participant.siteCode}
                   </td>

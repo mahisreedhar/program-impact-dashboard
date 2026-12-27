@@ -1,13 +1,12 @@
 import { Download, Search, X } from 'lucide-react';
-import { useId, useMemo } from 'react';
+import { useId } from 'react';
 import { CustomSelect, type CustomSelectOption } from '../components/CustomSelect';
 import { StatusMultiSelect } from '../components/StatusMultiSelect';
-import type { Project, Sex } from '../domain';
+import type { Sex } from '../domain';
 import type { ParticipantFilterCriteria, ParticipantPhaseStatus } from './participantUtils';
 
 interface ParticipantFiltersBarProps {
   filters: ParticipantFilterCriteria;
-  accessibleProjects: readonly Project[];
   filteredCount: number;
   totalCount: number;
   hasActiveFilters: boolean;
@@ -31,11 +30,10 @@ const PHASE_OPTIONS: readonly CustomSelectOption[] = [
 ];
 
 /**
- * Search, multi-facet filter bar, and CSV export action for the Participants directory.
+ * Search, multi-facet filter bar, and CSV export action for the active project's Participants directory.
  */
 export function ParticipantFiltersBar({
   filters,
-  accessibleProjects,
   filteredCount,
   totalCount,
   hasActiveFilters,
@@ -44,25 +42,13 @@ export function ParticipantFiltersBar({
   onExportCsv,
 }: ParticipantFiltersBarProps) {
   const searchId = useId();
-  const projectId = useId();
   const sexId = useId();
   const statusId = useId();
   const phaseId = useId();
 
-  const projectOptions = useMemo<CustomSelectOption[]>(() => {
-    const items: CustomSelectOption[] = [];
-    if (accessibleProjects.length > 1) {
-      items.push({ value: 'all', label: 'All accessible projects' });
-    }
-    for (const project of accessibleProjects) {
-      items.push({ value: project.id, label: project.name });
-    }
-    return items;
-  }, [accessibleProjects]);
-
   return (
     <div className="space-y-4 rounded-xl border border-stone-200 bg-white p-4 shadow-sm">
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <div className="sm:col-span-2 lg:col-span-1">
           <label htmlFor={searchId} className="mb-1.5 block text-xs font-medium text-stone-700">
             Search alias or site
@@ -82,14 +68,6 @@ export function ParticipantFiltersBar({
             />
           </div>
         </div>
-
-        <CustomSelect
-          id={projectId}
-          label="Project"
-          value={filters.projectId}
-          options={projectOptions}
-          onChange={(value) => onChangeFilters({ ...filters, projectId: value })}
-        />
 
         <CustomSelect
           id={sexId}
