@@ -1,6 +1,7 @@
 import { CheckCircle2, Lock, RotateCcw, ShieldCheck, XCircle } from 'lucide-react';
 import { useState } from 'react';
 import toast from 'react-hot-toast';
+import { useNavigate } from 'react-router';
 import {
   PermissionGuard,
   ROLE_BADGE_CLASSES,
@@ -90,6 +91,7 @@ const MATRIX_ROWS: readonly MatrixRow[] = [
 export function RolesPermissionsPage() {
   const { principal, principals, selectPrincipal } = useAuth();
   const { repository, refreshProjects } = useProjects();
+  const navigate = useNavigate();
   const [confirmResetOpen, setConfirmResetOpen] = useState(false);
 
   const handleResetDemoData = async () => {
@@ -294,6 +296,7 @@ export function RolesPermissionsPage() {
                     onClick={() => {
                       selectPrincipal(user.id);
                       toast.success(`Switched to ${user.name} (${ROLE_LABELS[user.role]})`);
+                      navigate('/projects');
                     }}
                     aria-label={`Switch to ${user.name}`}
                     className="shrink-0 rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-xs font-medium text-stone-700 hover:bg-stone-50 focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:ring-offset-2"

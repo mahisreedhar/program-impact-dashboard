@@ -1,7 +1,9 @@
 import { ArrowLeft, RefreshCw, ShieldAlert } from 'lucide-react';
+import { useContext } from 'react';
 import { Link } from 'react-router';
 import { ROLE_BADGE_CLASSES, ROLE_LABELS } from '../auth/authContextDef';
 import { useAuth } from '../auth/useAuth';
+import { ProjectContext } from '../projects/projectContextDef';
 
 export interface NotAuthorizedPageProps {
   requiredPermission?: string;
@@ -13,6 +15,8 @@ export interface NotAuthorizedPageProps {
  */
 export function NotAuthorizedPage({ requiredPermission, resourceName }: NotAuthorizedPageProps) {
   const { principal, signOut } = useAuth();
+  const projectContext = useContext(ProjectContext);
+  const activeProject = projectContext?.activeProject ?? null;
 
   return (
     <section
@@ -56,11 +60,11 @@ export function NotAuthorizedPage({ requiredPermission, resourceName }: NotAutho
 
       <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
         <Link
-          to="/"
-          className="inline-flex items-center gap-2 rounded-lg bg-stone-900 px-4 py-2 text-sm font-medium text-white hover:bg-stone-800 focus:outline-none focus:ring-2 focus:ring-stone-500 focus:ring-offset-2"
+          to={activeProject ? '/overview' : '/projects'}
+          className="inline-flex items-center gap-2 rounded-lg bg-emerald-800 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-900 focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:ring-offset-2"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          Back to Overview
+          {activeProject ? 'Back to Overview' : 'Back to Projects'}
         </Link>
         <button
           type="button"

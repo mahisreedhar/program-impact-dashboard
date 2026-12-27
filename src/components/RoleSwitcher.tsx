@@ -1,6 +1,7 @@
 import { Check, ChevronDown, LogOut } from 'lucide-react';
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import toast from 'react-hot-toast';
+import { useNavigate } from 'react-router';
 import { ROLE_BADGE_CLASSES, ROLE_DESCRIPTIONS, ROLE_LABELS, useAuth } from '../auth';
 
 /**
@@ -8,6 +9,7 @@ import { ROLE_BADGE_CLASSES, ROLE_DESCRIPTIONS, ROLE_LABELS, useAuth } from '../
  */
 export function RoleSwitcher() {
   const { principal, demoRolePrincipals, selectPrincipal, signOut } = useAuth();
+  const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -65,6 +67,7 @@ export function RoleSwitcher() {
     selectPrincipal(principalId);
     setOpen(false);
     toast.success(`Switched to ${name} (${roleLabel})`);
+    navigate('/projects');
   };
 
   const handleSignOut = () => {

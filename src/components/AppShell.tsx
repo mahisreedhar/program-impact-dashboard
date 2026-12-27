@@ -12,7 +12,7 @@ import {
   X,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router';
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import {
   ROLE_BADGE_CLASSES,
   ROLE_LABELS,
@@ -345,14 +345,6 @@ export function AppShell() {
             <span className="hidden text-sm text-stone-500 lg:inline">
               Demo Environment — Synthetic Data Only
             </span>
-            {activeProject && pathname !== '/' && pathname !== '/projects' && (
-              <Link
-                to="/overview"
-                className="max-w-44 truncate rounded-md bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-800 hover:bg-emerald-100 sm:max-w-xs sm:text-sm"
-              >
-                Project: {activeProject.name}
-              </Link>
-            )}
           </div>
           <RoleSwitcher />
         </header>

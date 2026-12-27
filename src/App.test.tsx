@@ -67,7 +67,9 @@ describe('App shell', () => {
 
     expect(await screen.findByRole('heading', { name: /program overview/i })).toBeInTheDocument();
     expect(await screen.findByRole('list', { name: /key metrics/i })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /project: lakeside north/i })).toBeInTheDocument();
+    expect(
+      screen.queryByRole('link', { name: /project: lakeside north/i }),
+    ).not.toBeInTheDocument();
 
     const sidebar = screen.getByRole('complementary', { name: /sidebar/i });
     expect(within(sidebar).getByRole('button', { name: /all projects/i })).toBeInTheDocument();
@@ -88,7 +90,7 @@ describe('App shell', () => {
     expect(within(globalNav).getByRole('link', { name: /^projects$/i })).toBeInTheDocument();
   });
 
-  it('switches roles in the topbar and updates visible navigation and active badge', async () => {
+  it('switches roles in the topbar, redirects to /projects, and updates visible navigation and active badge', async () => {
     const user = userEvent.setup();
     window.history.pushState({}, '', '/');
     render(<App />);
@@ -103,12 +105,36 @@ describe('App shell', () => {
     await user.click(screen.getByRole('button', { name: /switch demo role/i }));
     await user.click(screen.getByRole('menuitemradio', { name: /central viewer/i }));
 
+    expect(window.location.pathname).toBe('/projects');
+    expect(await screen.findByRole('heading', { name: 'Projects' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /switch demo role/i })).toHaveTextContent(
       /central viewer/i,
     );
-    expect(within(nav).queryByRole('link', { name: /^surveys$/i })).not.toBeInTheDocument();
-    expect(within(nav).getByRole('link', { name: /group sessions/i })).toBeInTheDocument();
-    expect(within(nav).getByRole('link', { name: /analytics/i })).toBeInTheDocument();
+
+    await user.click(
+      await screen.findByRole('button', { name: /open (?:active )?project lakeside central/i }),
+    );
+    await screen.findByRole('heading', { name: /program overview/i });
+
+    const projectNav = screen.getByRole('navigation', { name: /primary navigation/i });
+    expect(within(projectNav).queryByRole('link', { name: /^surveys$/i })).not.toBeInTheDocument();
+    expect(within(projectNav).getByRole('link', { name: /group sessions/i })).toBeInTheDocument();
+    expect(within(projectNav).getByRole('link', { name: /analytics/i })).toBeInTheDocument();
+  });
+
+  it('redirects cleanly to /projects when switching from /surveys to a restricted role via RoleSwitcher', async () => {
+    const user = userEvent.setup();
+    window.history.pushState({}, '', '/surveys');
+    render(<App />);
+
+    expect(await screen.findByRole('heading', { name: /^surveys$/i })).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /switch demo role/i }));
+    await user.click(screen.getByRole('menuitemradio', { name: /north data editor/i }));
+
+    expect(window.location.pathname).toBe('/projects');
+    expect(await screen.findByRole('heading', { name: 'Projects' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: /no access/i })).not.toBeInTheDocument();
   });
 
   it('renders SurveysPage on /surveys and gates /sessions for Multi-Site Viewer', async () => {
@@ -131,19 +157,41 @@ describe('App shell', () => {
     expect(screen.getByRole('heading', { name: /no access/i })).toBeInTheDocument();
   });
 
-  it('renders NotAuthorizedPage when navigating to a restricted route as Viewer', async () => {
+  it('renders NotAuthorizedPage with Back to Projects when no project is active, or Back to Overview when active', async () => {
     const user = userEvent.setup();
     window.history.pushState({}, '', '/');
-    render(<App />);
+    const first = render(<App />);
 
     await user.click(screen.getByRole('button', { name: /switch demo role/i }));
     await user.click(screen.getByRole('menuitemradio', { name: /central viewer/i }));
+    first.unmount();
 
     window.history.pushState({}, '', '/surveys');
-    render(<App />);
+    const second = render(<App />);
 
     expect(screen.getByRole('heading', { name: /no access/i })).toBeInTheDocument();
     expect(screen.getByText(/manage_question_bank or manage_questions/i)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /back to projects/i })).toHaveAttribute(
+      'href',
+      '/projects',
+    );
+    second.unmount();
+
+    // When a project is active, NotAuthorizedPage links back to /overview
+    window.history.pushState({}, '', '/projects');
+    render(<App />);
+    await user.click(
+      await screen.findByRole('button', { name: /open (?:active )?project lakeside central/i }),
+    );
+    await screen.findByRole('heading', { name: /program overview/i });
+
+    window.history.pushState({}, '', '/surveys');
+    window.dispatchEvent(new PopStateEvent('popstate'));
+    expect(await screen.findByRole('heading', { name: /no access/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /back to overview/i })).toHaveAttribute(
+      'href',
+      '/overview',
+    );
   });
 
   it('blocks Multi-Site Viewer on /participants and renders NotAuthorizedPage', async () => {
@@ -275,11 +323,29 @@ describe('App shell', () => {
     await screen.findByRole('heading', { name: /roles & permissions/i });
 
     await user.click(screen.getByRole('button', { name: /switch to north data editor/i }));
+    expect(window.location.pathname).toBe('/projects');
+    await screen.findByRole('heading', { name: 'Projects' });
+
+    await user.click(
+      within(screen.getByRole('navigation', { name: /primary navigation/i })).getByRole('link', {
+        name: /roles & permissions/i,
+      }),
+    );
+    await screen.findByRole('heading', { name: /roles & permissions/i });
     expect(screen.getByText(/reset locked \(requires superuser\)/i)).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /reset demo data/i })).not.toBeInTheDocument();
 
     // Switch back to Demo Superuser and execute Reset Demo Data via ConfirmDialog
     await user.click(screen.getByRole('button', { name: /switch to demo superuser/i }));
+    expect(window.location.pathname).toBe('/projects');
+    await screen.findByRole('heading', { name: 'Projects' });
+
+    await user.click(
+      within(screen.getByRole('navigation', { name: /primary navigation/i })).getByRole('link', {
+        name: /roles & permissions/i,
+      }),
+    );
+    await screen.findByRole('heading', { name: /roles & permissions/i });
     await user.click(screen.getByRole('button', { name: /reset demo data/i }));
 
     const resetDialog = screen.getByRole('alertdialog');
