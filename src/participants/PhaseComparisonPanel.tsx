@@ -36,17 +36,17 @@ function PhaseCard({ title, detail }: { title: string; detail: PhaseVisitDetail 
   return (
     <article
       aria-label={`${title} phase measurements and z-scores`}
-      className="rounded-xl border border-slate-200 bg-slate-50/50 p-4"
+      className="rounded-xl border border-stone-200 bg-stone-50/50 p-4"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-3">
         <div>
-          <h3 className="text-sm font-semibold text-slate-900">{title}</h3>
-          <p className="mt-0.5 text-xs text-slate-600">
+          <h3 className="text-sm font-semibold text-stone-900">{title}</h3>
+          <p className="mt-0.5 text-xs text-stone-600">
             Visit date:{' '}
             {detail.visit ? (
-              <span className="font-mono font-medium text-slate-900">{detail.visit.date}</span>
+              <span className="font-mono font-medium text-stone-900">{detail.visit.date}</span>
             ) : (
-              <span className="font-medium text-slate-700">Pending</span>
+              <span className="font-medium text-stone-700">Pending</span>
             )}
           </p>
         </div>
@@ -54,53 +54,53 @@ function PhaseCard({ title, detail }: { title: string; detail: PhaseVisitDetail 
       </div>
 
       {isPending ? (
-        <p className="mt-4 rounded-lg border border-dashed border-slate-200 bg-white p-4 text-sm text-slate-600">
-          {title} visit is <span className="font-medium text-slate-900">Pending</span> — no
+        <p className="mt-4 rounded-lg border border-dashed border-stone-200 bg-white p-4 text-sm text-stone-600">
+          {title} visit is <span className="font-medium text-stone-900">Pending</span> — no
           measurements or z-scores have been recorded yet.
         </p>
       ) : (
         <div className="mt-4 space-y-4">
           <dl className="grid grid-cols-3 gap-3 text-sm">
             <div className="rounded-lg bg-white p-2.5 shadow-xs">
-              <dt className="text-xs text-slate-500">Weight</dt>
-              <dd className="mt-0.5 font-mono font-medium text-slate-900">
+              <dt className="text-xs text-stone-500">Weight</dt>
+              <dd className="mt-0.5 font-mono font-medium text-stone-900">
                 {formatMetric(detail.measurement?.weightKg, 'kg', 2)}
               </dd>
             </div>
             <div className="rounded-lg bg-white p-2.5 shadow-xs">
-              <dt className="text-xs text-slate-500">Height</dt>
-              <dd className="mt-0.5 font-mono font-medium text-slate-900">
+              <dt className="text-xs text-stone-500">Height</dt>
+              <dd className="mt-0.5 font-mono font-medium text-stone-900">
                 {formatMetric(detail.measurement?.heightCm, 'cm', 1)}
               </dd>
             </div>
             <div className="rounded-lg bg-white p-2.5 shadow-xs">
-              <dt className="text-xs text-slate-500">MUAC</dt>
-              <dd className="mt-0.5 font-mono font-medium text-slate-900">
+              <dt className="text-xs text-stone-500">MUAC</dt>
+              <dd className="mt-0.5 font-mono font-medium text-stone-900">
                 {formatMetric(detail.measurement?.muacCm, 'cm', 1)}
               </dd>
             </div>
           </dl>
 
           <div>
-            <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
+            <p className="text-xs font-medium uppercase tracking-wide text-stone-500">
               Computed Z-Scores
             </p>
             <dl className="mt-1.5 grid grid-cols-3 gap-3 text-sm">
               <div className="rounded-lg bg-white p-2.5 shadow-xs">
-                <dt className="text-xs text-slate-500">HAZ</dt>
-                <dd className="mt-0.5 font-mono font-medium text-slate-900">
+                <dt className="text-xs text-stone-500">HAZ</dt>
+                <dd className="mt-0.5 font-mono font-medium text-stone-900">
                   {formatZScore(detail.scores.haz)}
                 </dd>
               </div>
               <div className="rounded-lg bg-white p-2.5 shadow-xs">
-                <dt className="text-xs text-slate-500">WAZ</dt>
-                <dd className="mt-0.5 font-mono font-medium text-slate-900">
+                <dt className="text-xs text-stone-500">WAZ</dt>
+                <dd className="mt-0.5 font-mono font-medium text-stone-900">
                   {formatZScore(detail.scores.waz)}
                 </dd>
               </div>
               <div className="rounded-lg bg-white p-2.5 shadow-xs">
-                <dt className="text-xs text-slate-500">WHZ</dt>
-                <dd className="mt-0.5 font-mono font-medium text-slate-900">
+                <dt className="text-xs text-stone-500">WHZ</dt>
+                <dd className="mt-0.5 font-mono font-medium text-stone-900">
                   {formatZScore(detail.scores.whz)}
                 </dd>
               </div>
@@ -112,7 +112,7 @@ function PhaseCard({ title, detail }: { title: string; detail: PhaseVisitDetail 
               {flags.map((flag) => (
                 <span
                   key={flag}
-                  className="rounded bg-slate-200/70 px-2 py-0.5 text-xs font-medium text-slate-800"
+                  className="rounded bg-stone-200/70 px-2 py-0.5 text-xs font-medium text-stone-800"
                 >
                   {flag}
                 </span>
@@ -133,14 +133,14 @@ export function PhaseComparisonPanel({ baseline, endline }: PhaseComparisonPanel
   return (
     <section
       aria-labelledby="phase-comparison-heading"
-      className="space-y-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
+      className="space-y-4 rounded-xl border border-stone-200 bg-white p-5 shadow-sm"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 id="phase-comparison-heading" className="text-lg font-semibold text-slate-900">
+          <h2 id="phase-comparison-heading" className="text-lg font-semibold text-stone-900">
             Baseline vs. Endline Comparison
           </h2>
-          <p className="mt-0.5 text-xs text-slate-600">
+          <p className="mt-0.5 text-xs text-stone-600">
             Side-by-side anthropometric measurements and LMS z-scores across program visits.
           </p>
         </div>

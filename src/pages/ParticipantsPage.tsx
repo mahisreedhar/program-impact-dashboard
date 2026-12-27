@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import toast from 'react-hot-toast';
-import { useNavigate } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { useAuth } from '../auth';
 import { ParticipantFiltersBar } from '../participants/ParticipantFiltersBar';
 import { ParticipantsTable } from '../participants/ParticipantsTable';
@@ -33,11 +33,11 @@ function StateMessage({
     <div
       role={role}
       className={`rounded-xl border p-8 text-center ${
-        isAlert ? 'border-red-200 bg-red-50' : 'border-slate-200 bg-white'
+        isAlert ? 'border-red-200 bg-red-50' : 'border-stone-200 bg-white'
       }`}
     >
-      <p className={`font-medium ${isAlert ? 'text-red-900' : 'text-slate-900'}`}>{title}</p>
-      <div className={`mt-1 text-sm ${isAlert ? 'text-red-800' : 'text-slate-600'}`}>
+      <p className={`font-medium ${isAlert ? 'text-red-900' : 'text-stone-900'}`}>{title}</p>
+      <div className={`mt-1 text-sm ${isAlert ? 'text-red-800' : 'text-stone-600'}`}>
         {children}
       </div>
     </div>
@@ -50,30 +50,24 @@ function StateMessage({
  */
 export function ParticipantsPage() {
   const { principal } = useAuth();
-  const { activeProjectId } = useProjects();
+  const { activeProject, activeProjectId } = useProjects();
   const { accessibleProjects, rows, loading, error } = useParticipantsData();
   const navigate = useNavigate();
 
-  const contextKey = `${principal?.id ?? ''}:${activeProjectId ?? 'all'}`;
-  const defaultProjectFilter =
-    activeProjectId && accessibleProjects.some((p) => p.id === activeProjectId)
-      ? activeProjectId
-      : accessibleProjects.length === 1
-        ? accessibleProjects[0]!.id
-        : 'all';
+  const contextKey = `${principal?.id ?? ''}:${activeProjectId ?? 'none'}`;
 
   const [filterState, setFilterState] = useState<{
     contextKey: string;
     filters: ParticipantFilterCriteria;
   }>({
     contextKey,
-    filters: { ...DEFAULT_PARTICIPANT_FILTERS, projectId: defaultProjectFilter },
+    filters: DEFAULT_PARTICIPANT_FILTERS,
   });
 
   if (filterState.contextKey !== contextKey) {
     setFilterState({
       contextKey,
-      filters: { ...DEFAULT_PARTICIPANT_FILTERS, projectId: defaultProjectFilter },
+      filters: DEFAULT_PARTICIPANT_FILTERS,
     });
   }
 
@@ -101,8 +95,7 @@ export function ParticipantsPage() {
     activeFilters.search.trim() !== '' ||
     activeFilters.sex !== 'all' ||
     activeFilters.statuses.length > 0 ||
-    activeFilters.phase !== 'all' ||
-    (accessibleProjects.length > 1 && activeFilters.projectId !== 'all');
+    activeFilters.phase !== 'all';
 
   const handleChangeFilters = (next: ParticipantFilterCriteria) => {
     setFilterState({ contextKey, filters: next });
@@ -112,10 +105,7 @@ export function ParticipantsPage() {
   const handleResetFilters = () => {
     setFilterState({
       contextKey,
-      filters: {
-        ...DEFAULT_PARTICIPANT_FILTERS,
-        projectId: accessibleProjects.length === 1 ? accessibleProjects[0]!.id : 'all',
-      },
+      filters: DEFAULT_PARTICIPANT_FILTERS,
     });
     setPage(1);
   };
@@ -132,11 +122,7 @@ export function ParticipantsPage() {
 
   const handleExportCsv = () => {
     const csv = buildParticipantsCsv(sortedRows);
-    const projectSlug =
-      activeFilters.projectId === 'all'
-        ? 'all-projects'
-        : (accessibleProjects.find((p) => p.id === activeFilters.projectId)?.code.toLowerCase() ??
-          activeFilters.projectId);
+    const projectSlug = activeProject ? activeProject.code.toLowerCase() : 'project';
     const filename = `${projectSlug}-participants.csv`;
     downloadCsv(filename, csv);
     toast.success(`Exported ${sortedRows.length} participants to ${filename}`);
@@ -148,7 +134,7 @@ export function ParticipantsPage() {
       <div
         role="status"
         aria-busy="true"
-        className="rounded-xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-600"
+        className="rounded-xl border border-stone-200 bg-white p-8 text-center text-sm text-stone-600"
       >
         Loading participants…
       </div>
@@ -165,10 +151,26 @@ export function ParticipantsPage() {
         Your current role has no projects with participant view permission.
       </StateMessage>
     );
+  } else if (!activeProject) {
+    body = (
+      <StateMessage title="Select a project">
+        Choose a project on the{' '}
+        <Link to="/projects" className="font-medium text-emerald-800 underline">
+          Projects page
+        </Link>{' '}
+        or use the switcher above to view its participants.
+      </StateMessage>
+    );
+  } else if (!accessibleProjects.some((p) => p.id === activeProject.id)) {
+    body = (
+      <StateMessage title="No accessible participant data">
+        Your current role does not have participant view permission for {activeProject.name}.
+      </StateMessage>
+    );
   } else if (rows.length === 0) {
     body = (
       <StateMessage title="No participants enrolled yet">
-        The accessible projects currently have no enrolled participants.
+        This project currently has no enrolled participants.
       </StateMessage>
     );
   } else {
@@ -176,7 +178,6 @@ export function ParticipantsPage() {
       <div className="space-y-4">
         <ParticipantFiltersBar
           filters={activeFilters}
-          accessibleProjects={accessibleProjects}
           filteredCount={filteredRows.length}
           totalCount={rows.length}
           hasActiveFilters={hasActiveFilters}
@@ -191,7 +192,7 @@ export function ParticipantsPage() {
             <button
               type="button"
               onClick={handleResetFilters}
-              className="mt-3 inline-flex h-10 items-center rounded-lg border border-slate-300 bg-white px-3 text-sm font-medium text-slate-700 hover:bg-slate-50 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+              className="mt-3 inline-flex h-10 items-center rounded-lg border border-stone-300 bg-white px-3 text-sm font-medium text-stone-700 hover:bg-stone-50 focus:border-emerald-700 focus:outline-none focus:ring-1 focus:ring-emerald-700"
             >
               Clear filters
             </button>
@@ -218,10 +219,10 @@ export function ParticipantsPage() {
     <section aria-labelledby="participants-heading" className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 id="participants-heading" className="text-2xl font-semibold text-slate-900">
+          <h1 id="participants-heading" className="text-2xl font-semibold text-stone-900">
             Participants
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-stone-600">
             Alias-only participant directory, visit phase coverage, and derived growth status.
           </p>
         </div>

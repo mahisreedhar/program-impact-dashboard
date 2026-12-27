@@ -2,11 +2,12 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Toaster } from 'react-hot-toast';
 import { MemoryRouter, Route, Routes } from 'react-router';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ProtectedRoute, type AuthContextValue } from '../auth';
 import { AuthContext } from '../auth/authContextDef';
 import { getSeedPrincipals } from '../data';
 import { ForbiddenError } from '../domain';
+import { clearStoredActiveProjectId } from '../projects';
 import { createTestRepository, renderWithProviders } from '../test/renderWithProviders';
 import * as csvExport from '../utils/csvExport';
 import { ParticipantsPage } from './ParticipantsPage';
@@ -14,7 +15,12 @@ import { ParticipantsPage } from './ParticipantsPage';
 const superuser = getSeedPrincipals()[0]!;
 
 describe('ParticipantsPage', () => {
+  beforeEach(() => {
+    clearStoredActiveProjectId();
+  });
+
   afterEach(() => {
+    clearStoredActiveProjectId();
     vi.restoreAllMocks();
   });
 
@@ -43,16 +49,29 @@ describe('ParticipantsPage', () => {
     expect(screen.queryByRole('heading', { name: /^participants$/i })).not.toBeInTheDocument();
   });
 
-  it('loads alias-only participants via Repository with pagination and sorting', async () => {
+  it('renders Select a project prompt when no project is active and scopes to the chosen project', async () => {
     const user = userEvent.setup();
     renderWithProviders(<ParticipantsPage />, { principalId: 'staff-01' });
 
-    expect(screen.getByRole('status')).toHaveTextContent(/loading participants/i);
+    expect(await screen.findByText(/^select a project$/i)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /projects page/i })).toHaveAttribute(
+      'href',
+      '/projects',
+    );
+    expect(
+      screen.queryByRole('table', { name: /participants directory/i }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByText(/viewing participants across all accessible projects/i),
+    ).not.toBeInTheDocument();
+
+    await user.click(screen.getByLabelText(/switch project/i));
+    await user.click(screen.getByRole('option', { name: /lakeside north/i }));
 
     const table = await screen.findByRole('table', { name: /participants directory/i });
-    // Default page size is 15 across all 120 seeded participants for superuser
-    expect(screen.getByText(/showing 1–15 of 120/i)).toBeInTheDocument();
-    expect(screen.getByText(/page 1 of 8/i)).toBeInTheDocument();
+    // Lakeside North has 44 seeded participants (default page size 15 -> 3 pages)
+    expect(screen.getByText(/showing 1–15 of 44/i)).toBeInTheDocument();
+    expect(screen.getByText(/page 1 of 3/i)).toBeInTheDocument();
     expect(within(table).getAllByRole('row').slice(1)).toHaveLength(15);
 
     const firstRowCells = within(within(table).getAllByRole('row')[1]!).getAllByRole('cell');
@@ -61,17 +80,17 @@ describe('ParticipantsPage', () => {
 
     // Pagination Next -> Page 2
     await user.click(screen.getByRole('button', { name: /next page/i }));
-    expect(screen.getByText(/showing 16–30 of 120/i)).toBeInTheDocument();
-    expect(screen.getByText(/page 2 of 8/i)).toBeInTheDocument();
+    expect(screen.getByText(/showing 16–30 of 44/i)).toBeInTheDocument();
+    expect(screen.getByText(/page 2 of 3/i)).toBeInTheDocument();
 
     // Sort by Age (mo)
     await user.click(screen.getByRole('button', { name: /age \(mo\)/i }));
-    expect(screen.getByText(/page 1 of 8/i)).toBeInTheDocument();
+    expect(screen.getByText(/page 1 of 3/i)).toBeInTheDocument();
     const ageHeader = screen.getByRole('columnheader', { name: /age \(mo\)/i });
     expect(ageHeader).toHaveAttribute('aria-sort', 'ascending');
   });
 
-  it('filters by search, project, sex, status, and phase, and exports filtered CSV', async () => {
+  it('filters by search, sex, status, and phase without a Project dropdown, and exports filtered CSV', async () => {
     const user = userEvent.setup();
     const downloadSpy = vi.spyOn(csvExport, 'downloadCsv').mockImplementation(() => {});
 
@@ -83,10 +102,12 @@ describe('ParticipantsPage', () => {
       { principalId: 'staff-01' },
     );
 
-    await screen.findByRole('table', { name: /participants directory/i });
-
-    await user.click(screen.getByLabelText(/^project$/i));
+    await screen.findByText(/^select a project$/i);
+    await user.click(screen.getByLabelText(/switch project/i));
     await user.click(screen.getByRole('option', { name: /lakeside north/i }));
+
+    await screen.findByRole('table', { name: /participants directory/i });
+    expect(screen.queryByLabelText(/^project$/i)).not.toBeInTheDocument();
     expect(screen.getByText(/showing 1–15 of 44/i)).toBeInTheDocument();
 
     await user.click(screen.getByLabelText(/^sex$/i));
@@ -112,9 +133,9 @@ describe('ParticipantsPage', () => {
     await user.type(screen.getByLabelText(/search alias or site/i), '-NO-MATCH');
     expect(screen.getByText(/no participants match the current filters/i)).toBeInTheDocument();
 
-    // Clear filters restores full count
+    // Clear filters restores project count
     await user.click(screen.getAllByRole('button', { name: /clear filters/i })[0]!);
-    expect(screen.getByText(/showing 1–15 of 120/i)).toBeInTheDocument();
+    expect(screen.getByText(/showing 1–15 of 44/i)).toBeInTheDocument();
 
     // Multi-select Status: Severe + Moderate
     const statusTrigger = screen.getByLabelText(/^status$/i);
@@ -132,7 +153,7 @@ describe('ParticipantsPage', () => {
     expect(rows.length).toBeGreaterThan(0);
     for (const row of rows) {
       const cells = within(row).getAllByRole('cell');
-      const statusText = cells[8]?.textContent ?? '';
+      const statusText = cells[7]?.textContent ?? '';
       expect(['Severe', 'Moderate']).toContain(statusText);
     }
 
@@ -150,7 +171,7 @@ describe('ParticipantsPage', () => {
 
     await user.click(screen.getByRole('button', { name: /clear filters/i }));
     expect(statusTrigger).toHaveTextContent('All statuses');
-    expect(screen.getByText(/showing 1–15 of 120/i)).toBeInTheDocument();
+    expect(screen.getByText(/showing 1–15 of 44/i)).toBeInTheDocument();
   });
 
   it('navigates to /participants/:participantId when clicking a participant row', async () => {

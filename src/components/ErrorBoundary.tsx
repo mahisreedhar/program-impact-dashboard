@@ -40,18 +40,18 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
       return (
         <div
           role="alert"
-          className="flex min-h-screen items-center justify-center bg-slate-50 p-6 text-slate-900"
+          className="flex min-h-screen items-center justify-center bg-stone-50 p-6 text-stone-900"
         >
           <div className="w-full max-w-md rounded-xl border border-rose-200 bg-white p-6 shadow-sm">
             <div className="flex items-center gap-3 text-rose-600">
               <AlertTriangle className="h-6 w-6 shrink-0" aria-hidden="true" />
               <h1 className="text-lg font-semibold">Something went wrong</h1>
             </div>
-            <p className="mt-2 text-sm text-slate-600">{this.state.errorMessage}</p>
+            <p className="mt-2 text-sm text-stone-600">{this.state.errorMessage}</p>
             <button
               type="button"
               onClick={this.handleReset}
-              className="mt-4 inline-flex items-center gap-2 rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2"
+              className="mt-4 inline-flex items-center gap-2 rounded-lg bg-stone-900 px-4 py-2 text-sm font-medium text-white hover:bg-stone-800 focus:outline-none focus:ring-2 focus:ring-stone-500 focus:ring-offset-2"
             >
               <RotateCcw className="h-4 w-4" aria-hidden="true" />
               Try again

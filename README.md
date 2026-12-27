@@ -19,18 +19,18 @@ Multi-project program monitoring and growth-analytics admin dashboard built with
 
 ## Screenshots
 
-| View                                                  | Preview Placeholder                                                                                                                 |
-| ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| **Program Overview (`/`)**                            | _Screenshot placeholder — Project KPIs, Baseline vs. Endline completion chart, and alias-only recent visits._                       |
-| **Growth & Impact Analytics (`/analytics`)**          | _Screenshot placeholder — Illustrative-data disclaimer, clickable cohort KPI filters, prevalence chart, and CSV drilldown export._  |
-| **Participants Directory & Detail (`/participants`)** | _Screenshot placeholder — Multi-facet search/filter directory and side-by-side Baseline vs. Endline z-score comparison._            |
-| **Survey Builder (`/surveys/builder`)**               | _Screenshot placeholder — Global Question Bank, section ordering, conditional visibility rules, and live baseline-prefill preview._ |
+| View                                                    | Preview Placeholder                                                                                                                                 |
+| ------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Projects & Overview (`/`, `/projects`, `/overview`)** | _Screenshot placeholder — Project-first landing cards, Program Overview KPIs, Baseline vs. Endline completion chart, and alias-only recent visits._ |
+| **Growth & Impact Analytics (`/analytics`)**            | _Screenshot placeholder — Illustrative-data disclaimer, clickable cohort KPI filters, prevalence chart, and CSV drilldown export._                  |
+| **Participants Directory & Detail (`/participants`)**   | _Screenshot placeholder — Multi-facet search/filter directory and side-by-side Baseline vs. Endline z-score comparison._                            |
+| **Survey Builder (`/surveys/builder`)**                 | _Screenshot placeholder — Global Question Bank, section ordering, conditional visibility rules, and live baseline-prefill preview._                 |
 
 ---
 
 ## Features
 
-- **Multi-Project Workspace (`/`, `/projects`):** Switch active centers (`Lakeside North`, `Lakeside Central`, `Lakeside South`), inspect completion KPIs, and create/edit/delete projects according to role permissions.
+- **Multi-Project Workspace (`/`, `/projects`, `/overview`):** Land on the Projects directory, open a center (`Lakeside North`, `Lakeside Central`, `Lakeside South`) into `/overview` with context-aware project navigation, inspect completion KPIs, and create/edit/delete projects according to role permissions.
 - **LMS Growth-Score Analytics (`/analytics`):** Computes clamped (`[-6, +6]`) `HAZ`, `WAZ`, and `WHZ` z-scores (`|L| <= 1e-6` logarithmic fallback) plus `MUAC` acute-malnutrition tiers, interactive cohort filtering, and baseline vs. endline prevalence charts.
 - **Alias-Only Participant Directory (`/participants`, `/participants/:participantId`):** Search by alias or site code, filter by project/sex/status/visit phase, sort, paginate, inspect side-by-side visit measurements, and edit inline survey responses (`edit_data`).
 - **Formula-Safe CSV Exports:** Download filtered analytics cohorts and participant directories through an RFC 4180 serializer that neutralizes spreadsheet formula prefixes (`=`, `+`, `-`, `@`, `\t`, `\r`).

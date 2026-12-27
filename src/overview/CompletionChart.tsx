@@ -8,6 +8,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
+import { CHART_TOOLTIP_PROPS } from '../components/chartTooltipProps';
 import type { OverviewMetrics } from './overviewMetrics';
 
 interface CompletionChartProps {
@@ -36,9 +37,9 @@ export function CompletionChart({ metrics }: CompletionChartProps) {
   return (
     <section
       aria-labelledby="completion-chart-heading"
-      className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm"
+      className="rounded-xl border border-stone-200 bg-white p-4 shadow-sm"
     >
-      <h2 id="completion-chart-heading" className="text-base font-medium text-slate-900">
+      <h2 id="completion-chart-heading" className="text-base font-medium text-stone-900">
         Baseline vs. Endline completion
       </h2>
       <p className="sr-only">{summary}</p>
@@ -48,10 +49,10 @@ export function CompletionChart({ metrics }: CompletionChartProps) {
             <CartesianGrid strokeDasharray="3 3" vertical={false} />
             <XAxis dataKey="phase" />
             <YAxis allowDecimals={false} />
-            <Tooltip />
+            <Tooltip {...CHART_TOOLTIP_PROPS} />
             <Legend />
-            <Bar dataKey="Completed" stackId="a" fill="#4f46e5" />
-            <Bar dataKey="Remaining" stackId="a" fill="#e0e7ff" />
+            <Bar dataKey="Completed" stackId="a" fill="#065F46" />
+            <Bar dataKey="Remaining" stackId="a" fill="#E7E5E4" />
           </BarChart>
         </ResponsiveContainer>
       </div>
