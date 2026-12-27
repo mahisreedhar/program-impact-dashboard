@@ -70,7 +70,7 @@ export function ProjectsPage() {
             entry={entries[project.id]}
             onOpen={() => {
               setActiveProject(project.id);
-              navigate('/');
+              navigate('/overview');
             }}
             onEdit={() => setDialog({ kind: 'edit', project })}
             onDelete={() => setDialog({ kind: 'delete', project })}

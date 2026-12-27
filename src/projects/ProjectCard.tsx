@@ -88,9 +88,14 @@ export function ProjectCard({
 
       <div className="mt-4 flex items-center gap-2">
         {active ? (
-          <span className="inline-flex items-center gap-1 rounded-lg bg-indigo-50 px-3 py-2 text-sm font-medium text-indigo-700">
+          <button
+            type="button"
+            onClick={onOpen}
+            aria-label={`Open active project ${project.name}`}
+            className="inline-flex items-center gap-1 rounded-lg bg-indigo-50 px-3 py-2 text-sm font-medium text-indigo-700 hover:bg-indigo-100"
+          >
             <CheckCircle2 className="h-4 w-4" aria-hidden="true" /> Active
-          </span>
+          </button>
         ) : (
           <button
             type="button"

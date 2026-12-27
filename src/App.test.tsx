@@ -14,17 +14,35 @@ describe('App shell', () => {
     clearStoredPrincipalId();
   });
 
-  it('renders sidebar navigation, topbar, Suspense fallback, and lazy-loaded overview heading', async () => {
+  it('renders global sidebar, topbar, Suspense fallback, and lazy-loaded Projects landing on /', async () => {
     window.history.pushState({}, '', '/');
     render(<App />);
 
-    expect(screen.getByRole('navigation', { name: /primary navigation/i })).toBeInTheDocument();
+    const nav = screen.getByRole('navigation', { name: /primary navigation/i });
+    expect(nav).toBeInTheDocument();
     expect(screen.getByRole('status')).toHaveTextContent(/loading page/i);
-    expect(await screen.findByRole('heading', { name: /program overview/i })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Projects' })).toBeInTheDocument();
     expect(screen.getByText(/synthetic data only/i)).toBeInTheDocument();
+
+    // Global sidebar shows only global items and hides project-scoped items
+    expect(within(nav).getByRole('link', { name: /^projects$/i })).toBeInTheDocument();
+    expect(within(nav).getByRole('link', { name: /question bank/i })).toBeInTheDocument();
+    expect(within(nav).getByRole('link', { name: /roles & permissions/i })).toBeInTheDocument();
+    expect(within(nav).queryByRole('link', { name: /^overview$/i })).not.toBeInTheDocument();
+    expect(within(nav).queryByRole('link', { name: /analytics/i })).not.toBeInTheDocument();
+    expect(within(nav).queryByRole('link', { name: /participants/i })).not.toBeInTheDocument();
+    expect(within(nav).queryByRole('link', { name: /group sessions/i })).not.toBeInTheDocument();
+    expect(within(nav).queryByRole('link', { name: /^surveys$/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /select project/i })).not.toBeInTheDocument();
   });
 
-  it('lazy-loads heavy routes (/analytics and /participants) through Suspense', async () => {
+  it('lazy-loads heavy routes (/overview, /analytics, /participants) through Suspense', async () => {
+    window.history.pushState({}, '', '/overview');
+    const overviewView = render(<App />);
+
+    expect(await screen.findByRole('heading', { name: /program overview/i })).toBeInTheDocument();
+    overviewView.unmount();
+
     window.history.pushState({}, '', '/analytics');
     const analyticsView = render(<App />);
 
@@ -39,16 +57,35 @@ describe('App shell', () => {
     expect(await screen.findByRole('heading', { name: /^participants$/i })).toBeInTheDocument();
   });
 
-  it('opens a project from /projects and shows its overview', async () => {
+  it('opens a project into /overview, reveals project sidebar, and collapses back via All Projects', async () => {
     const user = userEvent.setup();
-    window.history.pushState({}, '', '/projects');
+    window.history.pushState({}, '', '/');
     render(<App />);
 
     expect(await screen.findByRole('heading', { name: 'Projects' })).toBeInTheDocument();
     await user.click(await screen.findByRole('button', { name: /open project lakeside north/i }));
 
+    expect(await screen.findByRole('heading', { name: /program overview/i })).toBeInTheDocument();
     expect(await screen.findByRole('list', { name: /key metrics/i })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /project: lakeside north/i })).toBeInTheDocument();
+
+    const sidebar = screen.getByRole('complementary', { name: /sidebar/i });
+    expect(within(sidebar).getByRole('button', { name: /all projects/i })).toBeInTheDocument();
+    expect(within(sidebar).getByText('LCP-NORTH')).toBeInTheDocument();
+
+    const nav = within(sidebar).getByRole('navigation', { name: /primary navigation/i });
+    expect(within(nav).getByRole('link', { name: /^overview$/i })).toBeInTheDocument();
+    expect(within(nav).getByRole('link', { name: /analytics/i })).toBeInTheDocument();
+    expect(within(nav).getByRole('link', { name: /participants/i })).toBeInTheDocument();
+    expect(within(nav).getByRole('link', { name: /group sessions/i })).toBeInTheDocument();
+    expect(within(nav).getByRole('link', { name: /^surveys$/i })).toBeInTheDocument();
+    expect(within(sidebar).getByRole('link', { name: /roles & permissions/i })).toBeInTheDocument();
+
+    await user.click(within(sidebar).getByRole('button', { name: /all projects/i }));
+    expect(await screen.findByRole('heading', { name: 'Projects' })).toBeInTheDocument();
+    const globalNav = screen.getByRole('navigation', { name: /primary navigation/i });
+    expect(within(globalNav).queryByRole('link', { name: /^overview$/i })).not.toBeInTheDocument();
+    expect(within(globalNav).getByRole('link', { name: /^projects$/i })).toBeInTheDocument();
   });
 
   it('switches roles in the topbar and updates visible navigation and active badge', async () => {
@@ -56,8 +93,12 @@ describe('App shell', () => {
     window.history.pushState({}, '', '/');
     render(<App />);
 
+    await screen.findByRole('heading', { name: 'Projects' });
+    await user.click(await screen.findByRole('button', { name: /open project lakeside central/i }));
+    await screen.findByRole('heading', { name: /program overview/i });
+
     const nav = screen.getByRole('navigation', { name: /primary navigation/i });
-    expect(within(nav).getByRole('link', { name: /surveys/i })).toBeInTheDocument();
+    expect(within(nav).getByRole('link', { name: /^surveys$/i })).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /switch demo role/i }));
     await user.click(screen.getByRole('menuitemradio', { name: /central viewer/i }));
@@ -65,7 +106,7 @@ describe('App shell', () => {
     expect(screen.getByRole('button', { name: /switch demo role/i })).toHaveTextContent(
       /central viewer/i,
     );
-    expect(within(nav).queryByRole('link', { name: /surveys/i })).not.toBeInTheDocument();
+    expect(within(nav).queryByRole('link', { name: /^surveys$/i })).not.toBeInTheDocument();
     expect(within(nav).getByRole('link', { name: /group sessions/i })).toBeInTheDocument();
     expect(within(nav).getByRole('link', { name: /analytics/i })).toBeInTheDocument();
   });
@@ -76,7 +117,8 @@ describe('App shell', () => {
     const first = render(<App />);
 
     expect(await screen.findByRole('heading', { name: /^surveys$/i })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /question bank/i })).toBeInTheDocument();
+    const surveyNav = screen.getByRole('navigation', { name: /survey workspace sections/i });
+    expect(within(surveyNav).getByRole('link', { name: /question bank/i })).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /switch demo role/i }));
     await user.click(screen.getByRole('menuitem', { name: /switch role \/ sign out/i }));
@@ -131,7 +173,7 @@ describe('App shell', () => {
 
     await user.click(screen.getByRole('button', { name: /sign in as north data editor/i }));
 
-    expect(await screen.findByRole('heading', { name: /program overview/i })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Projects' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /switch demo role/i })).toHaveTextContent(
       /north data editor/i,
     );
@@ -154,7 +196,7 @@ describe('App shell', () => {
     render(<App />);
 
     expect(screen.getByRole('heading', { name: /page not found/i })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /back to overview/i })).toHaveAttribute('href', '/');
+    expect(screen.getByRole('link', { name: /back to projects/i })).toHaveAttribute('href', '/');
   });
 
   it('renders ErrorBoundary fallback when a child throws', () => {
@@ -178,7 +220,7 @@ describe('App shell', () => {
     window.history.pushState({}, '', '/');
     render(<App />);
 
-    await screen.findByRole('heading', { name: /program overview/i });
+    await screen.findByRole('heading', { name: 'Projects' });
 
     // First Tab lands on Skip to main content; activating moves focus to <main>
     await user.tab();

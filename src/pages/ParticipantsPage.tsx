@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import toast from 'react-hot-toast';
-import { useNavigate } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { useAuth } from '../auth';
 import { ParticipantFiltersBar } from '../participants/ParticipantFiltersBar';
 import { ParticipantsTable } from '../participants/ParticipantsTable';
@@ -174,6 +174,20 @@ export function ParticipantsPage() {
   } else {
     body = (
       <div className="space-y-4">
+        {!activeProjectId && accessibleProjects.length > 1 && (
+          <div
+            role="status"
+            className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-600"
+          >
+            <span>
+              Viewing participants across all accessible projects. Open a project for a focused
+              workspace.
+            </span>
+            <Link to="/projects" className="font-medium text-indigo-700 underline">
+              Back to Projects
+            </Link>
+          </div>
+        )}
         <ParticipantFiltersBar
           filters={activeFilters}
           accessibleProjects={accessibleProjects}

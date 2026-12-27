@@ -22,7 +22,7 @@ export function NotFoundPage() {
         className="mt-6 inline-flex items-center gap-2 rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-        Back to Overview
+        Back to Projects
       </Link>
     </section>
   );

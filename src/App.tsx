@@ -64,6 +64,14 @@ export function App() {
                   index
                   element={
                     <LazyPage>
+                      <ProjectsPage />
+                    </LazyPage>
+                  }
+                />
+                <Route
+                  path="overview"
+                  element={
+                    <LazyPage>
                       <OverviewPage />
                     </LazyPage>
                   }

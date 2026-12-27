@@ -1,5 +1,6 @@
 import { ArrowDown, ArrowUp, Pencil, Plus, Trash2 } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { Link } from 'react-router';
 import { PermissionGuard, usePermissions } from '../auth';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import type { SurveyQuestion } from '../domain';
@@ -87,7 +88,11 @@ export function SurveyBuilderTab() {
       <div role="status" className="rounded-xl border border-slate-200 bg-white p-8 text-center">
         <p className="font-medium text-slate-900">Select a project to configure its survey</p>
         <p className="mt-1 text-sm text-slate-600">
-          Choose an active project using the project switcher above.
+          Choose a project on the{' '}
+          <Link to="/projects" className="font-medium text-indigo-700 underline">
+            Projects page
+          </Link>{' '}
+          or use the switcher above.
         </p>
       </div>
     );
