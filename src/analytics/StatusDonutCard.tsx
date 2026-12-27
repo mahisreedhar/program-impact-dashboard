@@ -1,5 +1,5 @@
-import { Cell, Pie, PieChart, ResponsiveContainer } from 'recharts';
-import { ChartTooltip } from '../components/ChartTooltip';
+import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts';
+import { CHART_TOOLTIP_PROPS } from '../components/chartTooltipProps';
 import { STATUS_CHART_COLORS, type StatusCompositionSummary } from './analyticsBreakdowns';
 
 interface StatusDonutCardProps {
@@ -46,7 +46,8 @@ export function StatusDonutCard({ data }: StatusDonutCardProps) {
                   <Cell key={slice.status} fill={STATUS_CHART_COLORS[slice.status]} />
                 ))}
               </Pie>
-              <ChartTooltip
+              <Tooltip
+                {...CHART_TOOLTIP_PROPS}
                 formatter={(value, name, item) => {
                   const percentage = (item.payload as { percentage?: number } | undefined)
                     ?.percentage;

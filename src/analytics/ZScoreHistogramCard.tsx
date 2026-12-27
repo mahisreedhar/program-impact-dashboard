@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { ChartTooltip } from '../components/ChartTooltip';
 import {
   Bar,
   BarChart,
@@ -7,9 +6,11 @@ import {
   Cell,
   ReferenceLine,
   ResponsiveContainer,
+  Tooltip,
   XAxis,
   YAxis,
 } from 'recharts';
+import { CHART_TOOLTIP_PROPS } from '../components/chartTooltipProps';
 import type { ZScoreHistograms, ZScoreMetric } from './analyticsBreakdowns';
 
 interface ZScoreHistogramCardProps {
@@ -92,7 +93,10 @@ export function ZScoreHistogramCard({ histograms }: ZScoreHistogramCardProps) {
                 <CartesianGrid strokeDasharray="3 3" vertical={false} />
                 <XAxis dataKey="bucket" tick={{ fontSize: 11 }} />
                 <YAxis allowDecimals={false} />
-                <ChartTooltip formatter={(value) => [`${value} participants`, metricLabel]} />
+                <Tooltip
+                  {...CHART_TOOLTIP_PROPS}
+                  formatter={(value) => [`${value} participants`, metricLabel]}
+                />
                 <ReferenceLine
                   x="-2 to -1"
                   position="start"

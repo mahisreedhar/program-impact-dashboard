@@ -5,6 +5,7 @@ import { MemoryRouter } from 'react-router';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ProtectedRoute, type AuthContextValue } from '../auth';
 import { AuthContext } from '../auth/authContextDef';
+import { CHART_TOOLTIP_PROPS } from '../components/chartTooltipProps';
 import { getSeedPrincipals } from '../data';
 import type { Principal } from '../domain';
 import { createTestRepository, renderWithProviders } from '../test/renderWithProviders';
@@ -233,5 +234,10 @@ describe('AnalyticsPage', () => {
       Promise.reject(new Error('analytics snapshot forbidden'));
     renderWithProviders(<AnalyticsPage />, { principalId: 'staff-03', repository: errorRepo });
     expect(await screen.findByRole('alert')).toHaveTextContent(/analytics snapshot forbidden/i);
+  });
+
+  it('layers shared Recharts tooltip props above donut center overlay', () => {
+    expect(CHART_TOOLTIP_PROPS.separator).toBe(': ');
+    expect(CHART_TOOLTIP_PROPS.wrapperStyle).toMatchObject({ zIndex: 20 });
   });
 });

@@ -1,5 +1,14 @@
-import { ChartTooltip } from '../components/ChartTooltip';
-import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, XAxis, YAxis } from 'recharts';
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  Legend,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts';
+import { CHART_TOOLTIP_PROPS } from '../components/chartTooltipProps';
 import type { OverviewMetrics } from './overviewMetrics';
 
 interface CompletionChartProps {
@@ -40,7 +49,7 @@ export function CompletionChart({ metrics }: CompletionChartProps) {
             <CartesianGrid strokeDasharray="3 3" vertical={false} />
             <XAxis dataKey="phase" />
             <YAxis allowDecimals={false} />
-            <ChartTooltip />
+            <Tooltip {...CHART_TOOLTIP_PROPS} />
             <Legend />
             <Bar dataKey="Completed" stackId="a" fill="#065F46" />
             <Bar dataKey="Remaining" stackId="a" fill="#E7E5E4" />
